@@ -1,249 +1,185 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="About Aurora Nexus - Built by security industry veterans to solve the real challenges faced by integrators.">
+  <meta name="description" content="About Aurora Nexus - Built by physical security industry veterans to solve real challenges faced by integrators.">
+  <meta property="og:title" content="About Us | Aurora Nexus">
+  <meta property="og:description" content="About Aurora Nexus - Built by physical security industry veterans to solve real challenges faced by integrators.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.auroranexus.ai/about.html">
+  <meta name="twitter:card" content="summary">
   <title>About Us | Aurora Nexus</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,system-ui,sans-serif' font-size='14' font-weight='700'%3EAN%3C/text%3E%3C/svg%3E">
+  <script>
+    try {
+      var t = localStorage.getItem('aurora-theme');
+      if (t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.classList.add('dark');
+      } else if (t) {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/aurora/aurora.min.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- Header -->
-  <header>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
     <div class="container">
-      <nav>
-        <a href="index.html" class="logo">Aurora<span>Nexus</span></a>
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li class="dropdown">
-            <a href="#" class="dropdown-toggle">Products</a>
-            <div class="dropdown-menu">
-              <a href="digital-security-planner.html">Digital Security Planner</a>
-              <a href="aurora-verify.html">Aurora Verify</a>
-              <a href="nexus-erp.html">Nexus ERP</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">AN</span>
+          <span>Aurora Nexus</span>
+        </a>
+
+        <div class="mobile-controls">
+          <button type="button" class="an-btn an-btn--ghost an-btn--icon an-btn--sm theme-toggle-btn" data-an-theme-toggle aria-label="Toggle color theme" title="Toggle light or dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          </button>
+          <button type="button" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-links">
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li class="an-menu-anchor">
+            <button type="button" class="nav-link nav-link--dropdown" data-an-menu-toggle="#products-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="products-menu">
+              Products
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="products-menu" class="an-menu nav-dropdown-menu" role="menu" hidden>
+              <a href="digital-security-planner.html" class="an-menu__item" role="menuitem">Digital Security Planner</a>
+              <a href="aurora-verify.html" class="an-menu__item" role="menuitem">Aurora Verify</a>
+              <a href="nexus-erp.html" class="an-menu__item" role="menuitem">Nexus ERP</a>
             </div>
           </li>
-          <li><a href="about.html" class="active">About</a></li>
-          <li><a href="https://app.auroranexus.ai" class="btn btn-secondary btn-login" target="_blank" rel="noopener">Log In</a></li>
-          <li><a href="contact.html" class="btn btn-primary">Get Started</a></li>
+          <li><a href="about.html" class="nav-link" aria-current="page">About</a></li>
+          <li class="nav-actions">
+            <button type="button" class="an-btn an-btn--ghost an-btn--icon an-btn--sm theme-toggle-btn" data-an-theme-toggle aria-label="Toggle color theme" title="Toggle light or dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          </button>
+            <a href="https://app.auroranexus.ai" class="an-btn an-btn--outline an-btn--sm" target="_blank" rel="noopener noreferrer">Log In</a>
+            <a href="contact.html" class="an-btn an-btn--sm">Get Started</a>
+          </li>
         </ul>
-        <div class="mobile-toggle">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
       </nav>
     </div>
   </header>
 
-  <!-- About Hero -->
-  <section class="about-hero">
-    <div class="container">
-      <div class="about-content">
-        <div class="about-text">
-          <span class="section-label">Our Story</span>
-          <h1>Built by Integrators, <span class="text-gradient">for Integrators</span></h1>
-          <p>Aurora Nexus was founded by security industry veterans who experienced firsthand the lack of purpose-built software for integrators. We saw an industry forced to cobble together generic tools that didn't understand the unique workflows of security integration.</p>
-          <p>So we set out to change that. We're building a suite of software products designed from the ground up to solve the real challenges faced by security integration companies of all sizes.</p>
-        </div>
-        <div class="about-visual">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-        </div>
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Our Story</span>
+        <h1>Built by Integrators, <span class="text-accent">for Integrators</span></h1>
+        <p>Aurora Nexus was founded by physical security industry veterans who experienced firsthand the gap between generic business tools and the real workflows of security integration.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Mission -->
-  <section>
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Our Mission</span>
-        <h2>Empowering Security Integrators to Thrive</h2>
-        <p>We believe security integrators deserve software built specifically for their industry. Our mission is to create tools that make running your business easier, so you can focus on what matters most: protecting people and property.</p>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Our Mission</span>
+          <h2>Empowering Security Integrators to Thrive</h2>
+          <p>We believe security integrators deserve focused, dependable software engineered specifically for their industry—so your team can spend less time wrestling with spreadsheets and more time protecting people and property.</p>
+        </div>
+        <div class="card-grid card-grid--four">
+          <div class="an-card product-card reveal">
+            <div class="product-card__top">
+              <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+              <h3>Security First</h3>
+              <p>We protect customer floor plans and operational data with the same diligence integrators use to protect their clients.</p>
+            </div>
+          </div>
+          <div class="an-card product-card reveal">
+            <div class="product-card__top">
+              <div class="icon-box icon-box--accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
+              <h3>Customer Focused</h3>
+              <p>Every workflow we build starts with real integrator feedback and measurable field problems.</p>
+            </div>
+          </div>
+          <div class="an-card product-card reveal">
+            <div class="product-card__top">
+              <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+              <h3>Craft &amp; Reliability</h3>
+              <p>We hold ourselves to high standards across software reliability, accessibility, and responsive support.</p>
+            </div>
+          </div>
+          <div class="an-card product-card reveal">
+            <div class="product-card__top">
+              <div class="icon-box icon-box--accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div>
+              <h3>Focused Innovation</h3>
+              <p>We ship practical improvements that make daily site walks, quoting, and compliance measurably faster.</p>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Values -->
-  <section class="stats-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Our Values</span>
-        <h2>What We Stand For</h2>
-      </div>
-      <div class="values-grid">
-        <div class="value-card">
-          <div class="value-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-          </div>
-          <h3>Security First</h3>
-          <p>We build products that protect our customers' data with the same diligence they use to protect their clients.</p>
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Why Aurora Nexus</span>
+          <h2>What Makes Us Different</h2>
         </div>
-        <div class="value-card">
-          <div class="value-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
+        <div class="card-grid">
+          <div class="an-card feature-card reveal">
+            <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div>
+            <div class="feature-card__body"><h3>Industry Expertise</h3><p>Founded by security industry veterans who understand real field and back-office challenges.</p></div>
           </div>
-          <h3>Customer Focused</h3>
-          <p>Every feature we build starts with understanding real customer needs and solving real problems.</p>
-        </div>
-        <div class="value-card">
-          <div class="value-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
+          <div class="an-card feature-card reveal">
+            <div class="icon-box icon-box--accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+            <div class="feature-card__body"><h3>Purpose-Built Products</h3><p>Not generic software adapted for security, but tools engineered specifically for integrators.</p></div>
           </div>
-          <h3>Excellence</h3>
-          <p>We strive for excellence in everything we do, from code quality to customer support.</p>
-        </div>
-        <div class="value-card">
-          <div class="value-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-              <polyline points="17 6 23 6 23 12"></polyline>
-            </svg>
+          <div class="an-card feature-card reveal">
+            <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg></div>
+            <div class="feature-card__body"><h3>Modular Design</h3><p>Use what you need, when you need it—no forced bundles or unnecessary complexity.</p></div>
           </div>
-          <h3>Innovation</h3>
-          <p>We continuously push the boundaries of what's possible to help our customers stay ahead.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Why Us -->
-  <section>
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Why Aurora Nexus</span>
-        <h2>What Makes Us Different</h2>
-      </div>
-      <div class="features-grid">
-        <div class="feature-item">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-            </svg>
-          </div>
-          <div class="feature-content">
-            <h4>Industry Expertise</h4>
-            <p>Founded by security industry veterans who understand your challenges.</p>
-          </div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-              <polyline points="2 17 12 22 22 17"></polyline>
-              <polyline points="2 12 12 17 22 12"></polyline>
-            </svg>
-          </div>
-          <div class="feature-content">
-            <h4>Purpose-Built Products</h4>
-            <p>Not generic software adapted for security, but tools designed specifically for integrators.</p>
-          </div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-            </svg>
-          </div>
-          <div class="feature-content">
-            <h4>Modular Design</h4>
-            <p>Use what you need, when you need it. No forced bundles or unnecessary features.</p>
-          </div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
-              <line x1="9" y1="9" x2="9.01" y2="9"></line>
-              <line x1="15" y1="9" x2="15.01" y2="9"></line>
-            </svg>
-          </div>
-          <div class="feature-content">
-            <h4>Customer Success</h4>
-            <p>Dedicated support team committed to your success, not just issue resolution.</p>
-          </div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <line x1="8" y1="21" x2="16" y2="21"></line>
-              <line x1="12" y1="17" x2="12" y2="21"></line>
-            </svg>
-          </div>
-          <div class="feature-content">
-            <h4>Cloud-Native</h4>
-            <p>Modern architecture built for reliability, scalability, and accessibility.</p>
-          </div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2v4"></path>
-              <path d="M12 18v4"></path>
-              <path d="M4.93 4.93l2.83 2.83"></path>
-              <path d="M16.24 16.24l2.83 2.83"></path>
-              <path d="M2 12h4"></path>
-              <path d="M18 12h4"></path>
-              <path d="M4.93 19.07l2.83-2.83"></path>
-              <path d="M16.24 7.76l2.83-2.83"></path>
-            </svg>
-          </div>
-          <div class="feature-content">
-            <h4>Continuous Innovation</h4>
-            <p>Regular updates with new features driven by customer feedback.</p>
-          </div>
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-band__inner">
+          <h2>Ready to Learn More?</h2>
+          <p>Get in touch to see how Aurora Nexus products can support your security integration business.</p>
+          <a href="contact.html" class="an-btn an-btn--lg">Get in Touch</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- CTA Section -->
-  <section class="cta">
+  <footer class="site-footer">
     <div class="container">
-      <div class="cta-content">
-        <h2>Ready to Learn More?</h2>
-        <p>We'd love to hear from you. Get in touch to learn how Aurora Nexus products can help your security integration business.</p>
-        <a href="contact.html" class="btn btn-primary btn-large">Get in Touch</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-content">
+      <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="logo">Aurora<span>Nexus</span></a>
-          <p>Technology-powered products that solve real problems for security integrators. Focused tools, not bloated software.</p>
+          <a href="index.html" class="brand-logo">
+            <span class="brand-mark" aria-hidden="true">AN</span>
+            <span>Aurora Nexus</span>
+          </a>
+          <p>Focused software built by security industry veterans to solve real operational problems for physical security integrators.</p>
         </div>
-        <div class="footer-column">
-          <h4>Products</h4>
+        <div class="footer-col">
+          <h2>Products</h2>
           <ul>
             <li><a href="digital-security-planner.html">Digital Security Planner</a></li>
             <li><a href="aurora-verify.html">Aurora Verify</a></li>
             <li><a href="nexus-erp.html">Nexus ERP</a></li>
           </ul>
         </div>
-        <div class="footer-column">
-          <h4>Company</h4>
+        <div class="footer-col">
+          <h2>Company</h2>
           <ul>
             <li><a href="about.html">About Us</a></li>
             <li><a href="contact.html">Contact</a></li>
@@ -251,19 +187,19 @@
             <li><a href="terms-of-service.html">Terms of Service</a></li>
           </ul>
         </div>
-        <div class="footer-column">
-          <h4>Connect</h4>
+        <div class="footer-col">
+          <h2>Connect</h2>
           <ul>
             <li><a href="mailto:info@auroranexus.ai">info@auroranexus.ai</a></li>
-            <li><a href="https://www.linkedin.com/company/auroranexuscorp/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.linkedin.com/company/auroranexuscorp/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2025 Aurora Nexus. All rights reserved.</p>
+        <p>&copy; 2026 Aurora Nexus Corp. All rights reserved.</p>
         <div class="social-links">
-          <a href="https://www.linkedin.com/company/auroranexuscorp/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <a href="https://www.linkedin.com/company/auroranexuscorp/" target="_blank" rel="noopener noreferrer" aria-label="Aurora Nexus on LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
               <rect x="2" y="9" width="4" height="12"></rect>
               <circle cx="4" cy="4" r="2"></circle>
@@ -274,6 +210,7 @@
     </div>
   </footer>
 
+  <script src="vendor/aurora/aurora.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

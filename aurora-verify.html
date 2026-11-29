@@ -1,299 +1,275 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aurora Verify - Compliance tracking system for certifications, training records, and regulatory requirements.">
+  <meta name="description" content="Aurora Verify - Compliance tracking system for security integrator certifications, training records, and regulatory requirements.">
+  <meta property="og:title" content="Aurora Verify | Aurora Nexus">
+  <meta property="og:description" content="Aurora Verify - Compliance tracking system for security integrator certifications, training records, and regulatory requirements.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.auroranexus.ai/aurora-verify.html">
+  <meta name="twitter:card" content="summary">
   <title>Aurora Verify | Aurora Nexus</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,system-ui,sans-serif' font-size='14' font-weight='700'%3EAN%3C/text%3E%3C/svg%3E">
+  <script>
+    try {
+      var t = localStorage.getItem('aurora-theme');
+      if (t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.classList.add('dark');
+      } else if (t) {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/aurora/aurora.min.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- Header -->
-  <header>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
     <div class="container">
-      <nav>
-        <a href="index.html" class="logo">Aurora<span>Nexus</span></a>
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li class="dropdown">
-            <a href="#" class="dropdown-toggle active">Products</a>
-            <div class="dropdown-menu">
-              <a href="digital-security-planner.html">Digital Security Planner</a>
-              <a href="aurora-verify.html" class="active">Aurora Verify</a>
-              <a href="nexus-erp.html">Nexus ERP</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">AN</span>
+          <span>Aurora Nexus</span>
+        </a>
+
+        <div class="mobile-controls">
+          <button type="button" class="an-btn an-btn--ghost an-btn--icon an-btn--sm theme-toggle-btn" data-an-theme-toggle aria-label="Toggle color theme" title="Toggle light or dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          </button>
+          <button type="button" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-links">
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li class="an-menu-anchor">
+            <button type="button" class="nav-link nav-link--dropdown is-active" data-an-menu-toggle="#products-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="products-menu">
+              Products
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="products-menu" class="an-menu nav-dropdown-menu" role="menu" hidden>
+              <a href="digital-security-planner.html" class="an-menu__item" role="menuitem">Digital Security Planner</a>
+              <a href="aurora-verify.html" class="an-menu__item" role="menuitem" aria-current="page">Aurora Verify</a>
+              <a href="nexus-erp.html" class="an-menu__item" role="menuitem">Nexus ERP</a>
             </div>
           </li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="https://app.auroranexus.ai" class="btn btn-secondary btn-login" target="_blank" rel="noopener">Log In</a></li>
-          <li><a href="contact.html" class="btn btn-primary">Get Started</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-actions">
+            <button type="button" class="an-btn an-btn--ghost an-btn--icon an-btn--sm theme-toggle-btn" data-an-theme-toggle aria-label="Toggle color theme" title="Toggle light or dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          </button>
+            <a href="https://app.auroranexus.ai" class="an-btn an-btn--outline an-btn--sm" target="_blank" rel="noopener noreferrer">Log In</a>
+            <a href="contact.html" class="an-btn an-btn--sm">Get Started</a>
+          </li>
         </ul>
-        <div class="mobile-toggle">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
       </nav>
     </div>
   </header>
 
-  <!-- Product Hero -->
-  <section class="product-hero">
-    <div class="container">
-      <div class="product-hero-content">
-        <div class="product-hero-text">
-          <span class="section-label">Aurora Verify &bull; In Development</span>
-          <h1>Stay Compliant <span class="text-gradient">Without the Hassle</span></h1>
-          <p>A powerful compliance tracking system that manages certifications, training records, and regulatory requirements. Never miss an expiration or renewal again.</p>
-          <div class="hero-buttons">
-            <a href="contact.html" class="btn btn-primary btn-large">Express Interest</a>
-            <a href="#features" class="btn btn-secondary btn-large">See Features</a>
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Aurora Verify &middot; In Development</span>
+            <h1>Stay Compliant <span class="text-accent">Without the Hassle</span></h1>
+            <p class="hero-lead">A compliance tracking system built for security integrators to manage technician certifications, training records, and regulatory requirements—so you never miss a renewal.</p>
+            <div class="hero-actions">
+              <a href="contact.html" class="an-btn an-btn--lg">Express Interest</a>
+              <a href="#features" class="an-btn an-btn--outline an-btn--lg">See Features</a>
+            </div>
+          </div>
+          <div>
+        <div class="ui-preview" aria-label="Aurora Verify compliance tracking interface preview">
+          <div class="ui-preview__bar">
+            <span class="ui-preview__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="ui-preview__title">verify / technician-certifications</span>
+            <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Audit Ready</span>
+          </div>
+          <div class="ui-preview__body">
+            <div class="an-table-wrap">
+              <table class="an-table an-table--compact">
+                <thead>
+                  <tr>
+                    <th>Technician</th>
+                    <th>Credential</th>
+                    <th>Expires</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>M. Alvarez</td>
+                    <td>NICET Level II</td>
+                    <td class="mono">2027-04-15</td>
+                    <td><span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>J. Patel</td>
+                    <td>OSHA-30</td>
+                    <td class="mono">2026-12-18</td>
+                    <td><span class="an-badge an-badge--subtle an-badge--warning an-badge--sm">20d Left</span></td>
+                  </tr>
+                  <tr>
+                    <td>D. Brooks</td>
+                    <td>VA DCJS Reg.</td>
+                    <td class="mono">2027-09-01</td>
+                    <td><span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>K. Chen</td>
+                    <td>Axis Certified</td>
+                    <td class="mono">2026-12-05</td>
+                    <td><span class="an-badge an-badge--subtle an-badge--error an-badge--sm">Renewal Due</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ui-preview__footer">
+              <div class="ui-preview__metric">
+                <span class="ui-preview__metric-label">Compliant</span>
+                <span class="ui-preview__metric-value">94%</span>
+              </div>
+              <div class="ui-preview__metric">
+                <span class="ui-preview__metric-label">Expiring (30d)</span>
+                <span class="ui-preview__metric-value">2</span>
+              </div>
+              <div class="ui-preview__metric">
+                <span class="ui-preview__metric-label">Audit Log</span>
+                <span class="ui-preview__metric-value">100%</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="product-hero-visual">
-          <div class="placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-              <polyline points="22 4 12 14.01 9 11.01"></polyline>
-            </svg>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Features -->
-  <section id="features">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Features</span>
-        <h2>Complete Compliance Management</h2>
-        <p>Aurora Verify automates the tedious work of tracking certifications and compliance requirements.</p>
-      </div>
-      <div class="card-grid">
-        <div class="card">
-          <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-          </div>
-          <h3>Expiration Tracking</h3>
-          <p>Automatic alerts before certifications and licenses expire so you're never caught off guard.</p>
+    <section id="features" class="section section--surface">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Features</span>
+          <h2>Complete Compliance Management</h2>
+          <p>Aurora Verify automates the manual work of tracking technician certifications, licenses, and audit documentation.</p>
         </div>
-        <div class="card">
-          <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
+        <div class="card-grid">
+          <div class="an-card product-card reveal">
+            <div class="product-card__top">
+              <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
+              <h3>Expiration Tracking</h3>
+              <p>Automatic alerts before certifications and state licenses expire so your team is never caught off guard.</p>
+            </div>
           </div>
-          <h3>Employee Records</h3>
-          <p>Centralized database of all employee certifications, training, and compliance documents.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-            </svg>
+          <div class="an-card product-card reveal">
+            <div class="product-card__top">
+              <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
+              <h3>Employee Records</h3>
+              <p>Centralized database of all employee certifications, training history, and compliance documents.</p>
+            </div>
           </div>
-          <h3>Document Storage</h3>
-          <p>Secure cloud storage for certificates, licenses, and compliance documentation.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
+          <div class="an-card product-card reveal">
+            <div class="product-card__top">
+              <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
+              <h3>Document Storage</h3>
+              <p>Secure cloud storage for certificates, licenses, and audit-ready compliance documentation.</p>
+            </div>
           </div>
-          <h3>Regulatory Compliance</h3>
-          <p>Track state and federal regulatory requirements specific to the security industry.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="18" y1="20" x2="18" y2="10"></line>
-              <line x1="12" y1="20" x2="12" y2="4"></line>
-              <line x1="6" y1="20" x2="6" y2="14"></line>
-            </svg>
+          <div class="an-card product-card reveal">
+            <div class="product-card__top">
+              <div class="icon-box icon-box--accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+              <h3>Regulatory Compliance</h3>
+              <p>Track state and federal regulatory requirements specific to the physical security industry.</p>
+            </div>
           </div>
-          <h3>Compliance Reports</h3>
-          <p>Generate reports for audits, customers, and internal compliance reviews.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-            </svg>
+          <div class="an-card product-card reveal">
+            <div class="product-card__top">
+              <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
+              <h3>Compliance Reports</h3>
+              <p>Generate structured reports for regulatory audits, enterprise customers, and internal reviews.</p>
+            </div>
           </div>
-          <h3>Smart Notifications</h3>
-          <p>Automated reminders to employees and managers about upcoming requirements.</p>
+          <div class="an-card product-card reveal">
+            <div class="product-card__top">
+              <div class="icon-box icon-box--accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></div>
+              <h3>Smart Notifications</h3>
+              <p>Automated reminders to technicians and managers about upcoming renewals and requirements.</p>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Automation Section -->
-  <section class="stats-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Automation</span>
-        <h2>Let the System Do the Work</h2>
-        <p>Aurora Verify takes the manual effort out of compliance management with intelligent automation features.</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-item">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-          </div>
-          <div class="feature-content">
-            <h4>Scheduled Reminders</h4>
-            <p>Set up automatic reminders at intervals you choose before expiration dates.</p>
-          </div>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Automation</span>
+          <h2>Let the System Do the Work</h2>
+          <p>Replace manual compliance spreadsheets with repeatable renewal workflows and a complete audit trail.</p>
         </div>
-        <div class="feature-item">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-              <polyline points="22 4 12 14.01 9 11.01"></polyline>
-            </svg>
+        <div class="card-grid card-grid--two">
+          <div class="an-card feature-card reveal">
+            <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
+            <div class="feature-card__body"><h3>Scheduled Reminders</h3><p>Configure automatic reminders at custom intervals before expiration dates.</p></div>
           </div>
-          <div class="feature-content">
-            <h4>Role-Based Requirements</h4>
-            <p>Automatically assign required certifications based on job roles and positions.</p>
+          <div class="an-card feature-card reveal">
+            <div class="icon-box icon-box--accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+            <div class="feature-card__body"><h3>Role-Based Requirements</h3><p>Automatically assign required certifications based on job roles and territories.</p></div>
           </div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
+          <div class="an-card feature-card reveal">
+            <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+            <div class="feature-card__body"><h3>Renewal Workflows</h3><p>Streamline renewals with automated workflows and clear task ownership.</p></div>
           </div>
-          <div class="feature-content">
-            <h4>Renewal Workflows</h4>
-            <p>Streamline the renewal process with automated workflows and task assignments.</p>
-          </div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
-              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
-            </svg>
-          </div>
-          <div class="feature-content">
-            <h4>Complete Audit Trail</h4>
-            <p>Full history of all compliance activities for regulatory audits and reviews.</p>
+          <div class="an-card feature-card reveal">
+            <div class="icon-box icon-box--accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect></svg></div>
+            <div class="feature-card__body"><h3>Complete Audit Trail</h3><p>Full history of compliance updates for regulatory audits and client verifications.</p></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Benefits -->
-  <section>
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Benefits</span>
-        <h2>Why Compliance Matters</h2>
-      </div>
-      <div class="benefits-grid">
-        <div class="benefit-card">
-          <h4>
-            <span class="icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </span>
-            Avoid Penalties
-          </h4>
-          <p>Stay ahead of regulatory requirements and avoid costly fines for non-compliance.</p>
-        </div>
-        <div class="benefit-card">
-          <h4>
-            <span class="icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-            </span>
-            Win More Contracts
-          </h4>
-          <p>Demonstrate compliance to win contracts that require certified technicians.</p>
-        </div>
-        <div class="benefit-card">
-          <h4>
-            <span class="icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-            </span>
-            Save Admin Time
-          </h4>
-          <p>Eliminate manual tracking spreadsheets and reduce administrative overhead.</p>
-        </div>
-        <div class="benefit-card">
-          <h4>
-            <span class="icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-            </span>
-            Reduce Risk
-          </h4>
-          <p>Protect your business from liability with properly certified and trained employees.</p>
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-band__inner">
+          <h2>Take Control of Your Compliance</h2>
+          <p>Interested in Aurora Verify? Get in touch to learn how it can simplify certification and compliance management for your team.</p>
+          <a href="contact.html" class="an-btn an-btn--lg">Express Interest</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- CTA Section -->
-  <section class="cta">
+  <footer class="site-footer">
     <div class="container">
-      <div class="cta-content">
-        <h2>Take Control of Your Compliance</h2>
-        <p>Interested in Aurora Verify? Get in touch to learn more about how it can simplify compliance management.</p>
-        <a href="contact.html" class="btn btn-primary btn-large">Express Interest</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-content">
+      <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="logo">Aurora<span>Nexus</span></a>
-          <p>Technology-powered products that solve real problems for security integrators. Focused tools, not bloated software.</p>
+          <a href="index.html" class="brand-logo">
+            <span class="brand-mark" aria-hidden="true">AN</span>
+            <span>Aurora Nexus</span>
+          </a>
+          <p>Focused software built by security industry veterans to solve real operational problems for physical security integrators.</p>
         </div>
-        <div class="footer-column">
-          <h4>Products</h4>
+        <div class="footer-col">
+          <h2>Products</h2>
           <ul>
             <li><a href="digital-security-planner.html">Digital Security Planner</a></li>
             <li><a href="aurora-verify.html">Aurora Verify</a></li>
             <li><a href="nexus-erp.html">Nexus ERP</a></li>
           </ul>
         </div>
-        <div class="footer-column">
-          <h4>Company</h4>
+        <div class="footer-col">
+          <h2>Company</h2>
           <ul>
             <li><a href="about.html">About Us</a></li>
             <li><a href="contact.html">Contact</a></li>
@@ -301,19 +277,19 @@
             <li><a href="terms-of-service.html">Terms of Service</a></li>
           </ul>
         </div>
-        <div class="footer-column">
-          <h4>Connect</h4>
+        <div class="footer-col">
+          <h2>Connect</h2>
           <ul>
             <li><a href="mailto:info@auroranexus.ai">info@auroranexus.ai</a></li>
-            <li><a href="https://www.linkedin.com/company/auroranexuscorp/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.linkedin.com/company/auroranexuscorp/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2025 Aurora Nexus. All rights reserved.</p>
+        <p>&copy; 2026 Aurora Nexus Corp. All rights reserved.</p>
         <div class="social-links">
-          <a href="https://www.linkedin.com/company/auroranexuscorp/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <a href="https://www.linkedin.com/company/auroranexuscorp/" target="_blank" rel="noopener noreferrer" aria-label="Aurora Nexus on LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
               <rect x="2" y="9" width="4" height="12"></rect>
               <circle cx="4" cy="4" r="2"></circle>
@@ -324,6 +300,7 @@
     </div>
   </footer>
 
+  <script src="vendor/aurora/aurora.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
