@@ -87,55 +87,22 @@
             </div>
           </div>
           <div>
-        <div class="ui-preview" aria-label="Digital Security Planner floor plan interface preview">
+        <div class="ui-preview" aria-label="Digital Security Planner live drawing editor screenshot">
           <div class="ui-preview__bar">
             <span class="ui-preview__dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span class="ui-preview__title">north-campus-bldg-a.plan &middot; 3 active editors</span>
-            <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">Live Sync</span>
+            <span class="ui-preview__title">A1.01 — Level 1 Floor Plan &middot; Scale 14.0 px/ft</span>
+            <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">Live Beta</span>
           </div>
-          <div class="ui-preview__body">
-            <div class="ui-preview__canvas">
-              <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Security floor plan showing camera coverage cones and access control doors">
-                <defs>
-                  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgb(var(--color-border-default))" stroke-width="0.7" opacity="0.6"/>
-                  </pattern>
-                </defs>
-                <rect width="480" height="270" fill="url(#grid)"/>
-                <rect x="36" y="28" width="408" height="214" rx="4" stroke="rgb(var(--color-text-primary))" stroke-width="2" fill="rgb(var(--color-surface))" fill-opacity="0.55"/>
-                <line x1="190" y1="28" x2="190" y2="148" stroke="rgb(var(--color-text-primary))" stroke-width="1.5"/>
-                <line x1="36" y1="148" x2="290" y2="148" stroke="rgb(var(--color-text-primary))" stroke-width="1.5"/>
-                <line x1="310" y1="28" x2="310" y2="242" stroke="rgb(var(--color-text-primary))" stroke-width="1.5"/>
-                <path d="M56 48 L178 96 L112 140 Z" fill="rgb(var(--color-primary))" fill-opacity="0.16" stroke="rgb(var(--color-primary))" stroke-width="1.2"/>
-                <path d="M424 48 L322 108 L368 186 Z" fill="rgb(var(--color-accent))" fill-opacity="0.16" stroke="rgb(var(--color-accent))" stroke-width="1.2"/>
-                <path d="M56 224 L182 162 L242 224 Z" fill="rgb(var(--color-primary))" fill-opacity="0.14" stroke="rgb(var(--color-primary))" stroke-width="1.2"/>
-                <circle cx="56" cy="48" r="7" fill="rgb(var(--color-primary))"/>
-                <circle cx="424" cy="48" r="7" fill="rgb(var(--color-accent))"/>
-                <circle cx="56" cy="224" r="7" fill="rgb(var(--color-primary))"/>
-                <rect x="303" y="124" width="14" height="14" rx="3" fill="rgb(var(--color-success))"/>
-                <rect x="183" y="182" width="14" height="14" rx="3" fill="rgb(var(--color-success))"/>
-                <text x="68" y="46" fill="rgb(var(--color-text-primary))" font-family="Roboto Mono, monospace" font-size="10" font-weight="500">CAM-01 (4MP)</text>
-                <text x="336" y="46" fill="rgb(var(--color-text-primary))" font-family="Roboto Mono, monospace" font-size="10" font-weight="500">CAM-02 (180&deg;)</text>
-                <text x="68" y="232" fill="rgb(var(--color-text-primary))" font-family="Roboto Mono, monospace" font-size="10" font-weight="500">CAM-03 (Lobby)</text>
-                <text x="324" y="135" fill="rgb(var(--color-text-secondary))" font-family="Roboto Mono, monospace" font-size="9">ACR-104</text>
-                <text x="46" y="166" fill="rgb(var(--color-text-secondary))" font-family="Inter, sans-serif" font-size="10">Main Lobby</text>
-                <text x="324" y="226" fill="rgb(var(--color-text-secondary))" font-family="Inter, sans-serif" font-size="10">Server Room</text>
-              </svg>
-            </div>
-            <div class="ui-preview__footer">
-              <div class="ui-preview__metric">
-                <span class="ui-preview__metric-label">Devices</span>
-                <span class="ui-preview__metric-value">24</span>
-              </div>
-              <div class="ui-preview__metric">
-                <span class="ui-preview__metric-label">Coverage</span>
-                <span class="ui-preview__metric-value">96.4%</span>
-              </div>
-              <div class="ui-preview__metric">
-                <span class="ui-preview__metric-label">Export</span>
-                <span class="ui-preview__metric-value">PDF / JPG</span>
-              </div>
-            </div>
+          <div class="ui-preview__body" style="padding: 0;">
+            <img
+              class="ui-preview__img"
+              src="assets/dsp/dsp-canvas-floor-plan-fov.png"
+              alt="Digital Security Planner drawing editor showing calibrated commercial floor plan with camera FOV cones, access control doors, and measured cable runs"
+              width="2880"
+              height="1800"
+              loading="eager"
+              decoding="async"
+            >
           </div>
         </div>
           </div>
@@ -225,6 +192,36 @@
               <p>Build designs with real electronic security hardware—cameras, NVRs, PoE switches, access-control readers, and mounting accessories.</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Inside Digital Security Planner</span>
+          <h2>Real Screenshots From the Beta App</h2>
+          <p>Calibrated floor plans, live multi-sensor FOV controls, and auto-generated Excel/CSV Bills of Materials—captured directly from Digital Security Planner.</p>
+        </div>
+        <div class="showcase-grid">
+          <figure class="showcase-card reveal">
+            <div class="showcase-card__media">
+              <img src="assets/dsp/dsp-canvas-inspector-fov.png" alt="Digital Security Planner Inspector panel configuring multi-sensor camera FOV, range, direction, and mount" width="2880" height="1800" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="showcase-card__body">
+              <h3>Live Multi-Sensor FOV &amp; Component Inspector</h3>
+              <p>Select any camera on the floor plan to adjust mount, disposition, per-sensor field of view, range, and direction in real time.</p>
+            </figcaption>
+          </figure>
+          <figure class="showcase-card reveal">
+            <div class="showcase-card__media">
+              <img src="assets/dsp/dsp-design-bom.png" alt="Digital Security Planner Bill of Materials table with Axis Communications and HID Global hardware and Download Excel and CSV buttons" width="2880" height="1800" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="showcase-card__body">
+              <h3>Auto-Generated Bill of Materials (Excel &amp; CSV)</h3>
+              <p>Every camera, reader, NVR, and mount placed on your drawing is counted automatically—export to Excel (.xlsx) or CSV in one click.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
