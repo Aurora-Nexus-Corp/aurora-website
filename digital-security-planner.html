@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Digital Security Planner - Collaborative design tool for security system planning with real-time multi-user editing.">
-  <meta property="og:title" content="Digital Security Planner | Aurora Nexus">
-  <meta property="og:description" content="Digital Security Planner - Collaborative design tool for security system planning with real-time multi-user editing.">
+  <meta name="description" content="Digital Security Planner - Collaborative floor-plan design and site-survey software for electronic security integrators. Join the free Beta.">
+  <meta property="og:title" content="Digital Security Planner (Beta) | Aurora Nexus">
+  <meta property="og:description" content="Digital Security Planner - Collaborative floor-plan design and site-survey software for electronic security integrators. Join the free Beta.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.auroranexus.ai/digital-security-planner.html">
   <meta name="twitter:card" content="summary">
-  <title>Digital Security Planner | Aurora Nexus</title>
+  <title>Digital Security Planner (Beta) | Aurora Nexus</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,system-ui,sans-serif' font-size='14' font-weight='700'%3EAN%3C/text%3E%3C/svg%3E">
   <script>
     try {
@@ -52,17 +52,8 @@
 
         <ul id="primary-nav-links" class="nav-links">
           <li><a href="index.html" class="nav-link">Home</a></li>
-          <li class="an-menu-anchor">
-            <button type="button" class="nav-link nav-link--dropdown is-active" data-an-menu-toggle="#products-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="products-menu">
-              Products
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div id="products-menu" class="an-menu nav-dropdown-menu" role="menu" hidden>
-              <a href="digital-security-planner.html" class="an-menu__item" role="menuitem" aria-current="page">Digital Security Planner</a>
-              <a href="aurora-verify.html" class="an-menu__item" role="menuitem">Aurora Verify</a>
-              <a href="nexus-erp.html" class="an-menu__item" role="menuitem">Nexus ERP</a>
-            </div>
-          </li>
+          <li><a href="digital-security-planner.html" class="nav-link" aria-current="page">Digital Security Planner</a></li>
+          <li><a href="labs.html" class="nav-link">Future Concepts</a></li>
           <li><a href="about.html" class="nav-link">About</a></li>
           <li class="nav-actions">
             <button type="button" class="an-btn an-btn--ghost an-btn--icon an-btn--sm theme-toggle-btn" data-an-theme-toggle aria-label="Toggle color theme" title="Toggle light or dark theme">
@@ -70,7 +61,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
           </button>
             <a href="https://app.auroranexus.ai" class="an-btn an-btn--outline an-btn--sm" target="_blank" rel="noopener noreferrer">Log In</a>
-            <a href="contact.html" class="an-btn an-btn--sm">Get Started</a>
+            <a href="contact.html?interest=digital-security-planner" class="an-btn an-btn--sm">Join Free Beta</a>
           </li>
         </ul>
       </nav>
@@ -82,12 +73,16 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <span class="eyebrow">Digital Security Planner &middot; Beta</span>
+            <span class="eyebrow">Digital Security Planner &middot; Free Beta</span>
             <h1>Design Security Systems <span class="text-accent">Together, in Real-Time</span></h1>
-            <p class="hero-lead">A collaborative design tool that transforms how security integration teams plan systems. Multiple users can survey, place devices, and refine floor plans simultaneously.</p>
+            <p class="hero-lead">Stop walking sites with paper floor plans, unmarked phone photos, and hours of office redraws. Digital Security Planner lets your sales, estimating, and field teams design collaboratively on one live floor plan.</p>
             <div class="hero-actions">
-              <a href="contact.html" class="an-btn an-btn--lg">Join Beta</a>
+              <a href="contact.html?interest=digital-security-planner" class="an-btn an-btn--lg">Join the Free Beta</a>
               <a href="#features" class="an-btn an-btn--outline an-btn--lg">See Features</a>
+            </div>
+            <div class="hero-meta">
+              <span class="hero-meta__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Free during Beta</span>
+              <span class="hero-meta__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Heavily discounted long-term partner pricing</span>
             </div>
           </div>
           <div>
@@ -106,25 +101,20 @@
                   </pattern>
                 </defs>
                 <rect width="480" height="270" fill="url(#grid)"/>
-                <!-- Building walls -->
                 <rect x="36" y="28" width="408" height="214" rx="4" stroke="rgb(var(--color-text-primary))" stroke-width="2" fill="rgb(var(--color-surface))" fill-opacity="0.55"/>
                 <line x1="190" y1="28" x2="190" y2="148" stroke="rgb(var(--color-text-primary))" stroke-width="1.5"/>
                 <line x1="36" y1="148" x2="290" y2="148" stroke="rgb(var(--color-text-primary))" stroke-width="1.5"/>
                 <line x1="310" y1="28" x2="310" y2="242" stroke="rgb(var(--color-text-primary))" stroke-width="1.5"/>
-                <!-- Camera FOV cones -->
                 <path d="M56 48 L178 96 L112 140 Z" fill="rgb(var(--color-primary))" fill-opacity="0.16" stroke="rgb(var(--color-primary))" stroke-width="1.2"/>
                 <path d="M424 48 L322 108 L368 186 Z" fill="rgb(var(--color-accent))" fill-opacity="0.16" stroke="rgb(var(--color-accent))" stroke-width="1.2"/>
                 <path d="M56 224 L182 162 L242 224 Z" fill="rgb(var(--color-primary))" fill-opacity="0.14" stroke="rgb(var(--color-primary))" stroke-width="1.2"/>
-                <!-- Devices -->
                 <circle cx="56" cy="48" r="7" fill="rgb(var(--color-primary))"/>
                 <circle cx="424" cy="48" r="7" fill="rgb(var(--color-accent))"/>
                 <circle cx="56" cy="224" r="7" fill="rgb(var(--color-primary))"/>
-                <!-- Access control reader -->
                 <rect x="303" y="124" width="14" height="14" rx="3" fill="rgb(var(--color-success))"/>
                 <rect x="183" y="182" width="14" height="14" rx="3" fill="rgb(var(--color-success))"/>
-                <!-- Labels -->
                 <text x="68" y="46" fill="rgb(var(--color-text-primary))" font-family="Roboto Mono, monospace" font-size="10" font-weight="500">CAM-01 (4MP)</text>
-                <text x="336" y="46" fill="rgb(var(--color-text-primary))" font-family="Roboto Mono, monospace" font-size="10" font-weight="500">CAM-02 (180°)</text>
+                <text x="336" y="46" fill="rgb(var(--color-text-primary))" font-family="Roboto Mono, monospace" font-size="10" font-weight="500">CAM-02 (180&deg;)</text>
                 <text x="68" y="232" fill="rgb(var(--color-text-primary))" font-family="Roboto Mono, monospace" font-size="10" font-weight="500">CAM-03 (Lobby)</text>
                 <text x="324" y="135" fill="rgb(var(--color-text-secondary))" font-family="Roboto Mono, monospace" font-size="9">ACR-104</text>
                 <text x="46" y="166" fill="rgb(var(--color-text-secondary))" font-family="Inter, sans-serif" font-size="10">Main Lobby</text>
@@ -152,90 +142,87 @@
       </div>
     </section>
 
-    <section id="features" class="section section--surface">
+    <section class="section section--surface">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Features</span>
-          <h2>Powerful Design Tools for Modern Teams</h2>
-          <p>Digital Security Planner gives your team the tools to create accurate, professional system designs collaboratively and efficiently.</p>
+          <span class="eyebrow">Built for the Real Field Workflow</span>
+          <h2>Stop Redrawing Site Walks Back at the Office</h2>
+          <p>Digital Security Planner replaces paper markups, scattered phone photos, and emailed PDF revisions with one live floor plan shared by sales, estimators, and field engineers.</p>
+        </div>
+        <div class="comparison-grid">
+          <div class="an-card comparison-card reveal">
+            <span class="an-badge an-badge--subtle an-badge--muted">The Old Workflow</span>
+            <h3 style="margin-top: var(--spacing-3);">Paper Plans, Unmarked Photos &amp; PDF Chaos</h3>
+            <ul class="comparison-list comparison-list--before">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span>1 hour walking a site turns into 3 hours of redraws back at the desk.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span>40 unmarked phone photos you have to match back to doors and hallways later.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span>Generic PDF markup tools that do not understand camera FOV or security hardware.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span>Emailed revisions that leave sales, estimating, and install on different versions.</span></li>
+            </ul>
+          </div>
+          <div class="an-card comparison-card comparison-card--highlight reveal">
+            <span class="an-badge an-badge--subtle an-badge--primary">With Digital Security Planner</span>
+            <h3 style="margin-top: var(--spacing-3);">One Live Floor Plan From Site Walk to Proposal</h3>
+            <ul class="comparison-list comparison-list--after">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Import blueprints or floor plans and place IP cameras, access control readers, and sensors on-site.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Attach site photos, mounting notes, and device specs directly to each location.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Visualize camera fields of view and sensor coverage automatically as you design.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Edit simultaneously with your team in real time and export clean PDF/JPEG client proposals.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Capabilities</span>
+          <h2>Built for Electronic Security Design Teams</h2>
+          <p>Every tool in Digital Security Planner is engineered around how integrators survey sites, place hardware, and present proposals.</p>
         </div>
         <div class="card-grid">
           <div class="an-card product-card reveal">
             <div class="product-card__top">
               <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg></div>
               <h3>Digital Site Surveys</h3>
-              <p>Capture site details digitally with photos, measurements, and notes all in one place.</p>
+              <p>Capture site details digitally with photos, measurements, and mounting notes attached directly to each floor-plan marker.</p>
             </div>
           </div>
           <div class="an-card product-card reveal">
             <div class="product-card__top">
               <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></div>
               <h3>Floor Plan Integration</h3>
-              <p>Import floor plans and blueprints, then overlay your security system design directly on top.</p>
+              <p>Import architectural floor plans and blueprints, then lay out cameras, doors, and intrusion zones directly on top.</p>
             </div>
           </div>
           <div class="an-card product-card reveal">
             <div class="product-card__top">
               <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></div>
-              <h3>Equipment Library</h3>
-              <p>Access a structured library of security equipment with detailed technical specifications.</p>
+              <h3>Security Equipment Library</h3>
+              <p>Place IP cameras, access control readers, intrusion sensors, and panels with real field-of-view and mounting specs.</p>
             </div>
           </div>
           <div class="an-card product-card reveal">
             <div class="product-card__top">
               <div class="icon-box icon-box--accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
               <h3>Real-Time Collaboration</h3>
-              <p>Multiple team members can view and edit the same design simultaneously, with changes appearing instantly for everyone.</p>
+              <p>Multiple team members view and edit the same design simultaneously, seeing updates appear instantly across office and field.</p>
             </div>
           </div>
           <div class="an-card product-card reveal">
             <div class="product-card__top">
               <div class="icon-box icon-box--accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div>
               <h3>Coverage Visualization</h3>
-              <p>See camera fields of view and sensor coverage areas rendered automatically on your layouts.</p>
+              <p>See camera fields of view and sensor coverage areas rendered automatically so you catch blind spots before install.</p>
             </div>
           </div>
           <div class="an-card product-card reveal">
             <div class="product-card__top">
               <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></div>
               <h3>Professional Exports</h3>
-              <p>Export your completed designs as high-quality PDF documents or JPEG images for proposals and documentation.</p>
+              <p>Export clean, detailed PDF documents or JPEG images ready for client proposals, submittals, and install handoffs.</p>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Workflow</span>
-          <h2>From Survey to Professional Design</h2>
-        </div>
-        <div class="card-grid">
-          <div class="an-card feature-card reveal">
-            <div class="icon-box mono" aria-hidden="true">1</div>
-            <div class="feature-card__body"><h3>Survey the Site</h3><p>Capture photos, measurements, and notes during your site visit.</p></div>
-          </div>
-          <div class="an-card feature-card reveal">
-            <div class="icon-box mono" aria-hidden="true">2</div>
-            <div class="feature-card__body"><h3>Import Floor Plans</h3><p>Upload existing blueprints or create new layouts from scratch.</p></div>
-          </div>
-          <div class="an-card feature-card reveal">
-            <div class="icon-box mono" aria-hidden="true">3</div>
-            <div class="feature-card__body"><h3>Place Equipment</h3><p>Drag and drop cameras, sensors, and panels onto your layout.</p></div>
-          </div>
-          <div class="an-card feature-card reveal">
-            <div class="icon-box mono" aria-hidden="true">4</div>
-            <div class="feature-card__body"><h3>Collaborate in Real-Time</h3><p>Work together with your team, seeing everyone's changes instantly.</p></div>
-          </div>
-          <div class="an-card feature-card reveal">
-            <div class="icon-box mono" aria-hidden="true">5</div>
-            <div class="feature-card__body"><h3>Visualize Coverage</h3><p>View camera angles and sensor coverage rendered on your design.</p></div>
-          </div>
-          <div class="an-card feature-card reveal">
-            <div class="icon-box mono" aria-hidden="true">6</div>
-            <div class="feature-card__body"><h3>Export &amp; Present</h3><p>Generate professional PDF or JPEG exports to share with clients.</p></div>
           </div>
         </div>
       </div>
@@ -244,26 +231,52 @@
     <section class="section section--surface">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Benefits</span>
-          <h2>Why Teams Love Digital Security Planner</h2>
+          <span class="eyebrow">Workflow</span>
+          <h2>From Site Walk to Client Proposal in 6 Steps</h2>
         </div>
-        <div class="card-grid card-grid--two">
+        <div class="card-grid">
           <div class="an-card feature-card reveal">
-            <div class="icon-box icon-box--accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
-            <div class="feature-card__body"><h3>True Real-Time Collaboration</h3><p>Multiple users can work on the same design at the same time—seeing updates appear instantly across office and field.</p></div>
+            <div class="icon-box mono" aria-hidden="true">1</div>
+            <div class="feature-card__body"><h3>Survey the Site</h3><p>Capture photos, measurements, and notes during your walk-through.</p></div>
           </div>
           <div class="an-card feature-card reveal">
-            <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
-            <div class="feature-card__body"><h3>Fewer Errors</h3><p>Reduce costly rework with accurate measurements, equipment specifications, and automatic coverage visualization.</p></div>
+            <div class="icon-box mono" aria-hidden="true">2</div>
+            <div class="feature-card__body"><h3>Import Floor Plans</h3><p>Upload blueprints or create clean layouts directly in the workspace.</p></div>
           </div>
           <div class="an-card feature-card reveal">
-            <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
-            <div class="feature-card__body"><h3>Professional Presentations</h3><p>Win customer confidence with polished, detailed system designs exported as clean PDF or JPEG deliverables.</p></div>
+            <div class="icon-box mono" aria-hidden="true">3</div>
+            <div class="feature-card__body"><h3>Place Security Hardware</h3><p>Drop cameras, readers, sensors, and panels onto your floor plan.</p></div>
           </div>
           <div class="an-card feature-card reveal">
-            <div class="icon-box icon-box--accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></div>
-            <div class="feature-card__body"><h3>Future Nexus Integration</h3><p>Planned integration with Nexus ERP will enable seamless handoff from system design to project management.</p></div>
+            <div class="icon-box mono" aria-hidden="true">4</div>
+            <div class="feature-card__body"><h3>Collaborate Live</h3><p>Review with estimators and project engineers in real time.</p></div>
           </div>
+          <div class="an-card feature-card reveal">
+            <div class="icon-box mono" aria-hidden="true">5</div>
+            <div class="feature-card__body"><h3>Verify Coverage</h3><p>Check camera angles and sensor zones before quoting or ordering.</p></div>
+          </div>
+          <div class="an-card feature-card reveal">
+            <div class="icon-box mono" aria-hidden="true">6</div>
+            <div class="feature-card__body"><h3>Export &amp; Present</h3><p>Deliver polished PDF or JPEG plans to customers and install crews.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container">
+        <div class="trust-callout reveal">
+          <div>
+            <span class="eyebrow">Data Confidentiality</span>
+            <h2>Your Floor Plans Stay Yours. Zero AI Training.</h2>
+            <p>Electronic security integrators handle sensitive building layouts for schools, hospitals, banks, and commercial campuses. We treat your project data with the same discipline you bring to physical security.</p>
+          </div>
+          <ul class="trust-callout__points">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span><strong>No AI training on your data</strong> — never used to train internal or third-party AI/ML models.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span><strong>Encrypted in transit &amp; at rest</strong> on AWS cloud infrastructure.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span><strong>Role-based access controls</strong> managed through Aurora Identity.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span><strong>Full data ownership</strong> — export or delete your designs anytime (<a href="terms-of-service.html">Terms</a>).</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -271,9 +284,10 @@
     <section class="cta-band">
       <div class="container">
         <div class="cta-band__inner">
-          <h2>Join the Digital Security Planner Beta</h2>
-          <p>Be among the first to experience collaborative security system design. We are looking for integrators to help shape the product.</p>
-          <a href="contact.html" class="an-btn an-btn--lg">Join Beta</a>
+          <span class="eyebrow">Free Beta &middot; Founding Partner Pricing</span>
+          <h2>Ready to Test Digital Security Planner With Your Team?</h2>
+          <p>The Beta is 100% free, and partners who join during Beta receive heavily discounted long-term access—plus direct input into our roadmap and equipment library.</p>
+          <a href="contact.html?interest=digital-security-planner" class="an-btn an-btn--lg">Request Free Beta Access</a>
         </div>
       </div>
     </section>
@@ -287,14 +301,13 @@
             <span class="brand-mark" aria-hidden="true">AN</span>
             <span>Aurora Nexus</span>
           </a>
-          <p>Focused software built by security industry veterans to solve real operational problems for physical security integrators.</p>
+          <p>A software development company building focused, reliable tools for the electronic security industry.</p>
         </div>
         <div class="footer-col">
           <h2>Products</h2>
           <ul>
-            <li><a href="digital-security-planner.html">Digital Security Planner</a></li>
-            <li><a href="aurora-verify.html">Aurora Verify</a></li>
-            <li><a href="nexus-erp.html">Nexus ERP</a></li>
+            <li><a href="digital-security-planner.html">Digital Security Planner (Beta)</a></li>
+            <li><a href="labs.html">Future Concepts &amp; Labs</a></li>
           </ul>
         </div>
         <div class="footer-col">

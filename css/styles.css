@@ -589,6 +589,132 @@ p {
   color: rgb(var(--color-text-secondary));
 }
 
+/* Before / After workflow comparison */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-6);
+}
+
+.comparison-card {
+  padding: var(--spacing-6);
+}
+
+.comparison-card--highlight {
+  border-color: rgb(var(--color-primary) / 0.45);
+  box-shadow: var(--shadow-elevation-2);
+}
+
+.comparison-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin: var(--spacing-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comparison-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2-5);
+  color: rgb(var(--color-text-secondary));
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+.comparison-list svg {
+  width: var(--spacing-4);
+  height: var(--spacing-4);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.comparison-list--before svg {
+  color: rgb(var(--color-error));
+}
+
+.comparison-list--after svg {
+  color: rgb(var(--color-success));
+}
+
+/* Floor-plan confidentiality & zero-AI-training callout */
+.trust-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: var(--spacing-8);
+  align-items: center;
+  padding: var(--spacing-8);
+  border: 1px solid rgb(var(--color-primary) / 0.25);
+  border-radius: var(--radius-xl);
+  background: rgb(var(--color-background));
+  box-shadow: var(--shadow-elevation-2);
+}
+
+.trust-callout__points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trust-callout__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2-5);
+  color: rgb(var(--color-text-primary));
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.trust-callout__points svg {
+  width: var(--spacing-5);
+  height: var(--spacing-5);
+  color: rgb(var(--color-accent));
+  flex-shrink: 0;
+}
+
+/* Beta partner perks box */
+.beta-perks {
+  margin-top: var(--spacing-6);
+  padding: var(--spacing-5);
+  border: 1px solid rgb(var(--color-primary) / 0.3);
+  border-radius: var(--radius-lg);
+  background: rgb(var(--color-primary) / 0.05);
+}
+
+.beta-perks h3 {
+  margin-bottom: var(--spacing-3);
+  font-size: var(--font-size-md);
+}
+
+.beta-perks ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beta-perks li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  color: rgb(var(--color-text-secondary));
+  font-size: var(--font-size-sm);
+}
+
+.beta-perks svg {
+  width: var(--spacing-4);
+  height: var(--spacing-4);
+  margin-top: 3px;
+  color: rgb(var(--color-primary));
+  flex-shrink: 0;
+}
+
 /* ========================================
    Page Header & CTA
    ======================================== */
@@ -831,7 +957,8 @@ p {
    ======================================== */
 @media (max-width: 1024px) {
   .hero-grid,
-  .contact-grid {
+  .contact-grid,
+  .trust-callout {
     grid-template-columns: 1fr;
     gap: var(--spacing-8);
   }
@@ -852,6 +979,9 @@ p {
 }
 
 @media (max-width: 768px) {
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
   .container {
     padding: 0 var(--spacing-4);
   }

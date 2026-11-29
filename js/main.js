@@ -72,6 +72,18 @@ document.addEventListener('DOMContentLoaded', function () {
   // Contact form handling with accessible inline validation & feedback
   var contactForm = document.getElementById('contact-form');
   if (contactForm) {
+    var params = new URLSearchParams(window.location.search);
+    var preselectedInterest = params.get('interest');
+    var interestSelect = contactForm.querySelector('select[name="interest"]');
+    if (preselectedInterest && interestSelect) {
+      var matchingOption = interestSelect.querySelector(
+        'option[value="' + preselectedInterest.replace(/"/g, '') + '"]',
+      );
+      if (matchingOption) {
+        interestSelect.value = preselectedInterest;
+      }
+    }
+
     var feedbackEl = document.getElementById('form-feedback');
     var requiredFields = [
       { name: 'firstName', label: 'First name' },
