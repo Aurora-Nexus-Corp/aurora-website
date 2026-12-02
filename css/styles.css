@@ -76,12 +76,9 @@ p {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);
-  margin-bottom: var(--spacing-4);
-  padding: var(--spacing-1) var(--spacing-3);
-  border: 1px solid rgb(var(--color-primary) / 0.25);
-  border-radius: var(--radius-full);
-  background: rgb(var(--color-primary) / 0.08);
+  margin-bottom: var(--spacing-3);
   color: rgb(var(--color-primary));
+  font-family: var(--font-family-mono);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
@@ -137,6 +134,14 @@ p {
 
 .brand-logo:hover {
   text-decoration: none;
+}
+
+.brand-mark-img {
+  display: block;
+  width: var(--spacing-8);
+  height: var(--spacing-8);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
 }
 
 .brand-mark {
@@ -291,6 +296,26 @@ p {
   max-width: 680px;
   margin: 0 auto var(--spacing-12);
   text-align: center;
+}
+
+.section-header--left {
+  max-width: 760px;
+  margin: 0 0 var(--spacing-10);
+  text-align: left;
+}
+
+.section-header--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--spacing-8);
+  align-items: end;
+  max-width: none;
+  margin: 0 0 var(--spacing-10);
+  text-align: left;
+}
+
+.section-header--split h2 {
+  margin-bottom: 0;
 }
 
 .section-header h2 {
@@ -448,6 +473,10 @@ p {
 }
 
 .showcase-card__media {
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-bottom: 1px solid rgb(var(--color-border-default));
   background: rgb(var(--color-surface));
   overflow: hidden;
@@ -456,7 +485,8 @@ p {
 .showcase-card__media img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
 }
 
 .showcase-card__body {
@@ -864,6 +894,174 @@ p {
   font-weight: var(--font-weight-bold);
 }
 
+/* Milestone capability checklists */
+.timeline-step__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+
+.timeline-step__ver {
+  color: rgb(var(--color-text-secondary));
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+
+.milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2-5);
+  margin: var(--spacing-2) 0 0;
+  padding: var(--spacing-4) 0 0;
+  border-top: 1px solid rgb(var(--color-border-default));
+  list-style: none;
+}
+
+.milestone-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  color: rgb(var(--color-text-secondary));
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+.milestone-list li strong {
+  color: rgb(var(--color-text-primary));
+  font-weight: var(--font-weight-semibold);
+}
+
+.milestone-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 7px;
+  border-radius: var(--radius-full);
+  background: rgb(var(--color-border-strong));
+  flex-shrink: 0;
+}
+
+.milestone-dot--done {
+  background: rgb(var(--color-success));
+}
+
+.milestone-dot--next {
+  background: rgb(var(--color-primary));
+}
+
+.milestone-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-5);
+  margin-bottom: var(--spacing-6);
+  color: rgb(var(--color-text-secondary));
+  font-size: var(--font-size-xs);
+}
+
+.milestone-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.milestone-legend__item .milestone-dot {
+  margin-top: 0;
+}
+
+/* Interactive real-screenshot product walkthrough */
+.walkthrough {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+}
+
+.walkthrough__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+  padding-bottom: var(--spacing-3);
+  border-bottom: 1px solid rgb(var(--color-border-default));
+}
+
+.walkthrough__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-3-5);
+  border: 1px solid rgb(var(--color-border-default));
+  border-radius: var(--radius-md);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-text-secondary));
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--easing-ease-in-out),
+    border-color var(--duration-fast) var(--easing-ease-in-out),
+    background-color var(--duration-fast) var(--easing-ease-in-out);
+}
+
+.walkthrough__tab:hover {
+  border-color: rgb(var(--color-border-strong));
+  color: rgb(var(--color-text-primary));
+}
+
+.walkthrough__tab[aria-selected='true'] {
+  border-color: rgb(var(--color-primary));
+  background: rgb(var(--color-primary) / 0.08);
+  color: rgb(var(--color-primary));
+  font-weight: var(--font-weight-semibold);
+}
+
+.walkthrough__panel[hidden] {
+  display: none;
+}
+
+.walkthrough__caption {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--spacing-6);
+  align-items: start;
+  margin-top: var(--spacing-5);
+  padding: var(--spacing-5) var(--spacing-6);
+  border: 1px solid rgb(var(--color-border-default));
+  border-radius: var(--radius-lg);
+  background: rgb(var(--color-background));
+}
+
+.walkthrough__caption h3 {
+  margin-bottom: var(--spacing-1-5);
+  font-size: var(--font-size-lg);
+}
+
+.walkthrough__caption p {
+  font-size: var(--font-size-sm);
+}
+
+.walkthrough__points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.walkthrough__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  color: rgb(var(--color-text-secondary));
+  font-size: var(--font-size-sm);
+}
+
+.walkthrough__points li strong {
+  color: rgb(var(--color-text-primary));
+}
+
 /* ========================================
    Page Header & CTA
    ======================================== */
@@ -1107,9 +1305,11 @@ p {
 @media (max-width: 1024px) {
   .hero-grid,
   .contact-grid,
-  .trust-callout {
+  .trust-callout,
+  .section-header--split,
+  .walkthrough__caption {
     grid-template-columns: 1fr;
-    gap: var(--spacing-8);
+    gap: var(--spacing-6);
   }
 
   .card-grid,

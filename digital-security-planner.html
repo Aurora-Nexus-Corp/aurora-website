@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Digital Security Planner (Module 1 of IntegratorOS) — git-like Design Revisions, real-time collaboration, Component-level Elements, wall-aware planned Coverage, and open MCP. Closed beta December 7.">
+  <meta name="description" content="Digital Security Planner (Module 1 of IntegratorOS): CAD and PDF Backgrounds, slot-based Elements, visual Design Revision diffs, vector PDF and DXF exports, unpaywalled Bills of Materials, and OAuth 2.1 MCP.">
   <meta property="og:title" content="Digital Security Planner | Aurora Nexus">
-  <meta property="og:description" content="Digital Security Planner (Module 1 of IntegratorOS) — git-like Design Revisions, real-time collaboration, Component-level Elements, wall-aware planned Coverage, and open MCP. Closed beta December 7.">
+  <meta property="og:description" content="Digital Security Planner (Module 1 of IntegratorOS): CAD and PDF Backgrounds, slot-based Elements, visual Design Revision diffs, vector PDF and DXF exports, unpaywalled Bills of Materials, and OAuth 2.1 MCP.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.auroranexus.ai/digital-security-planner.html">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Digital Security Planner | Aurora Nexus</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,system-ui,sans-serif' font-size='14' font-weight='700'%3EAN%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/aurora-nexus-mark.svg">
+  <link rel="apple-touch-icon" href="assets/brand/aurora-nexus-apple-touch-icon-180.png">
   <script>
     try {
       var t = localStorage.getItem('aurora-theme');
@@ -35,7 +37,7 @@
     <div class="container">
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="index.html" class="brand-logo">
-          <span class="brand-mark" aria-hidden="true">AN</span>
+          <img src="assets/brand/aurora-nexus-mark.svg" alt="" width="32" height="32" class="brand-mark-img">
           <span>Aurora Nexus</span>
         </a>
 
@@ -57,9 +59,9 @@
           <li><a href="about.html" class="nav-link">About</a></li>
           <li class="nav-actions">
             <button type="button" class="an-btn an-btn--ghost an-btn--icon an-btn--sm theme-toggle-btn" data-an-theme-toggle aria-label="Toggle color theme" title="Toggle light or dark theme">
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-          </button>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+            </button>
             <a href="https://app.auroranexus.ai" class="an-btn an-btn--outline an-btn--sm" target="_blank" rel="noopener noreferrer">Log in</a>
             <a href="contact.html?interest=digital-security-planner" class="an-btn an-btn--sm">Join the beta</a>
           </li>
@@ -74,28 +76,28 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <span class="eyebrow">Digital Security Planner &middot; Module 1 of IntegratorOS</span>
-            <h1>Security system design built on <span class="text-accent">real engineering architecture</span></h1>
-            <p class="hero-lead">Digital Security Planner replaces flat "icons on a JPEG" survey tools, manufacturer-locked calculators, and manual Bluebeam + Excel patchworks with "git"-like Design Revisions, live multi-user collaboration, Component-level Elements, and instant Bill of Materials deltas.</p>
+            <h1>Security system design built on structured engineering records</h1>
+            <p class="hero-lead">Upload PDF, image, DWG, or DXF Backgrounds, calibrate Scale in feet or meters, specify real hardware into typed Component slots, compare Revisions directly on the Drawing, and export vector PDFs, DXF files, and Bills of Materials.</p>
             <div class="hero-actions">
-              <a href="contact.html?interest=digital-security-planner" class="an-btn an-btn--lg">Join the Dec 7 closed beta</a>
-              <a href="#differentiators" class="an-btn an-btn--outline an-btn--lg">See the 6 differentiators</a>
+              <a href="contact.html?interest=digital-security-planner" class="an-btn an-btn--lg">Request Dec 7 beta access</a>
+              <a href="#walkthrough" class="an-btn an-btn--outline an-btn--lg">Inspect the staging app</a>
             </div>
             <div class="hero-meta">
-              <span class="hero-meta__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Closed beta Dec 7 &middot; Open beta Jan 13 &middot; Full launch Apr 5</span>
-              <span class="hero-meta__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Free during beta + heavily discounted long-term partner pricing</span>
+              <span class="hero-meta__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Private beta (v0.1) Dec 7 &middot; Public beta (v0.2) Jan 13 &middot; 1.0 Apr 5 &middot; <a href="#roadmap">See roadmap</a></span></span>
+              <span class="hero-meta__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Free during beta, with a permanent free tier at 1.0</span>
             </div>
           </div>
           <div class="ui-preview" aria-label="Digital Security Planner live Drawing editor screenshot">
             <div class="ui-preview__bar">
               <span class="ui-preview__dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="ui-preview__title">A1.01 — Level 1 Floor Plan &middot; Scale 14.0 px/ft</span>
-              <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">Closed beta Dec 7</span>
+              <span class="ui-preview__title">A1.01 &middot; DXF Background &middot; Live staging build</span>
+              <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">v0.1 Dec 7</span>
             </div>
             <div class="ui-preview__body" style="padding: 0;">
               <img
                 class="ui-preview__img"
                 src="assets/dsp/dsp-canvas-floor-plan-fov.png"
-                alt="Digital Security Planner Drawing editor showing calibrated commercial Background, planned camera Coverage cones, access-control Door Elements, and measured Cable Runs"
+                alt="Digital Security Planner Drawing editor showing a calibrated DXF architectural Background, intended camera Coverage clipped by Obstructions, Access Control Doors, Intercom, Cat6A and Composite Cable Runs, Annotations, live collaborator presence, and CAD layer controls"
                 width="2880"
                 height="1800"
                 loading="eager"
@@ -107,22 +109,187 @@
       </div>
     </section>
 
-    <section id="differentiators" class="section section--surface">
+    <section id="walkthrough" class="section section--surface">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">6 structural differentiators</span>
-          <h2>Why DSP is fundamentally different</h2>
-          <p>Built by people who understand card readers, REX sensors, Door Position Switches, IDFs, MDFs, Cat6A slack, and architectural scales.</p>
+        <div class="section-header section-header--split">
+          <div>
+            <span class="eyebrow">Current staging build</span>
+            <h2>Walk through the application</h2>
+          </div>
+          <p>Every screen below was captured directly from our current staging build on a multi-floor commercial security Design. Switch tabs to inspect the Drawing editor, visual Revision comparison, Component slots, sheet exports, Bill of Materials, and Catalog.</p>
+        </div>
+
+        <div class="walkthrough" data-walkthrough>
+          <div class="walkthrough__tabs" role="tablist" aria-label="Digital Security Planner screens">
+            <button type="button" class="walkthrough__tab" role="tab" id="tab-editor" aria-controls="panel-editor" aria-selected="true" tabindex="0">1. Drawing editor &amp; CAD</button>
+            <button type="button" class="walkthrough__tab" role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1">2. Revision compare</button>
+            <button type="button" class="walkthrough__tab" role="tab" id="tab-inspector" aria-controls="panel-inspector" aria-selected="false" tabindex="-1">3. Component slots</button>
+            <button type="button" class="walkthrough__tab" role="tab" id="tab-export" aria-controls="panel-export" aria-selected="false" tabindex="-1">4. Exported sheets</button>
+            <button type="button" class="walkthrough__tab" role="tab" id="tab-bom" aria-controls="panel-bom" aria-selected="false" tabindex="-1">5. Bill of Materials</button>
+            <button type="button" class="walkthrough__tab" role="tab" id="tab-catalog" aria-controls="panel-catalog" aria-selected="false" tabindex="-1">6. Catalog &amp; import</button>
+          </div>
+
+          <div class="walkthrough__panel" role="tabpanel" id="panel-editor" aria-labelledby="tab-editor">
+            <div class="ui-preview">
+              <div class="ui-preview__bar">
+                <span class="ui-preview__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="ui-preview__title">Drawing editor &middot; A1.01 Level 1 Floor Plan (DXF Background)</span>
+                <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Live on staging</span>
+              </div>
+              <div class="ui-preview__body" style="padding: 0;">
+                <img class="ui-preview__img" src="assets/dsp/dsp-canvas-floor-plan-fov.png" alt="Drawing editor with calibrated DXF Background, ray-cast intended camera Coverage, Access Control Doors, Cable Runs, Callout and Dimension Annotations, collaborator presence, and Choose CAD layers button" width="2880" height="1800" decoding="async">
+              </div>
+            </div>
+            <div class="walkthrough__caption">
+              <div>
+                <h3>Calibrated CAD and PDF Backgrounds with live collaboration</h3>
+                <p>Set Scale right on upload from a known measurement, a printed architectural ratio, or a CAD file's embedded units, and toggle CAD layers without shifting placed Elements.</p>
+              </div>
+              <ul class="walkthrough__points">
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>DWG, DXF, PDF, PNG, JPEG, and WebP:</strong> hide furniture or annotation layers in architectural CAD files while keeping exact coordinates.</span></li>
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Wall-clipped intended Coverage &amp; Annotations:</strong> 2D ray-cast Field of View polygons stop at drawn Obstructions, alongside text, callouts, arrows, shapes, and dimension lines.</span></li>
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Desktop and upright tablet layouts:</strong> live SignalR presence for multiple engineers, plus touch drawers, 45-degree line snapping, and long-press menus for field walks.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="walkthrough__panel" role="tabpanel" id="panel-compare" aria-labelledby="tab-compare" hidden>
+            <div class="ui-preview">
+              <div class="ui-preview__bar">
+                <span class="ui-preview__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="ui-preview__title">Compare mode &middot; After customer review vs. Site walk baseline</span>
+                <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Live on staging</span>
+              </div>
+              <div class="ui-preview__body" style="padding: 0;">
+                <img class="ui-preview__img" src="assets/dsp/dsp-revision-compare.png" alt="Visual Revision comparison directly on the Drawing showing added Elements ringed in green, removed Elements faded in place, and moved Elements connected by dashed lines from their previous locations" width="2880" height="1800" decoding="async">
+              </div>
+            </div>
+            <div class="walkthrough__caption">
+              <div>
+                <h3>Compare Revisions directly on the Drawing</h3>
+                <p>Every Element and Cable Run keeps its identity across immutable Revisions, so value engineering and customer scope changes never overwrite your baseline.</p>
+              </div>
+              <ul class="walkthrough__points">
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Visual overlay on the floor:</strong> added Elements and Cable Runs are highlighted, removed items appear faded where they stood, and moved cameras show a dashed line from their earlier spot.</span></li>
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Read-only safety:</strong> viewing an earlier Revision or comparing two Revisions locks editing tools automatically so historical snapshots stay intact.</span></li>
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Bill of Materials delta:</strong> open the Design comparison summary to inspect exact product count and cable length changes between any two Revisions.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="walkthrough__panel" role="tabpanel" id="panel-inspector" aria-labelledby="tab-inspector" hidden>
+            <div class="ui-preview">
+              <div class="ui-preview__bar">
+                <span class="ui-preview__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="ui-preview__title">Element Inspector &middot; Typed Component slots &amp; multi-sensor Coverage</span>
+                <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Live on staging</span>
+              </div>
+              <div class="ui-preview__body" style="padding: 0;">
+                <img class="ui-preview__img" src="assets/dsp/dsp-canvas-inspector-fov.png" alt="Element Inspector showing CAM-02 with two independent Sensors and typed Component slots filled with specific Axis Communications camera and mount part numbers" width="2880" height="1800" decoding="async">
+              </div>
+            </div>
+            <div class="walkthrough__caption">
+              <div>
+                <h3>Elements built from typed Component slots, not flat stickers</h3>
+                <p>Designers can rough in Doors, Cameras, Network Racks, and Enclosures during a site walk with empty slots, then attach specific Manufacturer part numbers when engineering the job.</p>
+              </div>
+              <ul class="walkthrough__points">
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Required and optional slots:</strong> a Door tracks its Entry Reader, Exit Reader, Lock, Door Position Switch, REX, Power Supply, Back Box, and Accessories on one Element.</span></li>
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Up to 8 Sensors per camera:</strong> configure fixed, panoramic multi-sensor, PTZ, and fisheye Coverage in Imperial or Metric Length units.</span></li>
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Photos and PDFs on Elements:</strong> attach field-walk ceiling photos or cutsheets directly to an Element, preserved across every Revision.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="walkthrough__panel" role="tabpanel" id="panel-export" aria-labelledby="tab-export" hidden>
+            <div class="ui-preview">
+              <div class="ui-preview__bar">
+                <span class="ui-preview__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="ui-preview__title">Exported architectural sheet &middot; Symbol legend, scale bar &amp; title block</span>
+                <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Live on staging</span>
+              </div>
+              <div class="ui-preview__body" style="padding: 0;">
+                <img class="ui-preview__img" src="assets/dsp/dsp-exported-drawing.png" alt="Exported architectural Drawing sheet showing the calibrated floor, Elements, Cable Runs, Symbol legend with counts, intended coverage planning note, graphic scale bar, and title block" width="3400" height="2200" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="walkthrough__caption">
+              <div>
+                <h3>Architectural PDFs, AutoCAD DXF overlays, and Bluebeam markups</h3>
+                <p>Produce clean deliverables on standard paper sizes (Letter, Tabloid, ARCH C, ANSI D, ARCH D, ARCH E1, or original PDF sheet size) independent of browser zoom.</p>
+              </div>
+              <ul class="walkthrough__points">
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Vector PDFs stay sharp:</strong> PDF Backgrounds embed as vector pages with a PDF measure dictionary so Acrobat and Revu measurement tools read real distances.</span></li>
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Automatic legends &amp; non-overlapping labels:</strong> Symbol legends tally only what appears on that sheet, and Element Names step clear of adjacent Symbols.</span></li>
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>DXF CAD &amp; Bluebeam Revu exports:</strong> write Elements onto CAD Backgrounds as rotated <code>DSP-*</code> blocks in model-space coordinates, or export PDF markups for Revu trial workflows.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="walkthrough__panel" role="tabpanel" id="panel-bom" aria-labelledby="tab-bom" hidden>
+            <div class="ui-preview">
+              <div class="ui-preview__bar">
+                <span class="ui-preview__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="ui-preview__title">Bill of Materials &middot; Placed Elements, specified Products &amp; Cable Runs</span>
+                <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Live on staging</span>
+              </div>
+              <div class="ui-preview__body" style="padding: 0;">
+                <img class="ui-preview__img" src="assets/dsp/dsp-design-bom.png" alt="Bill of Materials showing placed Element counts with slot completion status alongside Manufacturer Products and Excel/CSV download buttons" width="2880" height="1800" decoding="async">
+              </div>
+            </div>
+            <div class="walkthrough__caption">
+              <div>
+                <h3>A Bill of Materials that catches unspecified hardware</h3>
+                <p>Because slots start empty rather than hiding behind fake placeholder parts, the Bill of Materials shows both your Element counts and whether any required slots still need a Product chosen.</p>
+              </div>
+              <ul class="walkthrough__points">
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Elements + Products + Cable Runs:</strong> counts New, Existing, and Remove Dispositions separately, plus measured cable runs and configurable slack to order.</span></li>
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Excel (.xlsx) and CSV included:</strong> download multi-sheet workbooks or CSV files in your Organization's Length unit on every plan.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="walkthrough__panel" role="tabpanel" id="panel-catalog" aria-labelledby="tab-catalog" hidden>
+            <div class="ui-preview">
+              <div class="ui-preview__bar">
+                <span class="ui-preview__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="ui-preview__title">Catalog &middot; Fixed Element library &amp; multi-manufacturer Products</span>
+                <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Live on staging</span>
+              </div>
+              <div class="ui-preview__body" style="padding: 0;">
+                <img class="ui-preview__img" src="assets/dsp/dsp-catalog-products.png" alt="Catalog Products tab showing multi-manufacturer security hardware filtered by system and slot compatibility, with Import products and New product actions" width="2880" height="1800" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="walkthrough__caption">
+              <div>
+                <h3>Multi-manufacturer Catalog with spreadsheet import</h3>
+                <p>Combine Video Surveillance, Access Control, Intrusion Detection, Intercom, and Network Products from any Manufacturer in one Organization Catalog.</p>
+              </div>
+              <ul class="walkthrough__points">
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>CSV &amp; Excel (.xlsx) import:</strong> upload up to 5,000 rows, map Manufacturer, Part Number, Category, and camera lens/resolution columns, preview row errors, and undo imports in one click.</span></li>
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Slot-aware filtering:</strong> when specifying an Element on a Drawing, the Product picker narrows automatically to hardware that fits that exact slot.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="differentiators" class="section">
+      <div class="container">
+        <div class="section-header section-header--left">
+          <span class="eyebrow">Architecture</span>
+          <h2>Six engineering choices behind Digital Security Planner</h2>
+          <p>Built specifically for estimators, sales engineers, and project teams who deal with reissued architectural plans, multi-line hardware specs, and revision rounds.</p>
         </div>
         <div class="card-grid card-grid--two">
           <article class="an-card product-card reveal">
             <div class="product-card__top">
               <div class="product-card__head">
                 <span class="diff-num">01</span>
-                <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">Zero lost work</span>
+                <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">Design history</span>
               </div>
-              <h3>"Git"-like Design Revisions &amp; branching history</h3>
-              <p>Security Designs evolve constantly between site walk, value engineering, customer review, and award. Every Element and Cable Run keeps a permanent identity across immutable Revisions. Branch a value-engineered option, compare Revisions side-by-side on the Drawing, see what moved, and get an instant <code>+ / &minus;</code> Bill of Materials and cable footage delta—with each Revision preserving its exact Background.</p>
+              <h3>Immutable Revisions with visual Drawing and BOM diffs</h3>
+              <p>Create a Revision before customer review or value engineering, return to an earlier snapshot without losing current work, and compare any two Revisions directly on the Drawing or as a product-and-cable Bill of Materials delta.</p>
             </div>
           </article>
 
@@ -130,10 +297,10 @@
             <div class="product-card__top">
               <div class="product-card__head">
                 <span class="diff-num">02</span>
-                <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Free Viewer seats</span>
+                <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">Relational model</span>
               </div>
-              <h3>True real-time multi-user Design collaboration</h3>
-              <p>Multiple sales engineers, estimators, and reviewers can work on the same Drawing simultaneously with live presence, threaded and resolvable pinned Comments, and clean role boundaries (<code>Admin</code>, <code>Editor</code>, <code>Viewer</code>)—with free Viewers so field and sales teammates are never taxed per seat. No check-out locks, no silent overwrites, and no expiring share links.</p>
+              <h3>Customers, Campus Sites, and slot-based Elements</h3>
+              <p>Sites, Buildings, and Site Segments belong to the Customer record and outlive any single job. Each Element holds typed Component slots for real Manufacturer Products rather than scattering four disconnected icons around every doorway.</p>
             </div>
           </article>
 
@@ -141,10 +308,10 @@
             <div class="product-card__top">
               <div class="product-card__head">
                 <span class="diff-num">03</span>
-                <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">Relational model</span>
+                <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">CAD &amp; PDF native</span>
               </div>
-              <h3>Built on real security architecture—not flat stickers</h3>
-              <p>Sites and Site Segments (floors, roofs, parking lots, campus Buildings) belong to the Customer's Site and outlive any single job. Drop one Door Element using an Assembly (such as <em>Door with reader in and out</em> or <em>Vehicle gate</em>) and DSP automatically tracks its Entry Reader, Lock, Door Position Switch, and REX as distinct Components in the Bill of Materials. Multi-sensor Cameras support up to 8 independent Sensors with 2D ray-cast planned Coverage clipping dynamically against drawn Obstructions (walls and partitions) and doorways.</p>
+              <h3>DWG, DXF, and vector PDF Backgrounds</h3>
+              <p>Read AutoCAD DWG and DXF files directly with embedded drawing units and toggleable architectural layers, or upload multi-page PDFs and apply one calibrated Scale across the set. Support both Imperial and Metric Length units per Organization or User.</p>
             </div>
           </article>
 
@@ -152,10 +319,10 @@
             <div class="product-card__top">
               <div class="product-card__head">
                 <span class="diff-num">04</span>
-                <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Open MCP + BYO AI</span>
+                <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Field to office</span>
               </div>
-              <h3>AI-first Design engine + open Model Context Protocol</h3>
-              <p>Describe what a floor needs in plain English (<em>"Dome cameras at exterior entrances and corridors, access control on the server room, Cat6 back to the head end"</em>). DSP reads rooms, corridors, doorways, and title-block scales from the Background, proposes Element placements by role, and auto-routes orthogonal Cable Runs through doorways around Obstructions—faded on canvas to accept, reject, or undo in one click. Connect Claude, ChatGPT, or internal agents via open OAuth 2.1 MCP.</p>
+              <h3>Live multi-user editing, tablet mode, and Element photos</h3>
+              <p>Several teammates can work on the Current Revision simultaneously with live collaborator presence and role checks (Admin, Editor, Viewer). On an upright tablet in the field, side panels convert into touch drawers and photos attach straight to Elements.</p>
             </div>
           </article>
 
@@ -163,10 +330,10 @@
             <div class="product-card__top">
               <div class="product-card__head">
                 <span class="diff-num">05</span>
-                <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">Zero Element caps</span>
+                <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">No artificial caps</span>
               </div>
-              <h3>100% vendor-neutral &amp; zero artificial caps</h3>
-              <p>Aurora Nexus is completely independent—never owned by a lock, camera, or access-control manufacturer. Specify any combination of manufacturers across Video Surveillance, Access Control, Intrusion Detection, Intercom, and Network systems, with zero per-Drawing Element caps and never paywalling Cable Run footage measurement or CSV/Excel Bill of Materials exports.</p>
+              <h3>Independent of hardware brands, with unpaywalled exports</h3>
+              <p>Aurora Nexus is an independent software company, not owned by a camera, lock, or access-control manufacturer. We do not cap Elements per Drawing, and we do not lock Cable Run totals or Excel/CSV Bills of Materials behind upper tiers.</p>
             </div>
           </article>
 
@@ -174,25 +341,25 @@
             <div class="product-card__top">
               <div class="product-card__head">
                 <span class="diff-num">06</span>
-                <span class="an-badge an-badge--subtle an-badge--muted an-badge--sm">IntegratorOS ready</span>
+                <span class="an-badge an-badge--subtle an-badge--muted an-badge--sm">OAuth 2.1 + MCP</span>
               </div>
-              <h3>Clean vector PDFs, Bluebeam handoff &amp; IntegratorOS</h3>
-              <p>Export crisp annotated Drawing PNGs and vector PDFs with custom Symbol legends and title blocks that stay razor-sharp at full architectural scale—plus Bluebeam Revu editable markup exports on the 1.0 horizon. Because DSP is Module 1 of IntegratorOS, today's Customer, Site, and Design flow naturally into tomorrow's Proposals, installation Tasks, Change Orders, and Site Installed Base.</p>
+              <h3>Contract-first APIs and Model Context Protocol server</h3>
+              <p>Every capability is built against a shared OpenAPI contract and exposed through DSP's OAuth 2.1 MCP server under your User and Organization Privileges: 39 read tools in Private Beta, expanding to confirmed write tools and bring-your-own AI models in Public Beta.</p>
             </div>
           </article>
         </div>
-        <p style="margin-top: var(--spacing-6); text-align: center; font-size: var(--font-size-xs);">
-          <em>Planning note: Camera Coverage and Field of View polygons represent intended coverage and planned field of view for design planning only and should always be independently verified against site conditions, obstructions, and applicable codes.</em>
+        <p style="margin-top: var(--spacing-6); font-size: var(--font-size-xs);">
+          <em>Planning note: Coverage shows what the Design intends for planning purposes. It is not a promise of what a camera or sensor will capture, and every layout should be verified against site conditions and applicable codes.</em>
         </p>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section--surface">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Why integrators switch</span>
-          <h2>How DSP compares to legacy workflows</h2>
-          <p>See how Digital Security Planner addresses the structural limits of flat survey apps, manual PDF markup, and manufacturer-locked calculators.</p>
+        <div class="section-header section-header--left">
+          <span class="eyebrow">Workflow comparison</span>
+          <h2>How DSP compares to existing tools</h2>
+          <p>Where flat survey apps, manual PDF markup, and single-brand calculators run into structural limits.</p>
         </div>
         <div class="an-table-wrap">
           <table class="an-table">
@@ -200,51 +367,51 @@
               <tr>
                 <th>Capability</th>
                 <th>Digital Security Planner</th>
-                <th>Legacy survey apps</th>
+                <th>Flat survey apps</th>
                 <th>Manual PDF + Excel</th>
                 <th>Manufacturer calculators</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Elements per Drawing</strong></td>
-                <td><span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Unlimited (zero caps)</span></td>
-                <td>Tiered caps (25 / 250 / 1,000)</td>
-                <td>Manual counting</td>
-                <td>Single-vendor only</td>
+                <td><strong>Background formats</strong></td>
+                <td><span class="an-badge an-badge--subtle an-badge--success an-badge--sm">PDF, DWG, DXF, PNG, JPEG, WebP</span></td>
+                <td>Rasterized images / PDFs</td>
+                <td>PDF only</td>
+                <td>Images / maps</td>
               </tr>
               <tr>
-                <td><strong>Design Revisions &amp; BOM diffs</strong></td>
-                <td><span class="an-badge an-badge--subtle an-badge--success an-badge--sm">"Git"-like immutable Revisions</span></td>
-                <td>Overwritten canvas or duplicated files</td>
-                <td><code>v3_FINAL_rev2.pdf</code></td>
+                <td><strong>Elements per Drawing</strong></td>
+                <td><span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Unlimited</span></td>
+                <td>Tiered caps (25 / 250 / 1,000)</td>
+                <td>Manual counting</td>
+                <td>Single brand only</td>
+              </tr>
+              <tr>
+                <td><strong>Doors, Cameras &amp; Racks</strong></td>
+                <td><span class="an-badge an-badge--subtle an-badge--success an-badge--sm">1 Element with typed Component slots</span></td>
+                <td>Disconnected icons</td>
+                <td>Manual spreadsheet rows</td>
+                <td>Locked to 1 catalog</td>
+              </tr>
+              <tr>
+                <td><strong>Design Revisions</strong></td>
+                <td><span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Visual Drawing diff + BOM delta</span></td>
+                <td>Overwritten or duplicated files</td>
+                <td><code>Floor1_FINAL_v4.pdf</code></td>
                 <td>None</td>
               </tr>
               <tr>
-                <td><strong>Component-level Doors</strong></td>
-                <td><span class="an-badge an-badge--subtle an-badge--success an-badge--sm">1 Door Element &rarr; Reader, Lock, DPS, REX</span></td>
-                <td>4 disconnected stickers</td>
-                <td>Manual spreadsheet rows</td>
-                <td>Limited / brand-locked</td>
-              </tr>
-              <tr>
-                <td><strong>Cable Runs &amp; Excel/CSV BOM</strong></td>
-                <td><span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Included, never paywalled</span></td>
-                <td>Gated behind higher tiers</td>
-                <td>Hand-measured &amp; re-typed</td>
+                <td><strong>Exports &amp; Bill of Materials</strong></td>
+                <td><span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Vector PDF, DXF, Bluebeam, .xlsx &amp; .csv</span></td>
+                <td>Gated behind higher plans</td>
+                <td>Hand-measured &amp; re-keyed</td>
                 <td>Partial / no cabling</td>
               </tr>
               <tr>
-                <td><strong>Vendor neutrality</strong></td>
-                <td><span class="an-badge an-badge--subtle an-badge--success an-badge--sm">100% independent</span></td>
-                <td>Often manufacturer-acquired</td>
-                <td>Neutral but manual</td>
-                <td>Locked to 1 manufacturer</td>
-              </tr>
-              <tr>
-                <td><strong>AI &amp; open MCP integration</strong></td>
-                <td><span class="an-badge an-badge--subtle an-badge--success an-badge--sm">In-app AI + OAuth 2.1 MCP</span></td>
-                <td>Closed / none</td>
+                <td><strong>APIs &amp; AI assistants</strong></td>
+                <td><span class="an-badge an-badge--subtle an-badge--success an-badge--sm">OpenAPI + OAuth 2.1 MCP server</span></td>
+                <td>Closed or webhook-only</td>
                 <td>None</td>
                 <td>Closed</td>
               </tr>
@@ -254,90 +421,90 @@
       </div>
     </section>
 
-    <section class="section section--surface">
+    <section id="roadmap" class="section">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Inside the beta app</span>
-          <h2>Real screenshots from Digital Security Planner</h2>
-          <p>Captured directly from the live web application using a calibrated commercial architectural Background.</p>
+        <div class="section-header section-header--left">
+          <span class="eyebrow">Milestones &amp; engineering backlog</span>
+          <h2>What is already on staging and what ships in each release</h2>
+          <p>We track all engineering work against three versioned milestones. Many capabilities originally scoped for January and April are already merged and running on our staging branch today.</p>
         </div>
-        <div class="showcase-grid showcase-grid--three">
-          <figure class="showcase-card reveal">
-            <div class="showcase-card__media">
-              <img src="assets/dsp/dsp-canvas-inspector-fov.png" alt="Digital Security Planner Inspector panel configuring multi-sensor camera planned field of view, range, direction, mount, and Components" width="2880" height="1800" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="showcase-card__body">
-              <h3>Multi-sensor planned Coverage &amp; Inspector</h3>
-              <p>Configure Mount, Disposition, per-sensor planned Field of View, Direction, Range, and Components directly on the calibrated Drawing.</p>
-            </figcaption>
-          </figure>
-          <figure class="showcase-card reveal">
-            <div class="showcase-card__media">
-              <img src="assets/dsp/dsp-design-bom.png" alt="Digital Security Planner auto-generated Bill of Materials with Download Excel and Download CSV buttons" width="2880" height="1800" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="showcase-card__body">
-              <h3>Unpaywalled Excel &amp; CSV Bill of Materials</h3>
-              <p>Every Element and Component placed on the Drawing is tallied automatically—download Excel (.xlsx) or CSV in one click.</p>
-            </figcaption>
-          </figure>
-          <figure class="showcase-card reveal">
-            <div class="showcase-card__media">
-              <img src="assets/dsp/dsp-exported-drawing.png" alt="High-resolution annotated Drawing PNG exported directly from Digital Security Planner" width="2880" height="1800" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="showcase-card__body">
-              <h3>Crisp exported Drawings</h3>
-              <p>Download high-resolution annotated Drawing PNGs (and vector PDFs with Symbol legends) ready for customer Proposals and install packets.</p>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Release schedule</span>
-          <h2>Launch timeline from closed beta to full 1.0</h2>
-          <p>Clear, honest milestones so your team knows exactly what is live in December, what opens in January, and what ships for full 1.0 launch in April.</p>
+        <div class="milestone-legend" aria-label="Milestone status key">
+          <span class="milestone-legend__item"><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span> Merged and running on staging</span>
+          <span class="milestone-legend__item"><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span> Scheduled for milestone</span>
         </div>
 
         <div class="timeline-grid">
           <div class="timeline-step timeline-step--active reveal">
-            <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm" style="align-self: flex-start;">Starting first</span>
+            <div class="timeline-step__meta">
+              <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">Milestone 1 &middot; Starting Dec 7</span>
+              <span class="timeline-step__ver">v0.1.0</span>
+            </div>
             <div class="timeline-step__date">December 7, 2026</div>
-            <h3>Closed beta</h3>
-            <p>Invitation-based rollout with founding electronic security integrators. Free during beta, direct engineering feedback channel, and heavily discounted long-term partner pricing.</p>
+            <h3>Private beta</h3>
+            <p>Invited integrators take commercial jobs from Customer and Site setup through calibrated Drawings, Revisions, and exported deliverables.</p>
+            <ul class="milestone-list">
+              <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Customers &amp; Campus Sites:</strong> logos, Contacts, Buildings, bulk Site Segments, duplicate address checks, and archive/restore.</span></li>
+              <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>PDF, DWG &amp; DXF Backgrounds:</strong> Scale-first upload, CAD layer toggles, scale verification, and Imperial/Metric units.</span></li>
+              <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Slot-based Catalog &amp; import:</strong> fixed Element library, typed Component slots, and CSV/Excel Product import.</span></li>
+              <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Editor, Revisions &amp; collaboration:</strong> wall-clipped Coverage, Cable Runs, Annotations, Element photos, upright tablet layout, live collaboration, and visual Revision compare.</span></li>
+              <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Deliverables &amp; read-only MCP:</strong> vector Drawing PDFs with legends and title blocks, Excel/CSV BOMs, and 39 read-only MCP tools.</span></li>
+              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Finishing for Dec 7:</strong> PostgreSQL migration, continuous Element numbering across a Design's Drawings, and unplaced Software/Credential line items.</span></li>
+            </ul>
           </div>
+
           <div class="timeline-step reveal">
-            <span class="an-badge an-badge--subtle an-badge--success an-badge--sm" style="align-self: flex-start;">Next milestone</span>
+            <div class="timeline-step__meta">
+              <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Milestone 2 &middot; Self-serve</span>
+              <span class="timeline-step__ver">v0.2.0 (MVP)</span>
+            </div>
             <div class="timeline-step__date">January 13, 2027</div>
-            <h3>Open beta</h3>
-            <p>Self-serve beta access opens to electronic security and low-voltage integration firms across North America, alongside expanded MCP, Bluebeam handoff, and Drawing Set capabilities.</p>
+            <h3>Public beta</h3>
+            <p>Open to any security or low-voltage integration firm and free through April 5, 2027, completing the design workflow and API contract lock.</p>
+            <ul class="milestone-list">
+              <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Bluebeam Revu PDF markups (in trial):</strong> export Elements as stamps, Coverage as polygons, and Cable Runs as polylines for Revu.</span></li>
+              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Customer Guest Access &amp; Comments:</strong> scoped Guest Links for Customer review plus threaded, resolvable Comments with mentions.</span></li>
+              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Reissued Background alignment:</strong> line up updated architectural sheets and confirm displaced Element positions.</span></li>
+              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Hardware &amp; optical checks:</strong> camera Product lens/pixel-density limits, mount compatibility, credential-to-reader checks, and List Price budgets.</span></li>
+              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Write-capable MCP &amp; BYO AI:</strong> confirmed write tools with Audit Entries, bring-your-own AI model support, redesigned layout suggestions, and AI scope-of-work drafts.</span></li>
+              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Server Drawing sets &amp; sign-in:</strong> server-rendered multi-Drawing exports plus Google and Microsoft sign-in.</span></li>
+            </ul>
           </div>
+
           <div class="timeline-step reveal">
-            <span class="an-badge an-badge--subtle an-badge--muted an-badge--sm" style="align-self: flex-start;">General availability</span>
+            <div class="timeline-step__meta">
+              <span class="an-badge an-badge--subtle an-badge--muted an-badge--sm">Milestone 3 &middot; Production</span>
+              <span class="timeline-step__ver">v1.0.0 (MMP)</span>
+            </div>
             <div class="timeline-step__date">April 5, 2027</div>
-            <h3>Full 1.0 launch</h3>
-            <p>Full production release of Digital Security Planner as Module 1 of IntegratorOS—with free Viewer seats, zero Element caps, and unpaywalled Cable Run &amp; Bill of Materials exports.</p>
+            <h3>Product launch</h3>
+            <p>General availability as Module 1 of IntegratorOS, carrying Awarded Designs into Proposals, field execution, and permanent Site records.</p>
+            <ul class="milestone-list">
+              <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>AutoCAD DXF export (in CAD verification):</strong> write Elements, Cable Runs, and Coverage onto CAD Backgrounds on <code>DSP-*</code> layers.</span></li>
+              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Priced Proposals &amp; estimator exports:</strong> generate Customer Proposals from Designs and format BOMs for estimating software.</span></li>
+              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Projects, Tasks &amp; Change Orders:</strong> track per-Element installation status and manage Change Orders with dedicated Revisions.</span></li>
+              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Closeout &amp; Site Installed Base:</strong> turn completed Projects into as-built Drawings and living Installed Base records.</span></li>
+              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Global Catalog, SSO &amp; mobile:</strong> Manufacturer-supplied Global Catalog, Organization SSO, webhooks, and offline iOS/Android apps.</span></li>
+              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Plans &amp; v1.0 API guarantee:</strong> permanent free plan (1 designer, 3 active Designs), free Viewers and Guests on paid plans, and additive-only API stability.</span></li>
+            </ul>
           </div>
         </div>
-
       </div>
     </section>
 
-    <section class="section section--compact">
+    <section class="section section--compact section--surface">
       <div class="container">
         <div class="trust-callout reveal">
           <div>
             <span class="eyebrow">Data confidentiality</span>
             <h2>Your Backgrounds and Designs stay yours. Zero AI training.</h2>
-            <p>Electronic security integrators handle sensitive building floor plans for schools, hospitals, banks, and commercial campuses. We protect your customer data with strict contractual guardrails.</p>
+            <p>Security integrators handle sensitive floor plans for schools, hospitals, financial institutions, and commercial campuses. Your Customer records and files are isolated per Organization and protected contractually.</p>
           </div>
           <ul class="trust-callout__points">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span><strong>No AI training on your data</strong> — never used to train internal or third-party AI/ML models.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span><strong>Encrypted in transit &amp; at rest</strong> on AWS infrastructure in the United States.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span><strong>Role-based access controls</strong> (`Admin`, `Editor`, `Viewer`) via Aurora Identity.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span><strong>Full data ownership</strong> — export or delete your Designs anytime (<a href="security.html">Security</a> &middot; <a href="terms-of-service.html">Terms</a>).</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span><strong>No AI training on Customer data:</strong> uploaded Backgrounds, photos, and Designs are never used to train internal or third-party models.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span><strong>Encrypted in transit and at rest</strong> on AWS infrastructure in the United States.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span><strong>Role-based Privileges</strong> (<code>Admin</code>, <code>Editor</code>, <code>Viewer</code>) enforced on every API and MCP request.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span><strong>Full data ownership:</strong> export your Drawings and Bills of Materials anytime (<a href="security.html">Security</a> &middot; <a href="terms-of-service.html">Terms</a>).</span></li>
           </ul>
         </div>
       </div>
@@ -346,10 +513,10 @@
     <section class="cta-band">
       <div class="container">
         <div class="cta-band__inner">
-          <span class="eyebrow">Free beta &middot; Founding partner pricing</span>
-          <h2>Join the December 7 closed beta</h2>
-          <p>Access is 100% free during beta, Viewer seats for teammates stay free, and partners who join during beta lock in heavily discounted long-term pricing—with zero Element caps and unpaywalled Bill of Materials exports.</p>
-          <a href="contact.html?interest=digital-security-planner" class="an-btn an-btn--lg">Request closed beta access</a>
+          <span class="eyebrow">Private beta &middot; December 7, 2026</span>
+          <h2>Test Digital Security Planner on a real job</h2>
+          <p>Access is free throughout Private and Public Beta, and participating integration firms lock in discounted partner pricing when 1.0 launches in April.</p>
+          <a href="contact.html?interest=digital-security-planner" class="an-btn an-btn--lg">Request beta access</a>
         </div>
       </div>
     </section>
@@ -360,10 +527,10 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="brand-logo">
-            <span class="brand-mark" aria-hidden="true">AN</span>
+            <img src="assets/brand/aurora-nexus-mark.svg" alt="" width="32" height="32" class="brand-mark-img">
             <span>Aurora Nexus</span>
           </a>
-          <p>An independent software development company building modern, vendor-neutral software for the electronic security industry.</p>
+          <p>Independent software engineering for electronic security and low-voltage integration firms.</p>
         </div>
         <div class="footer-col">
           <h2>Products</h2>
