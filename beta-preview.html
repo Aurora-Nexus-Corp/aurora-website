@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Live interactive preview of the upcoming Digital Security Planner private beta from Aurora Nexus.">
+  <meta property="og:title" content="Live preview of the upcoming Beta | Digital Security Planner">
+  <meta property="og:description" content="Try a live mini-drawing with wall-aware camera coverage, inspect real beta screenshots, and see where Digital Security Planner is headed.">
+  <meta property="og:type" content="website">
+  <title>Live preview of the upcoming Beta | Aurora Nexus</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,system-ui,sans-serif' font-size='14' font-weight='700'%3EAN%3C/text%3E%3C/svg%3E">
+  <script>
+    try {
+      var t = localStorage.getItem('aurora-theme');
+      if (t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.classList.add('dark');
+      } else if (t) {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/aurora/aurora.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .bp-main {
+      padding: var(--spacing-8) 0 var(--spacing-16);
+    }
+    .bp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-8);
+    }
+    .bp-hero {
+      border: 1px solid rgb(var(--color-border-default));
+      border-radius: var(--radius-xl);
+      background-color: rgb(var(--color-surface));
+      background-image:
+        linear-gradient(to right, rgb(var(--color-border-default) / 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(var(--color-border-default) / 0.45) 1px, transparent 1px);
+      background-size: 28px 28px;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+    }
+    .bp-hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-3);
+      margin-bottom: var(--spacing-5);
+    }
+    .bp-countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      padding: 0.375rem 0.875rem;
+      border-radius: var(--radius-full);
+      border: 1px solid rgb(var(--color-border-default));
+      background: rgb(var(--color-background));
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      color: rgb(var(--color-text-primary));
+      font-variant-numeric: tabular-nums;
+    }
+    .bp-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #14B8A6;
+      animation: bpPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes bpPulse {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.85); }
+    }
+    .bp-hero h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      margin-bottom: var(--spacing-3);
+      max-width: 44rem;
+    }
+    .bp-hero-lead {
+      max-width: 46rem;
+      font-size: var(--font-size-md);
+      margin-bottom: var(--spacing-5);
+    }
+    .bp-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-2);
+    }
+    .bp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgb(var(--color-border-default));
+      background: rgb(var(--color-background));
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      color: rgb(var(--color-text-primary));
+    }
+    .bp-pill-check {
+      color: #0D9488;
+      font-weight: 700;
+    }
+    .dark .bp-pill-check {
+      color: #2DD4BF;
+    }
+
+    /* Cards & Sections */
+    .bp-panel {
+      border: 1px solid rgb(var(--color-border-default));
+      border-radius: var(--radius-xl);
+      background: rgb(var(--color-surface));
+      overflow: hidden;
+    }
+    .bp-panel-head {
+      padding: var(--spacing-5) var(--spacing-6);
+      border-bottom: 1px solid rgb(var(--color-border-default));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-3);
+    }
+    .bp-panel-head h2 {
+      font-size: var(--font-size-lg);
+      margin: 0;
+    }
+    .bp-panel-head p {
+      font-size: var(--font-size-xs);
+      margin: 0.2rem 0 0;
+    }
+    .bp-panel-body {
+      padding: var(--spacing-5) var(--spacing-6);
+    }
+
+    /* Tabs */
+    .bp-tabs {
+      display: flex;
+      gap: 0.375rem;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+    .bp-tab {
+      white-space: nowrap;
+      padding: 0.425rem 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgb(var(--color-border-default));
+      background: rgb(var(--color-background));
+      color: rgb(var(--color-text-secondary));
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .bp-tab:hover {
+      color: rgb(var(--color-text-primary));
+      border-color: rgb(var(--color-primary) / 0.5);
+    }
+    .bp-tab[aria-selected="true"] {
+      background: rgb(var(--color-primary));
+      color: #FFFFFF;
+      border-color: rgb(var(--color-primary));
+    }
+
+    /* Sandbox Toolbar & Layout */
+    .bp-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-3);
+      padding-bottom: var(--spacing-4);
+      margin-bottom: var(--spacing-4);
+      border-bottom: 1px solid rgb(var(--color-border-default));
+      font-size: var(--font-size-xs);
+    }
+    .bp-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-4);
+      align-items: center;
+    }
+    .bp-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      user-select: none;
+      color: rgb(var(--color-text-primary));
+    }
+    .bp-checks input {
+      accent-color: rgb(var(--color-primary));
+    }
+    .bp-compare-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgb(var(--color-border-default));
+      background: rgb(var(--color-background));
+      color: rgb(var(--color-text-primary));
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .bp-compare-btn:hover {
+      border-color: rgb(var(--color-primary));
+    }
+    .bp-compare-btn[aria-pressed="true"] {
+      border-color: #10B981;
+      background: rgb(16 185 129 / 0.12);
+    }
+    .bp-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgb(var(--color-text-secondary));
+    }
+
+    .bp-sandbox-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-4);
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .bp-sandbox-grid {
+        grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      }
+    }
+    .bp-canvas-box {
+      border: 1px solid rgb(var(--color-border-default));
+      border-radius: var(--radius-lg);
+      background: rgb(var(--color-background));
+      padding: var(--spacing-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+    }
+    .bp-canvas-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--spacing-2);
+      font-size: var(--font-size-xs);
+      padding: 0 0.25rem;
+    }
+    .bp-canvas-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .bp-svg {
+      display: block;
+      width: 100%;
+      min-width: 500px;
+      height: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid rgb(var(--color-border-default));
+      background: #FFFFFF;
+      touch-action: none;
+      user-select: none;
+    }
+    .el-node {
+      cursor: pointer;
+    }
+    .el-node:hover {
+      filter: drop-shadow(0 0 6px rgba(79, 70, 229, 0.55));
+    }
+    .cone-handle {
+      cursor: grab;
+      transition: r 120ms ease;
+    }
+    .cone-handle:hover {
+      filter: drop-shadow(0 0 6px rgba(217, 119, 6, 0.75));
+    }
+    .cone-handle.dragging {
+      cursor: grabbing;
+    }
+
+    /* Inspector */
+    .bp-inspector {
+      border: 1px solid rgb(var(--color-border-default));
+      border-radius: var(--radius-lg);
+      background: rgb(var(--color-background));
+      padding: var(--spacing-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-4);
+      font-size: var(--font-size-xs);
+    }
+    .bp-el-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.375rem;
+    }
+    .bp-el-btn {
+      padding: 0.4rem 0.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgb(var(--color-border-default));
+      background: transparent;
+      color: rgb(var(--color-text-secondary));
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+    }
+    .bp-el-btn.active {
+      border-color: rgb(var(--color-primary));
+      background: rgb(var(--color-primary) / 0.12);
+      color: rgb(var(--color-text-primary));
+    }
+    .bp-stat-card {
+      border: 1px solid rgb(var(--color-border-default));
+      border-radius: var(--radius-md);
+      background: rgb(var(--color-surface));
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .bp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .bp-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid rgb(var(--color-border-default));
+      border-radius: var(--radius-md);
+      color: rgb(var(--color-text-primary));
+    }
+    .bp-delta {
+      border: 1px solid rgb(16 185 129 / 0.5);
+      background: rgb(16 185 129 / 0.1);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .bp-hint-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--radius-md);
+      background: rgb(245 158 11 / 0.12);
+      color: #B45309;
+      font-weight: 500;
+    }
+    .dark .bp-hint-chip {
+      color: #FCD34D;
+    }
+
+    /* Screenshot View */
+    .bp-shot-frame {
+      border: 1px solid rgb(var(--color-border-default));
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: rgb(var(--color-background));
+      margin-bottom: var(--spacing-3);
+    }
+    .bp-shot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Roadmap */
+    .bp-ms-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-3);
+      margin-bottom: var(--spacing-4);
+    }
+    @media (min-width: 720px) {
+      .bp-ms-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .bp-ms-btn {
+      text-align: left;
+      border: 1px solid rgb(var(--color-border-default));
+      border-radius: var(--radius-lg);
+      background: rgb(var(--color-background));
+      padding: var(--spacing-4);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: all 150ms ease;
+    }
+    .bp-ms-btn[aria-selected="true"] {
+      border-color: rgb(var(--color-primary));
+      background: rgb(var(--color-primary) / 0.08);
+    }
+    .bp-ms-detail {
+      border: 1px solid rgb(var(--color-border-default));
+      border-radius: var(--radius-lg);
+      background: rgb(var(--color-background));
+      padding: var(--spacing-5);
+    }
+    .bp-ms-items {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-3);
+      margin-top: var(--spacing-4);
+    }
+    @media (min-width: 720px) {
+      .bp-ms-items {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .bp-ms-card {
+      border: 1px solid rgb(var(--color-border-default));
+      border-radius: var(--radius-md);
+      background: rgb(var(--color-surface));
+      padding: var(--spacing-3) var(--spacing-4);
+      font-size: var(--font-size-xs);
+    }
+    .bp-ms-card strong {
+      display: block;
+      color: rgb(var(--color-text-primary));
+      margin-bottom: 0.25rem;
+    }
+
+    /* MCP Section */
+    .bp-mcp-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-4);
+    }
+    @media (min-width: 820px) {
+      .bp-mcp-grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      }
+    }
+    .bp-prompt-btn {
+      text-align: left;
+      padding: 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgb(var(--color-border-default));
+      background: rgb(var(--color-background));
+      color: rgb(var(--color-text-secondary));
+      font-size: var(--font-size-xs);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .bp-prompt-btn[aria-selected="true"] {
+      border-color: rgb(var(--color-primary));
+      background: rgb(var(--color-primary) / 0.1);
+      color: rgb(var(--color-text-primary));
+      font-weight: 500;
+    }
+    .bp-mcp-out {
+      border: 1px solid rgb(var(--color-border-default));
+      border-radius: var(--radius-lg);
+      background: rgb(var(--color-background));
+      padding: var(--spacing-4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--spacing-3);
+      font-size: var(--font-size-xs);
+    }
+
+    /* Checklist */
+    .bp-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-3);
+    }
+    @media (min-width: 720px) {
+      .bp-steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .bp-step {
+      border: 1px solid rgb(var(--color-border-default));
+      border-radius: var(--radius-lg);
+      background: rgb(var(--color-background));
+      padding: var(--spacing-4);
+      font-size: var(--font-size-xs);
+    }
+    .bp-hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav" aria-label="Preview navigation">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">AN</span>
+          <span>Aurora Nexus</span>
+        </a>
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">Private beta preview</span>
+          <button type="button" class="an-btn an-btn--ghost an-btn--icon an-btn--sm theme-toggle-btn" data-an-theme-toggle aria-label="Toggle color theme" title="Toggle light or dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="bp-main">
+    <div class="container bp-stack">
+
+      <!-- HERO -->
+      <section class="bp-hero">
+        <div class="bp-hero-top">
+          <span class="eyebrow" style="margin-bottom:0;">Digital Security Planner &middot; Module 1 of IntegratorOS</span>
+          <div class="bp-countdown">
+            <span class="bp-pulse"></span>
+            <span id="countdown-label">Private beta invites drop Mon, Dec 7 &middot; 10:30 AM EST</span>
+          </div>
+        </div>
+
+        <h1>Live preview of the upcoming Beta</h1>
+        <p class="bp-hero-lead">
+          Instead of sending a static slide deck ahead of Monday's invite drop, we built a live preview you can test right here. Drag a camera's coverage handles on the drawing below to see walls block its field of view in real time, flip through real screenshots from the app, and explore our roadmap from <strong>December 7</strong> to <strong>January 13</strong> and our anticipated <strong>April 5</strong> launch just prior to ISC West.
+        </p>
+
+        <div class="bp-pills">
+          <span class="bp-pill"><span class="bp-pill-check">&#10003;</span> Live collaboration</span>
+          <span class="bp-pill"><span class="bp-pill-check">&#10003;</span> Git-like revisions</span>
+          <span class="bp-pill"><span class="bp-pill-check">&#10003;</span> Accurate camera coverage zones</span>
+          <span class="bp-pill"><span class="bp-pill-check">&#10003;</span> Open MCP &amp; AI-native architecture</span>
+        </div>
+      </section>
+
+      <!-- SECTION 1: INTERACTIVE DRAWING + REAL SCREENSHOTS -->
+      <section class="bp-panel">
+        <div class="bp-panel-head">
+          <div>
+            <h2>What the platform looks like</h2>
+            <p>Drag the coverage handles directly on the drawing, or switch tabs to see real screenshots from the live beta app.</p>
+          </div>
+          <div role="tablist" aria-label="Platform preview views" class="bp-tabs">
+            <button type="button" role="tab" aria-selected="true" data-view="sandbox" class="bp-tab">Interactive preview</button>
+            <button type="button" role="tab" aria-selected="false" data-view="editor" class="bp-tab">Drawing editor</button>
+            <button type="button" role="tab" aria-selected="false" data-view="inspector" class="bp-tab">Multi-sensor inspector</button>
+            <button type="button" role="tab" aria-selected="false" data-view="bom" class="bp-tab">Exportable BOM</button>
+            <button type="button" role="tab" aria-selected="false" data-view="export" class="bp-tab">Exported drawing</button>
+          </div>
+        </div>
+
+        <!-- View A: Interactive Sandbox -->
+        <div id="view-sandbox" class="bp-panel-body">
+          <div class="bp-toolbar">
+            <div class="bp-checks">
+              <label><input id="toggle-coverage" type="checkbox" checked> <span>Intended coverage</span></label>
+              <label><input id="toggle-cables" type="checkbox" checked> <span>Cable runs</span></label>
+              <label><input id="toggle-obstructions" type="checkbox" checked> <span>Wall obstructions</span></label>
+            </div>
+            <button id="btn-compare" type="button" aria-pressed="false" class="bp-compare-btn">
+              <span id="compare-dot" class="bp-dot"></span>
+              <span>Compare rev 1 &rarr; rev 2</span>
+            </button>
+          </div>
+
+          <div class="bp-sandbox-grid">
+            <div class="bp-canvas-box">
+              <div class="bp-canvas-meta">
+                <strong style="color:rgb(var(--color-text-primary));">A1.01 &mdash; Northgate HQ Level 1</strong>
+                <span class="bp-hint-chip">Drag the orange handles on the cone tips to aim &amp; resize</span>
+              </div>
+
+              <div class="bp-canvas-scroll">
+                <svg id="mini-canvas" viewBox="0 0 640 370" class="bp-svg" role="img" aria-label="Interactive security drawing with draggable wall-aware camera coverage cones, access control doors, and cable runs">
+                  <defs>
+                    <pattern id="archGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E2E8F0" stroke-width="0.7" />
+                    </pattern>
+                  </defs>
+                  <rect width="640" height="370" fill="url(#archGrid)" />
+
+                  <!-- Building Background Fill -->
+                  <rect x="28" y="24" width="584" height="320" fill="#F8FAFC" />
+
+                  <!-- Room Labels (min 12px) -->
+                  <g fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">
+                    <text x="58" y="76">OPEN OFFICE NORTH</text>
+                    <text x="272" y="76">BOARDROOM</text>
+                    <text x="466" y="76">BREAK ROOM</text>
+                    <text x="54" y="286">MAIN LOBBY</text>
+                    <text x="196" y="286">SECURITY / MDF</text>
+                    <text x="444" y="286">WAREHOUSE STAGING</text>
+                  </g>
+
+                  <!-- Ray-Cast Intended Coverage Layer (drawn underneath walls so wall edges stay razor-sharp) -->
+                  <g id="layer-coverage">
+                    <path id="cam01-cone-0" d="" fill="#F59E0B" fill-opacity="0.22" stroke="#D97706" stroke-width="1.4" />
+                    <path id="cam02-cone-0" d="" fill="#F59E0B" fill-opacity="0.25" stroke="#D97706" stroke-width="1.5" />
+                    <path id="cam02-cone-1" d="" fill="#F59E0B" fill-opacity="0.25" stroke="#D97706" stroke-width="1.5" />
+                    <path id="cam05-cone" d="" fill="#10B981" fill-opacity="0.22" stroke="#059669" stroke-width="1.4" stroke-dasharray="5 3" style="display:none;" />
+                  </g>
+
+                  <!-- Pre-Built Architectural Walls & Obstructions (generated from exact ray-cast WALLS array) -->
+                  <g id="layer-walls" stroke="#334155" stroke-width="4" stroke-linecap="square"></g>
+                  <g id="layer-obstructions" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" opacity="0.55"></g>
+
+                  <!-- Cable Runs Layer -->
+                  <g id="layer-cables" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+                    <polyline points="48,236 185,236 248,236 248,324" stroke="#2563EB" />
+                    <polyline points="248,186 248,324" stroke="#2563EB" />
+                    <polyline points="96,214 185,214 185,268 248,268 248,324" stroke="#0D9488" stroke-dasharray="6 3" />
+                    <polyline id="cam05-cable" points="434,196 434,186 248,186 248,324" stroke="#059669" stroke-dasharray="4 3" style="display:none;" />
+                  </g>
+
+                  <!-- Elements Layer -->
+                  <!-- CAM-01 -->
+                  <g class="el-node" data-el="CAM-01">
+                    <circle id="sel-ring-CAM-01" cx="48" cy="236" r="17" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="4 2" style="display:none;" />
+                    <circle cx="48" cy="236" r="11" fill="#D97706" stroke="#FFFFFF" stroke-width="2" />
+                    <text x="48" y="240" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700">C</text>
+                    <text x="48" y="260" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-size="12" font-weight="700">CAM-01</text>
+                  </g>
+
+                  <!-- CAM-02 (Default Selected) -->
+                  <g class="el-node" data-el="CAM-02">
+                    <circle id="sel-ring-CAM-02" cx="248" cy="186" r="17" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="4 2" />
+                    <circle cx="248" cy="186" r="12" fill="#D97706" stroke="#FFFFFF" stroke-width="2" />
+                    <text x="248" y="190" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700">C</text>
+                    <text x="248" y="211" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-size="12" font-weight="700">CAM-02</text>
+                  </g>
+
+                  <!-- DR-01 -->
+                  <g class="el-node" data-el="DR-01">
+                    <circle id="sel-ring-DR-01" cx="96" cy="214" r="17" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="4 2" style="display:none;" />
+                    <rect x="85" y="203" width="22" height="22" rx="4" fill="#2563EB" stroke="#FFFFFF" stroke-width="2" />
+                    <text x="96" y="218" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700">D</text>
+                    <text x="96" y="196" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-size="12" font-weight="700">DR-01</text>
+                  </g>
+
+                  <!-- MDF-01 -->
+                  <g class="el-node" data-el="MDF-01">
+                    <circle id="sel-ring-MDF-01" cx="248" cy="324" r="17" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="4 2" style="display:none;" />
+                    <rect x="236" y="312" width="24" height="24" rx="5" fill="#059669" stroke="#FFFFFF" stroke-width="2" />
+                    <text x="248" y="328" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700">NR</text>
+                    <text x="248" y="352" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-size="12" font-weight="700">MDF-01</text>
+                  </g>
+
+                  <!-- Rev 2 Diff Overlay -->
+                  <g id="rev2-diff-nodes" style="display:none;">
+                    <g>
+                      <circle cx="434" cy="196" r="16" fill="none" stroke="#059669" stroke-width="2" />
+                      <circle cx="434" cy="196" r="11" fill="#059669" stroke="#FFFFFF" stroke-width="2" />
+                      <text x="434" y="200" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700">C</text>
+                      <text x="434" y="222" text-anchor="middle" fill="#047857" font-family="Inter, sans-serif" font-size="12" font-weight="700">+ CAM-05</text>
+                    </g>
+                    <g>
+                      <rect x="472" y="148" width="20" height="20" rx="4" fill="#94A3B8" fill-opacity="0.4" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 2" />
+                      <line x1="494" y1="158" x2="520" y2="158" stroke="#D97706" stroke-width="2" />
+                      <rect x="522" y="148" width="22" height="22" rx="4" fill="#D97706" stroke="#FFFFFF" stroke-width="2" />
+                      <text x="533" y="163" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700">D</text>
+                      <text x="533" y="142" text-anchor="middle" fill="#B45309" font-family="Inter, sans-serif" font-size="12" font-weight="700">Moved DR-04</text>
+                    </g>
+                  </g>
+
+                  <!-- On-Canvas Coverage Drag Handles Layer (rendered on top for easy grabbing) -->
+                  <g id="layer-handles"></g>
+                </svg>
+              </div>
+              <div class="bp-canvas-meta" style="color:rgb(var(--color-text-secondary));">
+                <span>Click <strong>CAM-02</strong>, <strong>CAM-01</strong>, <strong>DR-01</strong>, or <strong>MDF-01</strong> to inspect. Drag any orange cone handle to aim through doorways and watch walls block the field of view.</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Inspector Panel (no sliders — pure live telemetry & BOM breakdown) -->
+            <div class="bp-inspector">
+              <div class="bp-el-switcher">
+                <button type="button" data-select-el="CAM-02" class="bp-el-btn active">CAM-02</button>
+                <button type="button" data-select-el="CAM-01" class="bp-el-btn">CAM-01</button>
+                <button type="button" data-select-el="DR-01" class="bp-el-btn">DR-01</button>
+                <button type="button" data-select-el="MDF-01" class="bp-el-btn">MDF-01</button>
+              </div>
+
+              <!-- Inspector: CAM-02 -->
+              <div id="insp-CAM-02" style="display:flex; flex-direction:column; gap:0.75rem;">
+                <div>
+                  <strong style="font-size:0.9rem; color:rgb(var(--color-text-primary)); display:block;">CAM-02 &middot; Dual-sensor camera</strong>
+                  <span style="color:rgb(var(--color-text-secondary));">Video Surveillance &middot; Proposed &middot; Ceiling mount</span>
+                </div>
+                <div class="bp-stat-card">
+                  <div class="bp-row">
+                    <span style="color:rgb(var(--color-text-secondary)); font-weight:600;">Sensor 1 (East lens)</span>
+                    <span id="read-cam02-0" class="mono" style="color:rgb(var(--color-text-primary)); font-weight:600;">0&deg; &middot; 42 ft</span>
+                  </div>
+                  <div class="bp-row">
+                    <span style="color:rgb(var(--color-text-secondary)); font-weight:600;">Sensor 2 (West lens)</span>
+                    <span id="read-cam02-1" class="mono" style="color:rgb(var(--color-text-primary)); font-weight:600;">180&deg; &middot; 42 ft</span>
+                  </div>
+                  <div class="bp-row" style="padding-top:0.35rem; border-top:1px solid rgb(var(--color-border-default));">
+                    <span style="color:rgb(var(--color-text-secondary));">Drag either cone tip on canvas</span>
+                    <button type="button" id="reset-cams" style="background:none; border:none; color:rgb(var(--color-primary)); font-weight:600; cursor:pointer; padding:0; font-size:var(--font-size-xs);">Reset</button>
+                  </div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:0.35rem;">
+                  <span style="font-weight:600; color:rgb(var(--color-text-secondary));">Components in BOM</span>
+                  <div class="bp-slot"><span>Dual-sensor camera slot</span><span class="mono">1 &times;</span></div>
+                  <div class="bp-slot"><span>Ceiling mount slot</span><span class="mono">1 &times;</span></div>
+                </div>
+              </div>
+
+              <!-- Inspector: CAM-01 -->
+              <div id="insp-CAM-01" class="bp-hidden" style="display:flex; flex-direction:column; gap:0.75rem;">
+                <div>
+                  <strong style="font-size:0.9rem; color:rgb(var(--color-text-primary)); display:block;">CAM-01 &middot; Main lobby dome</strong>
+                  <span style="color:rgb(var(--color-text-secondary));">Video Surveillance &middot; Proposed &middot; Wall mount</span>
+                </div>
+                <div class="bp-stat-card">
+                  <div class="bp-row">
+                    <span style="color:rgb(var(--color-text-secondary)); font-weight:600;">Sensor 1</span>
+                    <span id="read-cam01-0" class="mono" style="color:rgb(var(--color-text-primary)); font-weight:600;">38&deg; &middot; 40 ft</span>
+                  </div>
+                  <div style="color:rgb(var(--color-text-secondary));">Sweep across the lobby door (DR-01) to see coverage spill into the corridor while the partition blocks the MDF room.</div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:0.35rem;">
+                  <span style="font-weight:600; color:rgb(var(--color-text-secondary));">Components in BOM</span>
+                  <div class="bp-slot"><span>Dome camera slot</span><span class="mono">1 &times;</span></div>
+                  <div class="bp-slot"><span>Wall mount bracket</span><span class="mono">1 &times;</span></div>
+                </div>
+              </div>
+
+              <!-- Inspector: DR-01 -->
+              <div id="insp-DR-01" class="bp-hidden" style="display:flex; flex-direction:column; gap:0.75rem;">
+                <div>
+                  <strong style="font-size:0.9rem; color:rgb(var(--color-text-primary)); display:block;">DR-01 &middot; Main lobby door</strong>
+                  <span style="color:rgb(var(--color-text-secondary));">Access Control &middot; 1 element &rarr; 4 BOM components</span>
+                </div>
+                <p style="margin:0; font-size:var(--font-size-xs);">
+                  Unlike flat sticker tools, placing a single Door element tracks every required hardware slot automatically in your exportable Bill of Materials.
+                </p>
+                <div style="display:flex; flex-direction:column; gap:0.35rem;">
+                  <div class="bp-slot"><span>Entry reader</span><span style="color:#0D9488; font-weight:600;">Assigned</span></div>
+                  <div class="bp-slot"><span>Electric strike / lock</span><span style="color:#0D9488; font-weight:600;">Assigned</span></div>
+                  <div class="bp-slot"><span>Door position switch (DPS)</span><span style="color:#0D9488; font-weight:600;">Assigned</span></div>
+                  <div class="bp-slot"><span>Request-to-exit (REX)</span><span style="color:#D97706; font-weight:600;">Empty slot</span></div>
+                </div>
+              </div>
+
+              <!-- Inspector: MDF-01 -->
+              <div id="insp-MDF-01" class="bp-hidden" style="display:flex; flex-direction:column; gap:0.75rem;">
+                <div>
+                  <strong style="font-size:0.9rem; color:rgb(var(--color-text-primary)); display:block;">MDF-01 &middot; Security head end</strong>
+                  <span style="color:rgb(var(--color-text-secondary));">Network &middot; Head end destination</span>
+                </div>
+                <p style="margin:0; font-size:var(--font-size-xs);">
+                  Cable runs measure automatically from the drawing's scale and roll up into your exportable Excel and CSV Bill of Materials in Imperial or Metric.
+                </p>
+                <div class="bp-stat-card">
+                  <div class="bp-row">
+                    <span style="color:rgb(var(--color-text-secondary));">Cat6A runs (measured)</span>
+                    <span id="mdf-cat6" class="mono" style="font-weight:700; color:rgb(var(--color-text-primary));">212' 6"</span>
+                  </div>
+                  <div class="bp-row">
+                    <span style="color:rgb(var(--color-text-secondary));">Composite access cable</span>
+                    <span class="mono" style="font-weight:700; color:rgb(var(--color-text-primary));">67' 4"</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Revision Compare Delta -->
+              <div id="compare-delta-box" class="bp-delta bp-hidden">
+                <strong style="color:rgb(var(--color-text-primary));">Revision delta: rev 1 &rarr; rev 2</strong>
+                <div class="bp-row mono"><span>+ CAM-05 (Warehouse)</span><span>+1 camera</span></div>
+                <div class="bp-row mono"><span>+ Cat6A cable run</span><span>+68' 0"</span></div>
+                <div class="bp-row mono"><span>~ DR-04 (Warehouse)</span><span>Moved 12' E</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View B-E: Real Screenshots -->
+        <div id="view-screenshot" class="bp-panel-body bp-hidden">
+          <div class="bp-shot-frame">
+            <img id="screenshot-img" src="assets/dsp/dsp-canvas-floor-plan-fov.png" alt="Digital Security Planner screenshot">
+          </div>
+          <div class="bp-row" style="flex-wrap:wrap; font-size:var(--font-size-xs);">
+            <div>
+              <strong id="screenshot-title" style="color:rgb(var(--color-text-primary));"></strong>
+              <span id="screenshot-desc" style="color:rgb(var(--color-text-secondary)); margin-left:0.35rem;"></span>
+            </div>
+            <span style="color:rgb(var(--color-text-secondary));">Captured from the live beta web app</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: 3-STAGE LAUNCH ROADMAP -->
+      <section class="bp-panel">
+        <div class="bp-panel-head">
+          <div>
+            <h2>Where we are now &mdash; and where we are headed</h2>
+            <p>Select each milestone to see what ships Monday, what opens in January, and the bigger platform we are building toward April.</p>
+          </div>
+        </div>
+        <div class="bp-panel-body">
+          <div role="tablist" aria-label="Release roadmap milestones" class="bp-ms-grid">
+            <button type="button" role="tab" aria-selected="true" data-milestone="private" class="bp-ms-btn">
+              <div class="bp-row">
+                <span style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-primary)); text-transform:uppercase;">v0.1.0 &middot; Starting Monday</span>
+                <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">You are here</span>
+              </div>
+              <strong style="font-size:var(--font-size-md); color:rgb(var(--color-text-primary));">Private beta &middot; Dec 7</strong>
+              <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">End-to-end design, revisions, exportable BOM &amp; read-only MCP</span>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-milestone="public" class="bp-ms-btn">
+              <span style="font-size:var(--font-size-xs); font-weight:700; color:#0D9488; text-transform:uppercase;">v0.2.0 &middot; MVP</span>
+              <strong style="font-size:var(--font-size-md); color:rgb(var(--color-text-primary));">Public beta &middot; Jan 13</strong>
+              <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">Live collaboration, tablet field mode &amp; read/write MCP</span>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-milestone="launch" class="bp-ms-btn">
+              <span style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-text-secondary)); text-transform:uppercase;">Anticipated launch &middot; Pre-ISC West</span>
+              <strong style="font-size:var(--font-size-md); color:rgb(var(--color-text-primary));">Full launch &middot; Apr 5</strong>
+              <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">Building beyond design into the full IntegratorOS platform</span>
+            </button>
+          </div>
+
+          <div class="bp-ms-detail">
+            <div class="bp-row" style="flex-wrap:wrap; padding-bottom:0.75rem; border-bottom:1px solid rgb(var(--color-border-default));">
+              <div>
+                <h3 id="ms-title" style="font-size:var(--font-size-md); margin:0;"></h3>
+                <p id="ms-subtitle" style="font-size:var(--font-size-xs); margin:0.25rem 0 0;"></p>
+              </div>
+              <span id="ms-badge" class="an-badge an-badge--subtle an-badge--muted an-badge--sm"></span>
+            </div>
+            <div id="ms-items" class="bp-ms-items"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: OPEN MCP PREVIEW -->
+      <section class="bp-panel">
+        <div class="bp-panel-head">
+          <div>
+            <h2>Built for the AI era &mdash; open MCP from day one</h2>
+            <p>Connect Claude, ChatGPT, or your own internal agents via OAuth 2.1 MCP (<code class="mono">/mcp</code>). Read-only in Private beta, expanding to full build-and-edit in Public beta.</p>
+          </div>
+          <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Zero AI training on your data</span>
+        </div>
+        <div class="bp-panel-body">
+          <div class="bp-mcp-grid">
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <span style="font-size:var(--font-size-xs); font-weight:600; color:rgb(var(--color-text-secondary));">Try an example prompt:</span>
+              <button type="button" aria-selected="true" data-prompt="doors" class="bp-prompt-btn">"Summarize all access control doors and measured cable runs on Level 1."</button>
+              <button type="button" aria-selected="false" data-prompt="diff" class="bp-prompt-btn">"What changed in the Bill of Materials between rev 1 and rev 2?"</button>
+              <button type="button" aria-selected="false" data-prompt="slots" class="bp-prompt-btn">"Which elements still have empty required product slots before we price this job?"</button>
+            </div>
+            <div class="bp-mcp-out">
+              <div>
+                <div class="bp-row" style="padding-bottom:0.5rem; margin-bottom:0.75rem; border-bottom:1px solid rgb(var(--color-border-default));">
+                  <span class="mono" style="color:rgb(var(--color-text-secondary));">MCP &middot; <strong id="mcp-tool-name" style="color:rgb(var(--color-text-primary));"></strong></span>
+                  <span style="color:#0D9488; font-weight:600;">Read-only &middot; Role-enforced</span>
+                </div>
+                <div id="mcp-response" style="color:rgb(var(--color-text-primary)); line-height:1.6;"></div>
+              </div>
+              <div class="bp-row" style="flex-wrap:wrap; padding-top:0.5rem; border-top:1px solid rgb(var(--color-border-default)); color:rgb(var(--color-text-secondary));">
+                <span>Encrypted in transit &amp; at rest on US AWS</span>
+                <span>Strict organization isolation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: MONDAY MORNING CHECKLIST -->
+      <section class="bp-panel">
+        <div class="bp-panel-head">
+          <div>
+            <h2>What happens Monday, December 7</h2>
+            <p>Here is what to expect when invites go out at 10:30 AM EST.</p>
+          </div>
+        </div>
+        <div class="bp-panel-body">
+          <div class="bp-steps">
+            <div class="bp-step">
+              <div class="mono" style="font-weight:700; color:rgb(var(--color-primary)); margin-bottom:0.3rem;">01 &middot; 10:30 AM EST</div>
+              <strong style="display:block; color:rgb(var(--color-text-primary)); margin-bottom:0.35rem;">Your access link arrives</strong>
+              <p style="margin:0; font-size:var(--font-size-xs);">Watch your inbox at 10:30 AM EST Monday for your personal sign-in link and organization invite. Access is 100% free during beta.</p>
+            </div>
+            <div class="bp-step">
+              <div class="mono" style="font-weight:700; color:#0D9488; margin-bottom:0.3rem;">02 &middot; First 5 minutes</div>
+              <strong style="display:block; color:rgb(var(--color-text-primary)); margin-bottom:0.35rem;">Run a real job through it</strong>
+              <p style="margin:0; font-size:var(--font-size-xs);">Add a customer and site, set a background (PDF, PNG, JPG, or DXF/DWG), calibrate the scale, place elements, and download a PDF + exportable BOM.</p>
+            </div>
+            <div class="bp-step">
+              <div class="mono" style="font-weight:700; color:rgb(var(--color-text-primary)); margin-bottom:0.3rem;">03 &middot; Shape what comes next</div>
+              <strong style="display:block; color:rgb(var(--color-text-primary)); margin-bottom:0.35rem;">Direct line to engineering</strong>
+              <p style="margin:0; font-size:var(--font-size-xs);">Tell us what feels fast, what gets in your way, and what you need next. Founding beta partners lock in heavily discounted long-term pricing.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" style="padding: var(--spacing-8) 0;">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <p>&copy; 2026 Aurora Nexus Corp. &middot; Digital Security Planner Private Beta Preview</p>
+        <p><a href="mailto:info@auroranexus.ai">info@auroranexus.ai</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/aurora/aurora.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // 1. Live Countdown to Mon, Dec 7, 2026 10:30 AM EST
+    (function updateCountdown() {
+      var target = new Date('2026-12-07T10:30:00-05:00').getTime();
+      var diff = target - Date.now();
+      var el = document.getElementById('countdown-label');
+      if (diff > 0) {
+        var days = Math.floor(diff / 86400000);
+        var hours = Math.floor((diff / 3600000) % 24);
+        el.textContent = days > 0
+          ? 'Invites drop Mon, Dec 7 at 10:30 AM EST (' + days + 'd ' + hours + 'h away)'
+          : 'Invites drop today at 10:30 AM EST (' + hours + 'h away)';
+      } else {
+        el.textContent = 'Private beta is live — check your inbox for your invite';
+      }
+    })();
+
+    // 2. Pre-Built Architectural Walls & Real 2D Ray-Casting Engine
+    var WALLS = [
+      // Exterior shell
+      [28, 24, 612, 24],
+      [612, 24, 612, 344],
+      [28, 344, 612, 344],
+      [28, 24, 28, 344],
+      // Open Office North / Boardroom / Break Room partitions with doorway gaps
+      [28, 158, 148, 158],
+      [186, 158, 210, 158],
+      [210, 24, 210, 158],
+      [210, 158, 350, 158],
+      [388, 158, 410, 158],
+      [410, 24, 410, 158],
+      [410, 158, 468, 158],
+      [506, 158, 612, 158],
+      // Main Lobby / Security MDF / Warehouse partitions with doorway gaps
+      [28, 214, 78, 214],
+      [114, 214, 296, 214],
+      [185, 214, 185, 344],
+      [296, 214, 296, 344],
+      [410, 214, 410, 344]
+    ];
+
+    // Draw walls & purple obstruction highlights from the exact same segment data
+    var wallsGroup = document.getElementById('layer-walls');
+    var obsGroup = document.getElementById('layer-obstructions');
+    WALLS.forEach(function (w) {
+      var l1 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      l1.setAttribute('x1', w[0]); l1.setAttribute('y1', w[1]);
+      l1.setAttribute('x2', w[2]); l1.setAttribute('y2', w[3]);
+      wallsGroup.appendChild(l1);
+
+      var l2 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      l2.setAttribute('x1', w[0]); l2.setAttribute('y1', w[1]);
+      l2.setAttribute('x2', w[2]); l2.setAttribute('y2', w[3]);
+      obsGroup.appendChild(l2);
+    });
+
+    var PX_PER_FT = 3.6;
+    var defaultCameras = {
+      'CAM-01': {
+        x: 48, y: 236,
+        sensors: [{ angleDeg: 38, rangeFt: 42, fovDeg: 78 }]
+      },
+      'CAM-02': {
+        x: 248, y: 186,
+        sensors: [
+          { angleDeg: -4, rangeFt: 48, fovDeg: 44 },
+          { angleDeg: 176, rangeFt: 48, fovDeg: 44 }
+        ]
+      }
+    };
+    var cameras = JSON.parse(JSON.stringify(defaultCameras));
+    var selectedEl = 'CAM-02';
+    var obstructionsEnabled = true;
+
+    function normAngle(a) {
+      while (a <= -Math.PI) a += Math.PI * 2;
+      while (a > Math.PI) a -= Math.PI * 2;
+      return a;
+    }
+
+    function raySegmentHit(ox, oy, dx, dy, x1, y1, x2, y2) {
+      var sx = x2 - x1;
+      var sy = y2 - y1;
+      var denom = dx * sy - dy * sx;
+      if (Math.abs(denom) < 1e-8) return null;
+      var qpx = x1 - ox;
+      var qpy = y1 - oy;
+      var t = (qpx * sy - qpy * sx) / denom;
+      var u = (qpx * dy - qpy * dx) / denom;
+      if (t > 0.5 && u >= -1e-6 && u <= 1 + 1e-6) return t;
+      return null;
+    }
+
+    function castRay(ox, oy, rad, maxR) {
+      var dx = Math.cos(rad);
+      var dy = Math.sin(rad);
+      var best = maxR;
+      if (obstructionsEnabled) {
+        for (var i = 0; i < WALLS.length; i++) {
+          var w = WALLS[i];
+          var hit = raySegmentHit(ox, oy, dx, dy, w[0], w[1], w[2], w[3]);
+          if (hit !== null && hit < best) best = hit;
+        }
+      }
+      return [ox + dx * best, oy + dy * best, best];
+    }
+
+    function buildRayCastCone(ox, oy, centerDeg, fovDeg, rangePx) {
+      var centerRad = (centerDeg * Math.PI) / 180;
+      var halfRad = ((fovDeg / 2) * Math.PI) / 180;
+      var offsets = [];
+      var steps = 36;
+      for (var i = 0; i <= steps; i++) {
+        offsets.push(-halfRad + (i / steps) * (halfRad * 2));
+      }
+      if (obstructionsEnabled) {
+        for (var w = 0; w < WALLS.length; w++) {
+          var seg = WALLS[w];
+          var pts = [[seg[0], seg[1]], [seg[2], seg[3]]];
+          for (var p = 0; p < 2; p++) {
+            var a = Math.atan2(pts[p][1] - oy, pts[p][0] - ox);
+            var rel = normAngle(a - centerRad);
+            if (rel > -halfRad && rel < halfRad) {
+              offsets.push(rel - 0.0025, rel, rel + 0.0025);
+            }
+          }
+        }
+      }
+      offsets.sort(function (a, b) { return a - b; });
+      var d = 'M ' + ox.toFixed(1) + ' ' + oy.toFixed(1);
+      for (var k = 0; k < offsets.length; k++) {
+        var pt = castRay(ox, oy, centerRad + offsets[k], rangePx);
+        d += ' L ' + pt[0].toFixed(1) + ' ' + pt[1].toFixed(1);
+      }
+      return d + ' Z';
+    }
+
+    function renderAllCoverage() {
+      // CAM-01
+      var c1 = cameras['CAM-01'];
+      var s10 = c1.sensors[0];
+      document.getElementById('cam01-cone-0').setAttribute('d', buildRayCastCone(c1.x, c1.y, s10.angleDeg, s10.fovDeg, s10.rangeFt * PX_PER_FT));
+      document.getElementById('read-cam01-0').textContent = Math.round(s10.angleDeg) + '\u00B0 \u00B7 ' + Math.round(s10.rangeFt) + ' ft';
+
+      // CAM-02
+      var c2 = cameras['CAM-02'];
+      c2.sensors.forEach(function (s, idx) {
+        document.getElementById('cam02-cone-' + idx).setAttribute('d', buildRayCastCone(c2.x, c2.y, s.angleDeg, s.fovDeg, s.rangeFt * PX_PER_FT));
+        document.getElementById('read-cam02-' + idx).textContent = Math.round(s.angleDeg) + '\u00B0 \u00B7 ' + Math.round(s.rangeFt) + ' ft';
+      });
+
+      // CAM-05 (Rev 2)
+      document.getElementById('cam05-cone').setAttribute('d', buildRayCastCone(434, 196, 38, 66, 46 * PX_PER_FT));
+
+      renderHandles();
+    }
+
+    // 3. On-Canvas Draggable Arc-Tip Handles (just like DSP's DrawingCanvas)
+    var handlesGroup = document.getElementById('layer-handles');
+    var svgEl = document.getElementById('mini-canvas');
+    var activeDrag = null;
+
+    function renderHandles() {
+      handlesGroup.innerHTML = '';
+      var cam = cameras[selectedEl];
+      if (!cam) return;
+      cam.sensors.forEach(function (s, idx) {
+        var rad = (s.angleDeg * Math.PI) / 180;
+        var rPx = s.rangeFt * PX_PER_FT;
+        // Clamp handle visually inside the building canvas bounds
+        var hx = Math.max(36, Math.min(604, cam.x + Math.cos(rad) * rPx));
+        var hy = Math.max(32, Math.min(336, cam.y + Math.sin(rad) * rPx));
+
+        // Dashed aim stem from camera center to handle
+        var stem = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        stem.setAttribute('x1', cam.x); stem.setAttribute('y1', cam.y);
+        stem.setAttribute('x2', hx.toFixed(1)); stem.setAttribute('y2', hy.toFixed(1));
+        stem.setAttribute('stroke', '#4F46E5');
+        stem.setAttribute('stroke-width', '1.5');
+        stem.setAttribute('stroke-dasharray', '4 3');
+        stem.setAttribute('opacity', '0.75');
+        handlesGroup.appendChild(stem);
+
+        // Outer tactile grab halo + visible handle circle
+        var h = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        h.setAttribute('cx', hx.toFixed(1));
+        h.setAttribute('cy', hy.toFixed(1));
+        h.setAttribute('r', '7.5');
+        h.setAttribute('fill', '#FFFFFF');
+        h.setAttribute('stroke', '#D97706');
+        h.setAttribute('stroke-width', '3');
+        h.setAttribute('class', 'cone-handle');
+        h.dataset.cam = selectedEl;
+        h.dataset.sensor = String(idx);
+        h.addEventListener('pointerdown', function (ev) {
+          ev.stopPropagation();
+          activeDrag = { camId: selectedEl, sensorIdx: idx, el: h };
+          h.classList.add('dragging');
+          if (svgEl.setPointerCapture) svgEl.setPointerCapture(ev.pointerId);
+        });
+        handlesGroup.appendChild(h);
+      });
+    }
+
+    function clientToSvg(clientX, clientY) {
+      var pt = svgEl.createSVGPoint();
+      pt.x = clientX; pt.y = clientY;
+      var ctm = svgEl.getScreenCTM();
+      return ctm ? pt.matrixTransform(ctm.inverse()) : { x: 0, y: 0 };
+    }
+
+    svgEl.addEventListener('pointermove', function (ev) {
+      if (!activeDrag) return;
+      var pt = clientToSvg(ev.clientX, ev.clientY);
+      var cam = cameras[activeDrag.camId];
+      var s = cam.sensors[activeDrag.sensorIdx];
+      var dx = pt.x - cam.x;
+      var dy = pt.y - cam.y;
+      var distPx = Math.hypot(dx, dy);
+      s.angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+      s.rangeFt = Math.max(16, Math.min(68, distPx / PX_PER_FT));
+      renderAllCoverage();
+    });
+
+    function endDrag(ev) {
+      if (!activeDrag) return;
+      activeDrag.el.classList.remove('dragging');
+      if (svgEl.releasePointerCapture && ev.pointerId !== undefined) {
+        try { svgEl.releasePointerCapture(ev.pointerId); } catch (e) {}
+      }
+      activeDrag = null;
+    }
+    svgEl.addEventListener('pointerup', endDrag);
+    svgEl.addEventListener('pointercancel', endDrag);
+
+    document.getElementById('reset-cams').addEventListener('click', function () {
+      cameras = JSON.parse(JSON.stringify(defaultCameras));
+      renderAllCoverage();
+    });
+
+    // Layer Toggles
+    document.getElementById('toggle-coverage').addEventListener('change', function (e) {
+      document.getElementById('layer-coverage').style.display = e.target.checked ? '' : 'none';
+      document.getElementById('layer-handles').style.display = e.target.checked ? '' : 'none';
+    });
+    document.getElementById('toggle-cables').addEventListener('change', function (e) {
+      document.getElementById('layer-cables').style.display = e.target.checked ? '' : 'none';
+    });
+    document.getElementById('toggle-obstructions').addEventListener('change', function (e) {
+      obstructionsEnabled = e.target.checked;
+      document.getElementById('layer-obstructions').style.display = obstructionsEnabled ? '' : 'none';
+      renderAllCoverage();
+    });
+
+    // Compare Rev 1 -> Rev 2 Toggle
+    var compareOn = false;
+    document.getElementById('btn-compare').addEventListener('click', function () {
+      compareOn = !compareOn;
+      var btn = document.getElementById('btn-compare');
+      btn.setAttribute('aria-pressed', String(compareOn));
+      document.getElementById('compare-dot').style.background = compareOn ? '#10B981' : 'rgb(var(--color-text-secondary))';
+      document.getElementById('rev2-diff-nodes').style.display = compareOn ? '' : 'none';
+      document.getElementById('cam05-cone').style.display = compareOn ? '' : 'none';
+      document.getElementById('cam05-cable').style.display = compareOn ? '' : 'none';
+      document.getElementById('compare-delta-box').classList.toggle('bp-hidden', !compareOn);
+      document.getElementById('mdf-cat6').textContent = compareOn ? "280' 6\"" : "212' 6\"";
+    });
+
+    // Element Selection
+    function selectElement(id) {
+      if (['CAM-02', 'CAM-01', 'DR-01', 'MDF-01'].indexOf(id) === -1) return;
+      selectedEl = id;
+      ['CAM-02', 'CAM-01', 'DR-01', 'MDF-01'].forEach(function (elId) {
+        document.getElementById('insp-' + elId).classList.toggle('bp-hidden', elId !== id);
+        document.getElementById('sel-ring-' + elId).style.display = elId === id ? '' : 'none';
+      });
+      document.querySelectorAll('.bp-el-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.selectEl === id);
+      });
+      renderHandles();
+    }
+    document.querySelectorAll('.bp-el-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { selectElement(btn.dataset.selectEl); });
+    });
+    document.querySelectorAll('.el-node').forEach(function (node) {
+      node.addEventListener('click', function () { selectElement(node.dataset.el); });
+    });
+
+    renderAllCoverage();
+
+    // 4. View Switcher (Sandbox vs. Real Screenshots)
+    var screenshots = {
+      editor: {
+        src: 'assets/dsp/dsp-canvas-floor-plan-fov.png',
+        title: 'Drawing editor:',
+        desc: 'Calibrated commercial background with wall-aware camera coverage, access control doors, obstructions, and measured cable runs.'
+      },
+      inspector: {
+        src: 'assets/dsp/dsp-canvas-inspector-fov.png',
+        title: 'Multi-sensor inspector:',
+        desc: 'Configure mount, disposition, per-sensor field of view, direction, range, and individual BOM components directly on the drawing.'
+      },
+      bom: {
+        src: 'assets/dsp/dsp-design-bom.png',
+        title: 'Exportable Bill of Materials:',
+        desc: 'Every element and component placed across the design tallies automatically with one-click Excel (.xlsx) and CSV downloads.'
+      },
+      export: {
+        src: 'assets/dsp/dsp-exported-drawing.png',
+        title: 'Crisp exported drawings:',
+        desc: 'High-resolution PNGs, vector PDFs with symbol legends and title blocks, plus CAD (DXF/DWG) export over your CAD background.'
+      }
+    };
+    document.querySelectorAll('.bp-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var view = btn.dataset.view;
+        document.querySelectorAll('.bp-tab').forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
+        var sandbox = document.getElementById('view-sandbox');
+        var shot = document.getElementById('view-screenshot');
+        if (view === 'sandbox') {
+          sandbox.classList.remove('bp-hidden');
+          shot.classList.add('bp-hidden');
+        } else {
+          sandbox.classList.add('bp-hidden');
+          shot.classList.remove('bp-hidden');
+          var info = screenshots[view];
+          document.getElementById('screenshot-img').src = info.src;
+          document.getElementById('screenshot-title').textContent = info.title;
+          document.getElementById('screenshot-desc').textContent = info.desc;
+        }
+      });
+    });
+
+    // 5. Roadmap Stepper (April 5 focuses on future vision built on top of DSP, no specific launch checklist)
+    var milestones = {
+      private: {
+        title: 'Private beta · December 7, 2026 (v0.1.0)',
+        subtitle: 'Take a real security job from customer and site intake all the way to exported drawings and an exportable Bill of Materials.',
+        badge: 'Invitation-only · Free during beta',
+        items: [
+          ['Customers, sites & backgrounds', 'Structured customer and site database with PDF, PNG, JPG, and CAD (DXF/DWG) backgrounds—including CAD layer toggles and fast scale calibration.'],
+          ['Component-level elements', 'Drop a Door element and track its reader, lock, DPS, and REX as distinct BOM components; aim multi-sensor cameras with wall-aware intended coverage directly on the canvas.'],
+          ['Revisions & visual compare', 'Create immutable design revisions, compare changes side-by-side on the drawing, and see instant + / − BOM and cable footage deltas.'],
+          ['Exportable BOM & crisp drawings', 'Download drawing PDFs and PNGs with symbol legends and title blocks, export CAD files, and generate Excel (.xlsx) & CSV Bills of Materials in Imperial or Metric.'],
+          ['Read-only MCP server', 'Connect Claude or ChatGPT via OAuth 2.1 MCP (/mcp) to query your designs, elements, and BOMs under your exact role and organization boundary.'],
+          ['Direct engineering feedback', 'Founding beta partners get a direct channel to our product and engineering team and lock in heavily discounted long-term pricing.']
+        ]
+      },
+      public: {
+        title: 'Public beta (MVP) · January 13, 2027 (v0.2.0)',
+        subtitle: 'Opening to electronic security and low-voltage integrators across North America—completing the full collaborative design workflow.',
+        badge: 'Open access · Free through Apr 5',
+        items: [
+          ['Live multi-user collaboration', 'Work on the same drawing simultaneously with live presence and threaded, resolvable pinned comments—no check-out locks or silent overwrites.'],
+          ['Guest access & customer sharing', 'Share designs cleanly with customers and reviewers with free Viewer seats and no expiring share links.'],
+          ['Field-ready tablet mode & photos', 'Upright tablet editor layout built for site walks, plus attaching site photos and files directly to individual elements.'],
+          ['Read & write MCP + BYO AI', 'Let AI assistants build and update designs through MCP under your privileges, plus the option to run DSP AI on your own model provider.'],
+          ['Full drawing sets & Bluebeam handoff', 'Export multi-drawing sets as a single packet and deliver Bluebeam Revu editable markup PDFs for teams living in Revu.'],
+          ['Self-serve product catalog import', 'Import your organization\'s own products via CSV or Excel so your team specifies exact part numbers in seconds.']
+        ]
+      },
+      launch: {
+        title: 'Anticipated full launch · April 5, 2027 (just prior to ISC West)',
+        subtitle: 'Digital Security Planner is Module 1 of IntegratorOS—the foundation we are building the rest of the integrator platform on top of.',
+        badge: 'Pre-ISC West milestone',
+        items: [
+          ['Beyond design into execution', 'Every customer, site, drawing, and component you build in DSP becomes the living foundation for handing work seamlessly to field teams and keeping as-built records accurate.'],
+          ['A living Installed Base for every site', 'Instead of starting from scratch on every service call or expansion, your designs grow into a permanent, structured record of what is actually installed at your customer\'s site.'],
+          ['Connected to the tools you already run', 'We are building an open, API-first ecosystem designed to connect naturally with the ERP, CRM, and field platforms electronic security integrators rely on every day.'],
+          ['Shaped directly by founding beta partners', 'What we prioritize on top of DSP between January and ISC West is guided directly by the integrators using the platform in the field right now.']
+        ]
+      }
+    };
+
+    function renderMilestone(key) {
+      var m = milestones[key];
+      document.getElementById('ms-title').textContent = m.title;
+      document.getElementById('ms-subtitle').textContent = m.subtitle;
+      document.getElementById('ms-badge').textContent = m.badge;
+      document.getElementById('ms-items').innerHTML = m.items.map(function (pair) {
+        return '<div class="bp-ms-card"><strong>' + pair[0] + '</strong><span>' + pair[1] + '</span></div>';
+      }).join('');
+    }
+    document.querySelectorAll('.bp-ms-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.bp-ms-btn').forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
+        renderMilestone(btn.dataset.milestone);
+      });
+    });
+    renderMilestone('private');
+
+    // 6. Interactive MCP Prompt Switcher
+    var mcpResponses = {
+      doors: {
+        tool: 'get_design_content + get_design_bom',
+        html: '<p style="margin:0 0 0.5rem;"><strong>Northgate HQ — Level 1</strong> has <strong>4 access control doors</strong> and <strong>279\' 10"</strong> of measured cable runs:</p>' +
+          '<ul style="margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:0.25rem; color:rgb(var(--color-text-secondary));">' +
+          '<li><strong style="color:rgb(var(--color-text-primary));">DR-01 (Main lobby):</strong> Entry reader, electric strike, DPS, REX (1 slot open)</li>' +
+          '<li><strong style="color:rgb(var(--color-text-primary));">DR-02 (Security / MDF):</strong> Entry reader, maglock, DPS, REX</li>' +
+          '<li><strong style="color:rgb(var(--color-text-primary));">DR-03 &amp; DR-04 (Corridor / Warehouse):</strong> Reader + strike + DPS</li>' +
+          '<li><strong style="color:rgb(var(--color-text-primary));">Cable totals:</strong> 212\' 6" Cat6A (3 runs) &middot; 67\' 4" composite access cable (1 run)</li></ul>'
+      },
+      diff: {
+        tool: 'compare_revisions (rev 1 → rev 2)',
+        html: '<p style="margin:0 0 0.5rem;">Between <strong>Revision 1</strong> and <strong>Revision 2</strong> on A1.01:</p>' +
+          '<ul style="margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:0.25rem; color:rgb(var(--color-text-secondary));">' +
+          '<li><strong style="color:#059669;">+ Added:</strong> CAM-05 (Warehouse staging) + 1 ceiling mount + 68\' 0" Cat6A run to MDF-01</li>' +
+          '<li><strong style="color:#D97706;">~ Moved:</strong> DR-04 shifted 12\' east along the warehouse partition</li>' +
+          '<li><strong style="color:rgb(var(--color-text-primary));">Unchanged:</strong> 11 existing elements keep their permanent IDs across both revisions</li></ul>'
+      },
+      slots: {
+        tool: 'get_design_bom (unfilled_required_slots)',
+        html: '<p style="margin:0 0 0.5rem;">Found <strong>2 elements</strong> with empty required product slots before export:</p>' +
+          '<ul style="margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:0.25rem; color:rgb(var(--color-text-secondary));">' +
+          '<li><strong style="color:rgb(var(--color-text-primary));">DR-01 (Main lobby):</strong> Missing product in <em>Request-to-exit (REX)</em> slot</li>' +
+          '<li><strong style="color:rgb(var(--color-text-primary));">CAM-06 (Loading dock):</strong> Missing product in <em>Wall mount</em> slot</li></ul>' +
+          '<p style="margin:0.5rem 0 0; color:rgb(var(--color-text-secondary));">All other 11 elements have assigned manufacturer part numbers ready for Excel/CSV BOM export.</p>'
+      }
+    };
+    function renderMcp(key) {
+      var r = mcpResponses[key];
+      document.getElementById('mcp-tool-name').textContent = r.tool;
+      document.getElementById('mcp-response').innerHTML = r.html;
+    }
+    document.querySelectorAll('.bp-prompt-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.bp-prompt-btn').forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
+        renderMcp(btn.dataset.prompt);
+      });
+    });
+    renderMcp('doors');
+  </script>
+</body>
+</html>
