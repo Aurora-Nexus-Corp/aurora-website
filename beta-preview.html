@@ -558,7 +558,6 @@
           <div role="tablist" aria-label="Platform preview views" class="bp-tabs">
             <button type="button" role="tab" aria-selected="true" data-view="sandbox" class="bp-tab">Interactive preview</button>
             <button type="button" role="tab" aria-selected="false" data-view="editor" class="bp-tab">Drawing editor</button>
-            <button type="button" role="tab" aria-selected="false" data-view="inspector" class="bp-tab">Multi-sensor inspector</button>
             <button type="button" role="tab" aria-selected="false" data-view="bom" class="bp-tab">Exportable BOM</button>
             <button type="button" role="tab" aria-selected="false" data-view="export" class="bp-tab">Exported drawing</button>
           </div>
@@ -1225,11 +1224,6 @@
         title: 'Drawing editor:',
         desc: 'Calibrated commercial background with wall-aware camera coverage, access control doors, obstructions, and measured cable runs.'
       },
-      inspector: {
-        src: 'assets/dsp/dsp-canvas-inspector-fov.png',
-        title: 'Multi-sensor inspector:',
-        desc: 'Configure mount, disposition, per-sensor field of view, direction, range, and individual BOM components directly on the drawing.'
-      },
       bom: {
         src: 'assets/dsp/dsp-design-bom.png',
         title: 'Exportable Bill of Materials:',
@@ -1237,8 +1231,8 @@
       },
       export: {
         src: 'assets/dsp/dsp-exported-drawing.png',
-        title: 'Crisp exported drawings:',
-        desc: 'High-resolution PNGs, vector PDFs with symbol legends and title blocks, plus CAD (DXF/DWG) export over your CAD background.'
+        title: 'PDF & Bluebeam-ready exported drawings:',
+        desc: 'Export crisp, architectural-scale vector PDFs with symbol legends and title blocks, ready to drop straight into Bluebeam Revu for review, markups, and install packets.'
       }
     };
     document.querySelectorAll('.bp-tab').forEach(function (btn) {
@@ -1271,7 +1265,7 @@
           ['Customers, sites & backgrounds', 'Structured customer and site database with PDF, PNG, JPG, and CAD (DXF/DWG) backgrounds—including CAD layer toggles and fast scale calibration.'],
           ['Component-level elements', 'Drop a Door element and track its reader, lock, DPS, and REX as distinct BOM components; aim multi-sensor cameras with wall-aware intended coverage directly on the canvas.'],
           ['Revisions & visual compare', 'Create immutable design revisions, compare changes side-by-side on the drawing, and see instant + / − BOM and cable footage deltas.'],
-          ['Exportable BOM & crisp drawings', 'Download drawing PDFs and PNGs with symbol legends and title blocks, export CAD files, and generate Excel (.xlsx) & CSV Bills of Materials in Imperial or Metric.'],
+          ['Exportable BOM & Bluebeam-ready PDFs', 'Export architectural-scale vector PDFs with symbol legends and title blocks ready to open straight in Bluebeam Revu, plus Excel (.xlsx) & CSV Bills of Materials in Imperial or Metric.'],
           ['Read-only MCP server', 'Connect Claude or ChatGPT via OAuth 2.1 MCP (/mcp) to query your designs, elements, and BOMs under your exact role and organization boundary.'],
           ['Direct engineering feedback', 'Founding beta partners get a direct channel to our product and engineering team and lock in heavily discounted long-term pricing.']
         ]
@@ -1285,7 +1279,7 @@
           ['Guest access & customer sharing', 'Share designs cleanly with customers and reviewers with free Viewer seats and no expiring share links.'],
           ['Field-ready tablet mode & photos', 'Upright tablet editor layout built for site walks, plus attaching site photos and files directly to individual elements.'],
           ['Read & write MCP + BYO AI', 'Let AI assistants build and update designs through MCP under your privileges, plus the option to run DSP AI on your own model provider.'],
-          ['Full drawing sets & Bluebeam handoff', 'Export multi-drawing sets as a single packet and deliver Bluebeam Revu editable markup PDFs for teams living in Revu.'],
+          ['Full drawing sets, Bluebeam markups & DXF', 'Export multi-drawing sets as a single packet, deliver Bluebeam Revu editable markup PDFs, and export drawings as DXF over your CAD background.'],
           ['Self-serve product catalog import', 'Import your organization\'s own products via CSV or Excel so your team specifies exact part numbers in seconds.']
         ]
       },
