@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="dspBetaBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#2E2A85"/>
+    </linearGradient>
+    <linearGradient id="betaFovGrad" x1="18.5" y1="18.5" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.78"/>
+      <stop offset="65%" stop-color="#14B8A6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0.10"/>
+    </linearGradient>
+    <clipPath id="betaRoomClip">
+      <rect x="13.5" y="13.5" width="28" height="28" rx="1"/>
+    </clipPath>
+  </defs>
+
+  <!-- Rounded-square app badge -->
+  <rect width="64" height="64" rx="14" fill="url(#dspBetaBg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1"/>
+
+  <!-- Subtle architectural blueprint grid -->
+  <g stroke="#C7D2FE" stroke-opacity="0.10" stroke-width="0.75">
+    <line x1="16" y1="4" x2="16" y2="60"/>
+    <line x1="32" y1="4" x2="32" y2="60"/>
+    <line x1="48" y1="4" x2="48" y2="60"/>
+    <line x1="4" y1="16" x2="60" y2="16"/>
+    <line x1="4" y1="32" x2="60" y2="32"/>
+    <line x1="4" y1="48" x2="60" y2="48"/>
+  </g>
+
+  <!-- Scaled blueprint + digital shadow artwork shifted up for balanced BETA pill -->
+  <g transform="translate(6.4, -2.5) scale(0.80)">
+    <!-- Digital Shadow / Digital Twin back plane -->
+    <rect x="20.5" y="20.5" width="31" height="31" rx="2.5" fill="#14B8A6" fill-opacity="0.16" stroke="#2DD4BF" stroke-width="2.4" stroke-dasharray="4.5 2.5"/>
+    <circle cx="51.5" cy="51.5" r="2.2" fill="#2DD4BF"/>
+
+    <!-- Primary Blueprint Floor Plan surface -->
+    <rect x="12.5" y="12.5" width="30" height="30" rx="2" fill="#1E1B4B" fill-opacity="0.74"/>
+
+    <!-- Ray-cast Camera Coverage Cone clipped by interior Obstruction wall -->
+    <g clip-path="url(#betaRoomClip)">
+      <polygon points="18.5,18.5 29.5,15 29.5,28.5 41.5,39.4 41.5,41.5 14,41.5 14,22" fill="url(#betaFovGrad)"/>
+      <line x1="18.5" y1="18.5" x2="41.5" y2="39.4" stroke="#5EEAD4" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+    </g>
+
+    <!-- Perimeter Walls with doorway opening -->
+    <path d="M21 42.5 H12.5 V12.5 H42.5 V42.5 H29.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M21 42.5 A8.5 8.5 0 0 1 29.5 34" stroke="#A5B4FC" stroke-opacity="0.75" stroke-width="1.4" stroke-dasharray="2 1.5"/>
+
+    <!-- Interior Partition Wall (Obstruction) -->
+    <line x1="29.5" y1="12.5" x2="29.5" y2="28.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+
+    <!-- Camera Element Node -->
+    <circle cx="18.5" cy="18.5" r="4.2" fill="#2DD4BF" fill-opacity="0.28"/>
+    <circle cx="18.5" cy="18.5" r="2.8" fill="#2DD4BF"/>
+    <circle cx="18.5" cy="18.5" r="1.2" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Aurora Nexus family corner cue -->
+  <path d="M48 10 L53 10 L53 15 Z" fill="#2DD4BF" fill-opacity="0.85"/>
+
+  <!-- High-contrast BETA pill badge -->
+  <rect x="9" y="45.5" width="46" height="14" rx="7" fill="#F59E0B" stroke="#1E1B4B" stroke-width="1.5"/>
+  <text x="32" y="53.2" dominant-baseline="middle" text-anchor="middle" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.1">BETA</text>
+</svg>

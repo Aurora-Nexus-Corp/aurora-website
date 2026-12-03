@@ -1423,3 +1423,53 @@ p {
     text-align: center;
   }
 }
+
+/* Digital Security Planner (DSP) product mark & lockup */
+.dsp-product-lockup {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: var(--spacing-3);
+}
+
+.dsp-lockup {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.dsp-lockup--dark {
+  display: none;
+}
+
+[data-theme="dark"] .dsp-lockup--light,
+.dark .dsp-lockup--light {
+  display: none;
+}
+
+[data-theme="dark"] .dsp-lockup--dark,
+.dark .dsp-lockup--dark {
+  display: block;
+}
+
+.dsp-section-mark {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--spacing-4);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevation-2);
+}
+
+.ui-preview__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.ui-preview__mark {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
