@@ -4,7 +4,7 @@ Static marketing website for **Aurora Nexus Corp.** (`www.auroranexus.ai`), host
 
 ## Design System Integration
 
-This site consumes the framework-agnostic CSS and JS layer from [`@aurora-nexus/aurora-nexus-design-system`](https://github.com/Aurora-Nexus-Corp/aurora-nexus-design-system) (`v0.4.0`):
+This site consumes the framework-agnostic CSS and JS layer from [`@aurora-nexus/aurora-nexus-design-system`](https://github.com/Aurora-Nexus-Corp/aurora-nexus-design-system) (`v1.0.0`):
 
 - `vendor/aurora/aurora.min.css` — compiled from `dist/css/aurora.min.css`
 - `vendor/aurora/aurora.min.js` — compiled from `dist/js/aurora.min.js`
