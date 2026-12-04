@@ -72,6 +72,11 @@ p {
   line-height: var(--line-height-relaxed);
 }
 
+main :where(p, li, .trust-callout, .hero-meta__item) a:not(.an-btn):not(.nav-link):not(.brand-logo) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;

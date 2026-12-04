@@ -105,7 +105,7 @@
       color: rgb(var(--color-text-primary));
     }
     .bp-pill-check {
-      color: #0D9488;
+      color: rgb(var(--color-accent));
       font-weight: 700;
     }
     .dark .bp-pill-check {
@@ -166,7 +166,7 @@
     }
     .bp-tab[aria-selected="true"] {
       background: rgb(var(--color-primary));
-      color: #FFFFFF;
+      color: rgb(var(--color-text-inverse));
       border-color: rgb(var(--color-primary));
     }
 
@@ -460,7 +460,7 @@
       cursor: pointer;
       transition: all 150ms ease;
     }
-    .bp-prompt-btn[aria-selected="true"] {
+    .bp-prompt-btn[aria-pressed="true"] {
       border-color: rgb(var(--color-primary));
       background: rgb(var(--color-primary) / 0.1);
       color: rgb(var(--color-text-primary));
@@ -751,10 +751,10 @@
                   Unlike flat sticker tools, placing a single Door element tracks every required hardware slot automatically in your exportable Bill of Materials.
                 </p>
                 <div style="display:flex; flex-direction:column; gap:0.35rem;">
-                  <div class="bp-slot"><span>Entry reader</span><span style="color:#0D9488; font-weight:600;">Assigned</span></div>
-                  <div class="bp-slot"><span>Electric strike / lock</span><span style="color:#0D9488; font-weight:600;">Assigned</span></div>
-                  <div class="bp-slot"><span>Door position switch (DPS)</span><span style="color:#0D9488; font-weight:600;">Assigned</span></div>
-                  <div class="bp-slot"><span>Request-to-exit (REX)</span><span style="color:#D97706; font-weight:600;">Empty slot</span></div>
+                  <div class="bp-slot"><span>Entry reader</span><span style="color:rgb(var(--color-accent)); font-weight:600;">Assigned</span></div>
+                  <div class="bp-slot"><span>Electric strike / lock</span><span style="color:rgb(var(--color-accent)); font-weight:600;">Assigned</span></div>
+                  <div class="bp-slot"><span>Door position switch (DPS)</span><span style="color:rgb(var(--color-accent)); font-weight:600;">Assigned</span></div>
+                  <div class="bp-slot"><span>Request-to-exit (REX)</span><span style="color:rgb(var(--color-warning)); font-weight:600;">Empty slot</span></div>
                 </div>
               </div>
 
@@ -825,7 +825,7 @@
             </button>
 
             <button type="button" role="tab" aria-selected="false" data-milestone="public" class="bp-ms-btn">
-              <span style="font-size:var(--font-size-xs); font-weight:700; color:#0D9488; text-transform:uppercase;">v0.2.0 &middot; MVP</span>
+              <span style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-accent)); text-transform:uppercase;">v0.2.0 &middot; MVP</span>
               <strong style="font-size:var(--font-size-md); color:rgb(var(--color-text-primary));">Public beta &middot; Jan 13</strong>
               <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">Live collaboration, tablet field mode &amp; read/write MCP</span>
             </button>
@@ -863,15 +863,15 @@
           <div class="bp-mcp-grid">
             <div style="display:flex; flex-direction:column; gap:0.5rem;">
               <span style="font-size:var(--font-size-xs); font-weight:600; color:rgb(var(--color-text-secondary));">Try an example prompt:</span>
-              <button type="button" aria-selected="true" data-prompt="doors" class="bp-prompt-btn">"Summarize all access control doors and measured cable runs on Level 1."</button>
-              <button type="button" aria-selected="false" data-prompt="diff" class="bp-prompt-btn">"What changed in the Bill of Materials between rev 1 and rev 2?"</button>
-              <button type="button" aria-selected="false" data-prompt="slots" class="bp-prompt-btn">"Which elements still have empty required product slots before we price this job?"</button>
+              <button type="button" aria-pressed="true" data-prompt="doors" class="bp-prompt-btn">"Summarize all access control doors and measured cable runs on Level 1."</button>
+              <button type="button" aria-pressed="false" data-prompt="diff" class="bp-prompt-btn">"What changed in the Bill of Materials between rev 1 and rev 2?"</button>
+              <button type="button" aria-pressed="false" data-prompt="slots" class="bp-prompt-btn">"Which elements still have empty required product slots before we price this job?"</button>
             </div>
             <div class="bp-mcp-out">
               <div>
                 <div class="bp-row" style="padding-bottom:0.5rem; margin-bottom:0.75rem; border-bottom:1px solid rgb(var(--color-border-default));">
                   <span class="mono" style="color:rgb(var(--color-text-secondary));">MCP &middot; <strong id="mcp-tool-name" style="color:rgb(var(--color-text-primary));"></strong></span>
-                  <span style="color:#0D9488; font-weight:600;">Read-only &middot; Role-enforced</span>
+                  <span style="color:rgb(var(--color-accent)); font-weight:600;">Read-only &middot; Role-enforced</span>
                 </div>
                 <div id="mcp-response" style="color:rgb(var(--color-text-primary)); line-height:1.6;"></div>
               </div>
@@ -900,7 +900,7 @@
               <p style="margin:0; font-size:var(--font-size-xs);">Watch your inbox at 10:30 AM EST Monday for your personal sign-in link and organization invite. Access is 100% free during beta.</p>
             </div>
             <div class="bp-step">
-              <div class="mono" style="font-weight:700; color:#0D9488; margin-bottom:0.3rem;">02 &middot; First 5 minutes</div>
+              <div class="mono" style="font-weight:700; color:rgb(var(--color-accent)); margin-bottom:0.3rem;">02 &middot; First 5 minutes</div>
               <strong style="display:block; color:rgb(var(--color-text-primary)); margin-bottom:0.35rem;">Run a real job through it</strong>
               <p style="margin:0; font-size:var(--font-size-xs);">Add a customer and site, set a background (PDF, PNG, JPG, or DXF/DWG), calibrate the scale, place elements, and download a PDF + exportable BOM.</p>
             </div>
@@ -1348,7 +1348,7 @@
     }
     document.querySelectorAll('.bp-prompt-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        document.querySelectorAll('.bp-prompt-btn').forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
+        document.querySelectorAll('.bp-prompt-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
         renderMcp(btn.dataset.prompt);
       });
     });
