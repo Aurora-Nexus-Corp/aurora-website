@@ -17,3 +17,10 @@ pnpm --dir ../aurora-nexus-design-system build
 cp ../aurora-nexus-design-system/dist/css/aurora.min.css vendor/aurora/aurora.min.css
 cp ../aurora-nexus-design-system/dist/js/aurora.min.js vendor/aurora/aurora.min.js
 ```
+
+## Unlisted tools (prototypes)
+
+- `credential-compatibility.html` - Credential & reader compatibility checker and migration planner. **Unlisted:** carries `noindex, nofollow` and is not linked from any page. To launch, remove the robots meta tag and the prototype banner, then add nav/footer links.
+  - Data: `js/tools/credential-data.js` (technology-level only; no SKUs or pricing). Entries marked `draft` / `needs-sme` still need expert review.
+  - Logic: `js/tools/credential-compat.js` (pure functions). UI: `js/tools/credential-tool-ui.js`. Styles: `css/tools.css`.
+  - Tests: `node tests/credential-compat.test.js`
