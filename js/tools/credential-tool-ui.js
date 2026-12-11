@@ -7,7 +7,7 @@
   var compat = window.CredentialCompat;
   if (!data || !compat) return;
 
-  var STATUS_BADGE = { yes: 'an-badge--success', config: 'an-badge--primary', verify: 'an-badge--outline', no: 'an-badge--error' };
+  var STATUS_BADGE = { yes: 'an-badge--success', config: 'an-badge--primary', csn: 'an-badge--warning', verify: 'an-badge--outline', no: 'an-badge--error' };
   var RISK_BADGE = { critical: 'an-badge--error', high: 'an-badge--warning', moderate: 'an-badge--outline', low: 'an-badge--success' };
   var ALERT = { error: 'an-alert--error', warning: 'an-alert--warning', info: 'an-alert--info' };
   var DEFAULTS = {
@@ -84,6 +84,15 @@
     history.replaceState(null, '', window.location.pathname + '?' + params.toString());
   }
 
+  function sourceNode(source) {
+    if (!source.url) return document.createTextNode(source.label);
+    var a = el('a', null, source.label);
+    a.href = source.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    return a;
+  }
+
   // ---------- Renderers ----------
   function riskBlock(riskKey, label) {
     var wrap = el('div', 'tool-risk');
@@ -145,6 +154,19 @@
 
     card.appendChild(el('h3', 'tool-section-title', 'About this credential'));
     card.appendChild(el('p', null, res.credential.notes));
+    if (res.reader.examples) {
+      card.appendChild(el('p', 'tool-muted', 'Reader family includes: ' + res.reader.examples + '.'));
+    }
+    var readerSources = (res.reader.sources || []).filter(function (k) { return data.sources[k]; });
+    if (readerSources.length) {
+      var src = el('p', 'tool-muted');
+      src.appendChild(document.createTextNode('Reader sources: '));
+      readerSources.forEach(function (k, i) {
+        if (i) src.appendChild(document.createTextNode('; '));
+        src.appendChild(sourceNode(data.sources[k]));
+      });
+      card.appendChild(src);
+    }
     checkOut.appendChild(card);
   }
 
@@ -270,8 +292,7 @@
   var sourceList = document.getElementById('source-list');
   Object.keys(data.sources).forEach(function (k) {
     var li = el('li');
-    li.appendChild(el('span', null, data.sources[k].label + ' '));
-    li.appendChild(el('span', 'tool-muted', data.sources[k].detail));
+    li.appendChild(sourceNode(data.sources[k]));
     sourceList.appendChild(li);
   });
   var versionEl = document.getElementById('data-version');

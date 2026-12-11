@@ -18,19 +18,22 @@ function plan(cc, cr, tc, tr) {
 test('every credential technology is defined', function () {
   data.credentials.forEach(function (c) {
     c.techs.forEach(function (t) { assert.ok(data.technologies[t], c.id + ' uses unknown tech ' + t); });
-    c.sources.forEach(function (s) { assert.ok(data.sources[s], c.id + ' cites unknown source ' + s); });
   });
 });
 test('every reader support entry uses a known tech and status', function () {
   data.readers.forEach(function (r) {
     Object.keys(r.support).forEach(function (t) {
       assert.ok(data.technologies[t], r.id + ' lists unknown tech ' + t);
-      assert.ok(['yes', 'config', 'verify', 'no'].indexOf(r.support[t].s) !== -1, r.id + '/' + t + ' bad status');
+      assert.ok(['yes', 'config', 'csn', 'verify', 'no'].indexOf(r.support[t].s) !== -1, r.id + '/' + t + ' bad status');
+      if (r.support[t].s !== 'no') {
+        assert.ok(r.bands.indexOf(data.technologies[t].band) !== -1, r.id + ' claims ' + t + ' without a ' + data.technologies[t].band + ' radio');
+      }
       if (r.support[t].s === 'config' || r.support[t].s === 'verify') {
         assert.ok(r.support[t].n, r.id + '/' + t + ' needs a note explaining the condition');
       }
     });
     assert.ok(['yes', 'config', 'verify', 'no'].indexOf(r.osdp) !== -1, r.id + ' bad osdp value');
+    (r.sources || []).forEach(function (k) { assert.ok(data.sources[k], r.id + ' cites unknown source ' + k); });
   });
 });
 test('ids are unique', function () {
@@ -134,6 +137,48 @@ test('credential-only change on readers that can be configured', function () {
 test('downgrade target is flagged', function () {
   var p = plan('seos', 'signo-reader', 'hid-prox', 'hid-prox-reader');
   assert.ok(p.notes.some(function (n) { return /not lower risk/.test(n.text); }));
+});
+
+// ---- New data rules ----
+test('serial-number-only read is compatible but at least high risk, with an error warning', function () {
+  var r = check('desfire', 'verkada-reader');
+  assert.strictEqual(r.status, 'csn');
+  assert.strictEqual(r.effectiveRisk, 'high');
+  assert.ok(r.warnings.some(function (w) { return w.level === 'error' && /only the serial number/.test(w.text); }));
+  assert.ok(!r.checks.some(function (c) { return c.title === 'Keys'; }), 'no key check for serial-number reads');
+});
+test('reader without the radio is not compatible by rule', function () {
+  var r = check('hid-prox', 'wavelynx-apex-ascent');
+  assert.strictEqual(r.status, 'no');
+  assert.ok(/no 125 kHz radio/.test(r.matches[0].note));
+});
+test('vendor-locked credentials do not cross ecosystems', function () {
+  assert.strictEqual(check('mobile-verkada', 'signo-reader').status, 'no');
+  assert.strictEqual(check('wallet-hid', 'wavelynx-apex-summit').status, 'no');
+  assert.strictEqual(check('wallet-wavelynx', 'wavelynx-apex-summit').status, 'config');
+});
+test('unlisted open-standard pairing is unconfirmed, not assumed', function () {
+  assert.strictEqual(check('pkoc-card', 'signo-reader').status, 'verify');
+  assert.strictEqual(check('aliro', 'open-smart-reader').status, 'verify');
+});
+test('LEAF Universal on Wavelynx works out of the box and is low risk', function () {
+  var r = check('leaf-universal', 'wavelynx-apex-summit');
+  assert.strictEqual(r.status, 'yes');
+  assert.strictEqual(r.effectiveRisk, 'low');
+});
+test('manufacturer-stated incompatibilities are respected', function () {
+  assert.strictEqual(check('seos', 'wavelynx-apex-summit').status, 'no');
+  assert.strictEqual(check('indala', 'verkada-reader').status, 'no');
+  assert.strictEqual(check('iclass-elite', 'bluediamond-reader').status, 'no');
+});
+test('platform-locked readers add a platform check', function () {
+  assert.ok(check('hid-prox', 'verkada-reader').checks.some(function (c) { return c.title === 'Platform'; }));
+  assert.ok(!check('hid-prox', 'signo-reader').checks.some(function (c) { return c.title === 'Platform'; }));
+});
+test('migration from prox to LEAF on APEX Summit is readers first', function () {
+  var p = plan('hid-prox', 'hid-prox-reader', 'leaf-universal', 'wavelynx-apex-summit');
+  assert.strictEqual(p.strategy, 'readers-first');
+  assert.strictEqual(p.target.effectiveRisk, 'low');
 });
 
 console.log('\n' + passed + ' passed' + (process.exitCode ? ', some FAILED' : ''));

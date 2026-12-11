@@ -7,13 +7,15 @@
 (function (root) {
   'use strict';
 
-  var STATUS_RANK = { no: 0, verify: 1, config: 2, yes: 3 };
+  var STATUS_RANK = { no: 0, verify: 1, csn: 2, config: 3, yes: 4 };
   var STATUS_LABEL = {
     yes: 'Compatible',
     config: 'Compatible with configuration',
+    csn: 'Reads serial number only',
     verify: 'Unconfirmed - check the datasheet',
     no: 'Not compatible'
   };
+  var BAND_NAME = { '125': '125 kHz', hf: '13.56 MHz', ble: 'Bluetooth' };
 
   function byId(list, id) {
     for (var i = 0; i < list.length; i++) {
@@ -23,12 +25,29 @@
   }
 
   function accepted(status) {
-    return STATUS_RANK[status] >= STATUS_RANK.config;
+    return STATUS_RANK[status] >= STATUS_RANK.csn;
   }
 
-  function techSupport(reader, tech) {
+  // Resolve a reader's support for a technology: explicit entry, else rules.
+  function techSupport(data, reader, tech) {
     var entry = reader.support[tech];
-    return entry ? { s: entry.s, n: entry.n || '' } : { s: 'no', n: '' };
+    if (entry) return { s: entry.s, n: entry.n || '' };
+    var t = data.technologies[tech];
+    if (reader.bands.indexOf(t.band) === -1) {
+      return { s: 'no', n: 'This reader has no ' + BAND_NAME[t.band] + ' radio.' };
+    }
+    if (t.ecosystem && reader.ecosystem && t.ecosystem !== reader.ecosystem) {
+      return { s: 'no', n: 'This credential works only with its own vendor ecosystem.' };
+    }
+    return { s: 'verify', n: 'Not confirmed in the sources we reviewed. Check the reader datasheet.' };
+  }
+
+  // Risk of a technology as this reader uses it. A serial-number-only read is
+  // never better than high risk, because serial numbers are not protected.
+  function riskAt(data, tech, status) {
+    var base = data.technologies[tech].risk;
+    if (status === 'csn' && data.riskLevels[base].rank < data.riskLevels.high.rank) return 'high';
+    return base;
   }
 
   function riskRank(data, tech) {
@@ -54,42 +73,52 @@
     if (!cred || !reader) return null;
 
     var matches = cred.techs.map(function (tech) {
-      var sup = techSupport(reader, tech);
-      return { tech: tech, name: data.technologies[tech].name, status: sup.s, note: sup.n };
+      var sup = techSupport(data, reader, tech);
+      return { tech: tech, name: data.technologies[tech].name, status: sup.s, note: sup.n, risk: riskAt(data, tech, sup.s) };
     });
 
     var status = matches.reduce(function (best, m) {
       return STATUS_RANK[m.status] > STATUS_RANK[best] ? m.status : best;
     }, 'no');
 
-    var acceptedTechs = matches.filter(function (m) { return accepted(m.status); }).map(function (m) { return m.tech; });
+    var acceptedMatches = matches.filter(function (m) { return accepted(m.status); });
+    var acceptedTechs = acceptedMatches.map(function (m) { return m.tech; });
+    function mRank(m) { return data.riskLevels[m.risk].rank; }
     var warnings = [];
     var checks = [];
 
     // Effective clone risk: an attacker copies the weakest technology the reader will accept.
     var effectiveRisk = null;
-    if (acceptedTechs.length) {
-      var weakest = acceptedTechs.reduce(function (a, b) { return riskRank(data, b) > riskRank(data, a) ? b : a; });
-      var strongest = acceptedTechs.reduce(function (a, b) { return riskRank(data, b) < riskRank(data, a) ? b : a; });
-      effectiveRisk = data.technologies[weakest].risk;
+    if (acceptedMatches.length) {
+      var weakestM = acceptedMatches.reduce(function (a, b) { return mRank(b) > mRank(a) ? b : a; });
+      var strongestM = acceptedMatches.reduce(function (a, b) { return mRank(b) < mRank(a) ? b : a; });
+      var weakest = weakestM.tech, strongest = strongestM.tech;
+      effectiveRisk = weakestM.risk;
+
+      acceptedMatches.filter(function (m) { return m.status === 'csn'; }).forEach(function (m) {
+        warnings.push({
+          level: 'error',
+          text: 'This reader reads only the serial number of the ' + m.name + ' card, not its protected data. Serial numbers are not secret and can be copied onto inexpensive blank cards, so the card\'s own security does not help here.'
+        });
+      });
 
       if (weakest !== strongest) {
         warnings.push({
           level: 'warning',
-          text: 'This card carries ' + data.technologies[weakest].name + ' as well as ' + data.technologies[strongest].name +
-            ', and this reader can accept both. Until ' + data.technologies[weakest].name +
+          text: 'This card carries ' + weakestM.name + ' as well as ' + strongestM.name +
+            ', and this reader can accept both. Until ' + weakestM.name +
             ' is disabled on the reader, the card is only as hard to clone as its weakest technology.'
         });
-      } else if (riskRank(data, weakest) >= data.riskLevels.high.rank) {
+      } else if (weakestM.status !== 'csn' && mRank(weakestM) >= data.riskLevels.high.rank) {
         warnings.push({
           level: 'error',
-          text: 'This pairing works, but it relies on ' + data.technologies[weakest].name +
-            ', which is ' + data.riskLevels[data.technologies[weakest].risk].label.toLowerCase() + ' risk. Plan an upgrade path.'
+          text: 'This pairing works, but it relies on ' + weakestM.name +
+            ', which is ' + data.riskLevels[weakestM.risk].label.toLowerCase() + ' risk. Plan an upgrade path.'
         });
       }
 
       // Reader still accepts weak technologies this credential does not use.
-      var credIsStrong = riskRank(data, strongest) <= data.riskLevels.moderate.rank;
+      var credIsStrong = mRank(strongestM) <= data.riskLevels.moderate.rank;
       if (credIsStrong) {
         var openLegacy = Object.keys(reader.support).filter(function (t) {
           return reader.support[t].s === 'yes' && cred.techs.indexOf(t) === -1 &&
@@ -105,7 +134,8 @@
       }
 
       // Keys.
-      var keyed = acceptedTechs.filter(function (t) { return data.technologies[t].keyed; });
+      var keyed = acceptedMatches.filter(function (m) { return m.status !== 'csn' && data.technologies[m.tech].keyed; })
+        .map(function (m) { return m.tech; });
       if (keyed.length) {
         checks.push({
           title: 'Keys',
@@ -114,8 +144,9 @@
         });
       }
 
-      // Serial-number-only reads.
-      var csnRisk = acceptedTechs.filter(function (t) { return t === 'desfire' || t === 'mifare_classic'; });
+      // Secured-data reads that are not confirmed to be more than a serial number read.
+      var csnRisk = acceptedMatches.filter(function (m) { return m.status !== 'csn' && data.technologies[m.tech].sectorRead; })
+        .map(function (m) { return m.tech; });
       if (csnRisk.length) {
         warnings.push({
           level: 'warning',
@@ -145,6 +176,10 @@
         no: 'This reader class typically uses Wiegand, which sends card data unencrypted and can be intercepted at the reader.'
       };
       checks.push({ title: 'Reader wiring', text: wiring[reader.osdp] || wiring.verify });
+
+      if (reader.platform) {
+        checks.push({ title: 'Platform', text: 'This reader is designed to work with ' + reader.platform + ', not with third-party access control panels.' });
+      }
     }
 
     return {
@@ -156,8 +191,7 @@
       acceptedTechs: acceptedTechs,
       effectiveRisk: effectiveRisk,
       warnings: warnings,
-      checks: checks,
-      draft: cred.reviewStatus !== 'reviewed' || reader.reviewStatus !== 'reviewed'
+      checks: checks
     };
   }
 
@@ -239,8 +273,10 @@
     var credsFirstOk = credsFirstDirectOk || !!bridge;
 
     function conditions(result) {
-      return result.matches.filter(function (m) { return m.status === 'config' && m.note; })
-        .map(function (m) { return m.name + ': ' + m.note; });
+      return result.matches.filter(function (m) { return m.status === 'csn' || (m.status === 'config' && m.note); })
+        .map(function (m) {
+          return m.name + ': ' + (m.status === 'csn' ? 'read by serial number only, which does not protect the transition. ' : '') + (m.note || '');
+        });
     }
 
     // Single-dimension changes.
@@ -354,6 +390,7 @@
 
   var api = {
     STATUS_LABEL: STATUS_LABEL,
+    techSupport: techSupport,
     checkCompatibility: checkCompatibility,
     planMigration: planMigration
   };
