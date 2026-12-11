@@ -6,10 +6,6 @@
   max-width: 960px;
 }
 
-.tool-prototype-banner {
-  margin-bottom: var(--spacing-6);
-}
-
 .tool-card {
   display: flex;
   flex-direction: column;
@@ -193,7 +189,6 @@
   .site-header,
   .site-footer,
   .skip-link,
-  .tool-prototype-banner,
   .an-tabs__list,
   .tool-share,
   .tool-method {

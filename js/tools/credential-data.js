@@ -78,7 +78,7 @@
     {
       id: 'iclass-se', name: 'iCLASS SE or SR (Secure Identity Object)', group: '13.56 MHz smart card',
       examples: 'iCLASS SE, iCLASS SR', techs: ['iclass_se'],
-      notes: 'SIO adds a signed, encrypted data layer on top of the iCLASS chip. The overall risk depends on reader configuration, especially whether readers still accept legacy iCLASS data. Needs expert review before publishing a firmer rating.',
+      notes: 'SIO adds a signed, encrypted data layer on top of the iCLASS chip. The overall risk depends on reader configuration, especially whether readers still accept legacy iCLASS data.',
       sources: ['iclass2012'], reviewStatus: 'needs-sme'
     },
     {

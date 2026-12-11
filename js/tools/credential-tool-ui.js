@@ -145,7 +145,6 @@
 
     card.appendChild(el('h3', 'tool-section-title', 'About this credential'));
     card.appendChild(el('p', null, res.credential.notes));
-    if (res.draft) card.appendChild(el('p', 'tool-muted', 'Draft content, pending expert review.'));
     checkOut.appendChild(card);
   }
 
@@ -206,7 +205,7 @@
       card.appendChild(ul);
     }
 
-    card.appendChild(el('p', 'tool-muted', 'Draft content, pending expert review. Every site is different; confirm with the manufacturer datasheets and the access control panel vendor.'));
+    card.appendChild(el('p', 'tool-muted', 'Every site is different. Confirm with the manufacturer datasheets and the access control panel vendor before quoting.'));
     migrateOut.appendChild(card);
   }
 
