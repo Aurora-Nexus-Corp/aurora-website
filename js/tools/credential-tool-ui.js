@@ -1,4 +1,4 @@
-// Credential & Reader Compatibility - page UI (PROTOTYPE)
+// Credential & Reader Compatibility - page UI
 // Renders CredentialCompat results. All text is set with textContent; no innerHTML.
 (function () {
   'use strict';
@@ -13,7 +13,7 @@
   var DEFAULTS = {
     mode: 'check',
     c: 'hid-prox', r: 'signo-reader',
-    cc: 'hid-prox', cr: 'hid-prox-reader', tc: 'seos', tr: 'signo-reader'
+    cc: 'hid-prox', cr: 'hid-prox-reader', tc: 'seos-std', tr: 'signo-reader'
   };
 
   // ---------- DOM helpers ----------
@@ -31,40 +31,163 @@
   }
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 
-  function fillSelect(select, list) {
-    var groups = {};
-    list.forEach(function (item) {
-      if (!groups[item.group]) {
-        groups[item.group] = el('optgroup');
-        groups[item.group].label = item.group;
-        select.appendChild(groups[item.group]);
-      }
-      var opt = el('option', null, item.name);
-      opt.value = item.id;
-      groups[item.group].appendChild(opt);
-    });
-  }
   function validId(list, id, fallback) {
     return list.some(function (x) { return x.id === id; }) ? id : fallback;
   }
 
+  // ---------- Searchable picker ----------
+  // Custom combobox on the design system's an-combobox classes. It does not use
+  // data-an-combobox, so the global handlers in aurora.min.js leave it alone.
+  function normalize(text) {
+    return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function Picker(root, list, onChange) {
+    var input = root.querySelector('input');
+    var listEl = root.querySelector('ul');
+    var self = this;
+    var items = list.map(function (item, i) {
+      return {
+        item: item,
+        optionId: input.id + '-opt-' + i,
+        own: normalize([item.name, item.examples, item.aliases].join(' ')),
+        haystack: normalize([item.name, item.group, item.examples, item.aliases].join(' '))
+      };
+    });
+    var visible = [];
+    var active = -1;
+    this.value = list[0].id;
+
+    function labelFor(id) {
+      var hit = list.filter(function (x) { return x.id === id; })[0];
+      return hit ? hit.name : '';
+    }
+
+    function setActive(idx) {
+      var opts = listEl.querySelectorAll('[role="option"]');
+      if (active > -1 && opts[active]) opts[active].classList.remove('is-active');
+      active = idx;
+      if (idx > -1 && opts[idx]) {
+        opts[idx].classList.add('is-active');
+        input.setAttribute('aria-activedescendant', opts[idx].id);
+        var top = opts[idx].offsetTop;
+        var bottom = top + opts[idx].offsetHeight;
+        if (top < listEl.scrollTop) listEl.scrollTop = top - 4;
+        else if (bottom > listEl.scrollTop + listEl.clientHeight) listEl.scrollTop = bottom - listEl.clientHeight + 4;
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+    }
+
+    function build(query) {
+      var tokens = normalize(query).split(' ').filter(Boolean);
+      function matches(field) {
+        return function (it) { return tokens.every(function (t) { return it[field].indexOf(t) !== -1; }); };
+      }
+      // Prefer matches on the item itself; fall back to group-name matches.
+      visible = items.filter(matches('own'));
+      if (!visible.length) visible = items.filter(matches('haystack'));
+      clear(listEl);
+      active = -1;
+      if (!visible.length) {
+        listEl.appendChild(el('li', 'an-combobox__empty', 'No matches. Try a manufacturer, technology, or model number.'));
+        return;
+      }
+      var group = null;
+      visible.forEach(function (it) {
+        if (it.item.group !== group) {
+          group = it.item.group;
+          var gh = el('li', 'tool-picker__group', group);
+          gh.setAttribute('role', 'presentation');
+          listEl.appendChild(gh);
+        }
+        var li = el('li', 'an-combobox__option tool-picker__option');
+        li.id = it.optionId;
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', String(it.item.id === self.value));
+        var text = el('span', 'tool-picker__text');
+        text.appendChild(el('span', 'tool-picker__name', it.item.name));
+        if (it.item.examples) text.appendChild(el('span', 'tool-picker__meta', it.item.examples));
+        li.appendChild(text);
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        li.addEventListener('click', function () { choose(it.item.id); });
+        listEl.appendChild(li);
+      });
+    }
+
+    function open(query) {
+      build(query);
+      listEl.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      var sel = -1;
+      visible.forEach(function (it, i) { if (it.item.id === self.value) sel = i; });
+      setActive(query ? (visible.length ? 0 : -1) : sel);
+      if (!query && sel > -1) {
+        var opt = document.getElementById(visible[sel].optionId);
+        if (opt) listEl.scrollTop = Math.max(0, opt.offsetTop - listEl.clientHeight / 2);
+      }
+    }
+
+    function close() {
+      listEl.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      active = -1;
+      input.value = labelFor(self.value);
+    }
+
+    function choose(id) {
+      var changed = id !== self.value;
+      self.value = id;
+      close();
+      if (changed) onChange();
+    }
+
+    this.set = function (id) { self.value = id; input.value = labelFor(id); };
+
+    input.addEventListener('focus', function () { input.select(); open(''); });
+    input.addEventListener('click', function () { if (listEl.hidden) open(''); });
+    input.addEventListener('input', function () { open(input.value); });
+    input.addEventListener('blur', function () { close(); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (listEl.hidden) { open(''); return; }
+        if (!visible.length) return;
+        var next = e.key === 'ArrowDown' ? Math.min(active + 1, visible.length - 1) : Math.max(active - 1, 0);
+        setActive(next);
+      } else if (e.key === 'Enter') {
+        if (!listEl.hidden && active > -1 && visible[active]) {
+          e.preventDefault();
+          choose(visible[active].item.id);
+        }
+      } else if (e.key === 'Escape') {
+        if (!listEl.hidden) { e.preventDefault(); close(); input.select(); }
+      } else if (e.key === 'Tab') {
+        if (!listEl.hidden && input.value && active > -1 && visible[active] && normalize(input.value) !== normalize(labelFor(self.value))) {
+          choose(visible[active].item.id);
+        }
+      }
+    });
+  }
+
   // ---------- Elements ----------
-  var sel = {
-    c: document.getElementById('check-credential'),
-    r: document.getElementById('check-reader'),
-    cc: document.getElementById('mig-current-credential'),
-    cr: document.getElementById('mig-current-reader'),
-    tc: document.getElementById('mig-target-credential'),
-    tr: document.getElementById('mig-target-reader')
+  var PICKER_IDS = {
+    c: 'check-credential', r: 'check-reader',
+    cc: 'mig-current-credential', cr: 'mig-current-reader',
+    tc: 'mig-target-credential', tr: 'mig-target-reader'
   };
   var checkOut = document.getElementById('check-result');
   var migrateOut = document.getElementById('migrate-result');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"][data-mode]'));
   var mode = DEFAULTS.mode;
 
-  Object.keys(sel).forEach(function (key) {
-    var isCred = sel[key].getAttribute('data-role') === 'credential';
-    fillSelect(sel[key], isCred ? data.credentials : data.readers);
+  var sel = {};
+  var listFor = {};
+  Object.keys(PICKER_IDS).forEach(function (key) {
+    var root = document.getElementById(PICKER_IDS[key]).closest('.tool-picker');
+    listFor[key] = root.getAttribute('data-role') === 'credential' ? data.credentials : data.readers;
+    sel[key] = new Picker(root, listFor[key], function () { render(); });
   });
 
   // ---------- State <-> URL ----------
@@ -72,8 +195,7 @@
     var params = new URLSearchParams(window.location.search);
     mode = params.get('mode') === 'migrate' ? 'migrate' : 'check';
     Object.keys(sel).forEach(function (key) {
-      var isCred = sel[key].getAttribute('data-role') === 'credential';
-      sel[key].value = validId(isCred ? data.credentials : data.readers, params.get(key), DEFAULTS[key]);
+      sel[key].set(validId(listFor[key], params.get(key), DEFAULTS[key]));
     });
   }
   function writeUrl() {
@@ -261,8 +383,6 @@
       setMode(tabs[idx].getAttribute('data-mode'), true);
     });
   });
-
-  Object.keys(sel).forEach(function (k) { sel[k].addEventListener('change', render); });
 
   // ---------- Share / print ----------
   var copyBtn = document.getElementById('copy-link');

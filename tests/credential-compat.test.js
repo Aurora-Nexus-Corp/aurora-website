@@ -74,12 +74,12 @@ test('HID Prox on HID prox reader works but flags critical risk', function () {
   assert.ok(r.warnings.some(function (w) { return w.level === 'error'; }));
 });
 test('Seos on Signo is compatible and low risk', function () {
-  var r = check('seos', 'signo-reader');
+  var r = check('seos-std', 'signo-reader');
   assert.strictEqual(r.status, 'yes');
   assert.strictEqual(r.effectiveRisk, 'low');
 });
 test('Seos on legacy iCLASS reader is not compatible', function () {
-  assert.strictEqual(check('seos', 'iclass-legacy-reader').status, 'no');
+  assert.strictEqual(check('seos-std', 'iclass-legacy-reader').status, 'no');
 });
 test('dual-tech Prox + Seos on Signo warns about prox fallback and rates by weakest tech', function () {
   var r = check('combo-prox-seos', 'signo-reader');
@@ -87,8 +87,8 @@ test('dual-tech Prox + Seos on Signo warns about prox fallback and rates by weak
   assert.ok(r.warnings.some(function (w) { return /only as hard to clone/.test(w.text); }));
 });
 test('Seos on iCLASS SE reader warns that legacy iCLASS is open by default', function () {
-  var r = check('seos', 'iclass-se-reader');
-  assert.ok(r.warnings.some(function (w) { return /accepts iCLASS legacy/.test(w.text); }));
+  var r = check('seos-std', 'iclass-se-reader');
+  assert.ok(r.warnings.some(function (w) { return /accepts iCLASS \(standard keys\)/.test(w.text); }));
 });
 test('DESFire result warns about serial-number-only reads', function () {
   var r = check('desfire', 'open-smart-reader');
@@ -99,31 +99,39 @@ test('unconfirmed pair is reported as verify, never as compatible', function () 
 });
 
 // ---- Migration behavior ----
-test('prox to Seos on Signo is readers first, conditional on a 125 kHz-capable variant', function () {
-  // Signo reads prox only as "config", which still counts as readers-first feasible.
-  var p = plan('hid-prox', 'hid-prox-reader', 'seos', 'signo-reader');
+test('prox to Seos on a 125 kHz-capable Signo is readers first', function () {
+  var p = plan('hid-prox', 'hid-prox-reader', 'seos-std', 'signo-reader');
+  assert.strictEqual(p.strategy, 'readers-first');
+});
+test('readers first on a configurable reader carries a condition note', function () {
+  // Signo Elite reads prox only as "config", which still counts as readers-first feasible.
+  var p = plan('hid-prox', 'hid-prox-reader', 'seos-elite', 'signo-elite-reader');
   assert.strictEqual(p.strategy, 'readers-first');
   assert.ok(p.notes.some(function (n) { return /depends on/.test(n.text); }));
 });
 test('bridge cards are used when the target reader cannot confirm prox support', function () {
-  var p = plan('hid-prox', 'hid-prox-reader', 'seos', 'iclass-se-reader');
-  // iCLASS SE reads prox only on RP variants (config) so readers-first is still feasible.
+  var p = plan('hid-prox', 'hid-prox-reader', 'seos-std', 'multiclass-se-reader');
+  // multiCLASS SE (RP models) reads prox, so readers can go first.
   assert.strictEqual(p.strategy, 'readers-first');
+  var p1 = plan('hid-prox', 'hid-prox-reader', 'seos-std', 'iclass-se-reader');
+  // iCLASS SE R models have no 125 kHz radio, so Prox + Seos bridge cards go first.
+  assert.strictEqual(p1.strategy, 'credentials-first');
+  assert.ok(p1.steps.some(function (s) { return /HID Prox \+ Seos/.test(s.text); }));
   var p2 = plan('hid-prox', 'hid-prox-reader', 'desfire', 'open-smart-reader');
   // Open smart reader prox support is unconfirmed, so a DESFire bridge card is used.
   assert.strictEqual(p2.strategy, 'credentials-first');
   assert.ok(p2.steps.some(function (s) { return /HID Prox \+ DESFire/.test(s.text); }));
 });
 test('blocked, overlapping, and no-overlap migrations', function () {
-  var p = plan('em4100', 'other-prox-reader', 'seos', 'iclass-legacy-reader');
+  var p = plan('em4100', 'other-prox-reader', 'seos-std', 'iclass-legacy-reader');
   assert.strictEqual(p.strategy, 'blocked'); // legacy iCLASS reader cannot read Seos
-  var p2 = plan('mifare-classic', 'open-smart-reader', 'seos', 'signo-reader');
+  var p2 = plan('mifare-classic', 'open-smart-reader', 'seos-std', 'signo-reader');
   assert.ok(['readers-first', 'credentials-first'].indexOf(p2.strategy) !== -1);
   var p3 = plan('indala', 'other-prox-reader', 'iclass-legacy', 'iclass-legacy-reader');
   assert.strictEqual(p3.strategy, 'all-at-once');
 });
 test('same setup returns none', function () {
-  assert.strictEqual(plan('seos', 'signo-reader', 'seos', 'signo-reader').strategy, 'none');
+  assert.strictEqual(plan('seos-std', 'signo-reader', 'seos-std', 'signo-reader').strategy, 'none');
 });
 test('reader-only change warns that clone risk is unchanged', function () {
   var p = plan('hid-prox', 'hid-prox-reader', 'hid-prox', 'signo-reader');
@@ -131,11 +139,11 @@ test('reader-only change warns that clone risk is unchanged', function () {
   assert.ok(p.notes.some(function (n) { return /clone risk stays the same/.test(n.text); }));
 });
 test('credential-only change on readers that can be configured', function () {
-  var p = plan('iclass-legacy', 'signo-reader', 'seos', 'signo-reader');
+  var p = plan('iclass-legacy', 'signo-reader', 'seos-std', 'signo-reader');
   assert.strictEqual(p.strategy, 'credentials-only');
 });
 test('downgrade target is flagged', function () {
-  var p = plan('seos', 'signo-reader', 'hid-prox', 'hid-prox-reader');
+  var p = plan('seos-std', 'signo-reader', 'hid-prox', 'hid-prox-reader');
   assert.ok(p.notes.some(function (n) { return /not lower risk/.test(n.text); }));
 });
 
@@ -167,7 +175,7 @@ test('LEAF Universal on Wavelynx works out of the box and is low risk', function
   assert.strictEqual(r.effectiveRisk, 'low');
 });
 test('manufacturer-stated incompatibilities are respected', function () {
-  assert.strictEqual(check('seos', 'wavelynx-apex-summit').status, 'no');
+  assert.strictEqual(check('seos-std', 'wavelynx-apex-summit').status, 'no');
   assert.strictEqual(check('indala', 'verkada-reader').status, 'no');
   assert.strictEqual(check('iclass-elite', 'bluediamond-reader').status, 'no');
 });
@@ -179,6 +187,52 @@ test('migration from prox to LEAF on APEX Summit is readers first', function () 
   var p = plan('hid-prox', 'hid-prox-reader', 'leaf-universal', 'wavelynx-apex-summit');
   assert.strictEqual(p.strategy, 'readers-first');
   assert.strictEqual(p.target.effectiveRisk, 'low');
+});
+
+// ---- Keysets, profiles, and model variants ----
+test('Elite credentials need an Elite-keyed reader and standard credentials need a standard one', function () {
+  assert.strictEqual(check('seos-elite', 'signo-reader').status, 'no');
+  assert.strictEqual(check('seos-elite', 'signo-elite-reader').status, 'config');
+  assert.strictEqual(check('seos-std', 'signo-elite-reader').status, 'no');
+  assert.strictEqual(check('iclass-se-elite', 'iclass-se-elite-reader').status, 'config');
+  assert.strictEqual(check('iclass-se-std', 'iclass-se-elite-reader').status, 'no');
+  assert.strictEqual(check('iclass-elite', 'iclass-legacy-elite-reader').status, 'config');
+  assert.strictEqual(check('iclass-legacy', 'iclass-legacy-elite-reader').status, 'no');
+});
+test('Signo Seos-only configurations reject other technologies', function () {
+  assert.strictEqual(check('seos-std', 'signo-seos-reader').status, 'yes');
+  assert.strictEqual(check('iclass-legacy', 'signo-seos-reader').status, 'no');
+  assert.strictEqual(check('hid-prox', 'signo-seos-reader').status, 'no');
+  assert.strictEqual(check('iclass-se-elite', 'signo-elite-seos-reader').status, 'no');
+  assert.strictEqual(check('seos-elite', 'signo-elite-seos-reader').status, 'config');
+});
+test('model variants differ where the hardware differs', function () {
+  assert.strictEqual(check('hid-prox', 'iclass-se-reader').status, 'no');
+  assert.strictEqual(check('hid-prox', 'multiclass-se-reader').status, 'yes');
+  assert.strictEqual(check('hid-prox', 'signo-hf-reader').status, 'no');
+  assert.strictEqual(check('mobile-schlage', 'schlage-mt-reader').status, 'no');
+  assert.strictEqual(check('mobile-schlage', 'schlage-mtb-reader').status, 'yes');
+  assert.strictEqual(check('wallet-verkada', 'verkada-ad34').status, 'yes');
+  assert.strictEqual(check('wallet-verkada', 'verkada-reader').status, 'no');
+  assert.strictEqual(check('hid-prox', 'farpointe-pyramid-reader').status, 'no');
+  assert.strictEqual(check('hid-prox', 'farpointe-pyramid-h').status, 'yes');
+  assert.strictEqual(check('hid-prox', 'wavelynx-ethos-hf').status, 'no');
+});
+test('DESFire EV1 is serial number only on Wavelynx while EV2 / EV3 reads securely', function () {
+  assert.strictEqual(check('desfire-ev1', 'wavelynx-apex-ascent').status, 'csn');
+  assert.strictEqual(check('desfire', 'wavelynx-apex-ascent').status, 'config');
+});
+test('credential names describe the technology, not the physical form', function () {
+  data.credentials.forEach(function (c) {
+    assert.ok(!/\b(card or fob|fob)\b/i.test(c.name), c.id + ': ' + c.name);
+  });
+});
+test('readers carry model numbers for search', function () {
+  function reader(id) { return data.readers.filter(function (r) { return r.id === id; })[0]; }
+  assert.ok(/RP40/.test(reader('multiclass-se-reader').aliases));
+  assert.ok(/MTB15/.test(reader('schlage-mtb-reader').aliases));
+  assert.ok(/AD34/.test(reader('verkada-ad34').aliases));
+  assert.ok(/20K/.test(reader('signo-reader').aliases));
 });
 
 console.log('\n' + passed + ' passed' + (process.exitCode ? ', some FAILED' : ''));

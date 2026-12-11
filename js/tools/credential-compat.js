@@ -365,7 +365,7 @@
         summary = 'Issue dual-technology bridge cards first. They work on today\'s readers and the new ones, so readers can then be replaced without lockouts.';
         steps = [
           formatStep,
-          { title: 'Issue bridge cards', text: 'Issue ' + bridgeName + ' to all cardholders. Today\'s readers read the ' + data.technologies[bridge.legacy].name + ' side, so nothing changes at the door yet.' },
+          { title: 'Issue bridge cards', text: 'Issue ' + bridgeName + (bridge.card ? ' credentials' : '') + ' to all cardholders. Today\'s readers read the ' + data.technologies[bridge.legacy].name + ' side, so nothing changes at the door yet.' },
           { title: 'Replace readers', text: 'Replace readers with ' + tgtReader.name + ' configured for ' + data.technologies[bridge.target].name + '.' + osdpStep },
           {
             title: 'Close the legacy path',

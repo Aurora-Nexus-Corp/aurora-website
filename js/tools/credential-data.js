@@ -4,7 +4,7 @@
  * Technology-level data only. Contains no Aurora Nexus Catalog SKUs or pricing.
  *
  * Reader support statuses:
- *   yes     - Supported by this reader family as normally shipped.
+ *   yes     - Supported by this reader as normally shipped.
  *   config  - Supported only when enabled, keyed, licensed, or on specific model variants.
  *   csn     - Reads only the card serial number (CSN / UID), not the secured card data.
  *   verify  - Not confirmed by a source we have reviewed; check the datasheet.
@@ -15,6 +15,11 @@
  *   - The technology belongs to one vendor's ecosystem and the reader is from a
  *     different named vendor -> no.
  *   - Otherwise -> verify.
+ *
+ * Readers are defined as families with variants. A variant inherits the family's
+ * support table and overrides only what differs; an override of null removes the
+ * entry so the rules above apply. Support keys may list several technologies
+ * separated by "|".
  *
  * Data provenance (internal, never rendered): entries were compiled from search
  * summaries of the cited manufacturer documents. Each must be checked against the
@@ -34,13 +39,19 @@
     prox_pyramid: { name: 'Farpointe Pyramid (125 kHz)', band: '125', risk: 'critical' },
     paxton_token: { name: 'Paxton token', band: '125', risk: 'high', ecosystem: 'paxton' },
 
-    iclass_legacy: { name: 'iCLASS legacy, standard keys', band: 'hf', risk: 'high' },
-    iclass_elite: { name: 'iCLASS legacy, Elite keys', band: 'hf', risk: 'high', keyed: true },
-    iclass_se: { name: 'iCLASS SE / SR (SIO)', band: 'hf', risk: 'moderate', keyed: true },
-    seos: { name: 'Seos', band: 'hf', risk: 'low', keyed: true },
+    iclass_legacy: { name: 'iCLASS (standard keys)', band: 'hf', risk: 'high' },
+    iclass_elite: { name: 'iCLASS (Elite keys)', band: 'hf', risk: 'high', keyed: true },
+    iclass_se_std: { name: 'iCLASS SE / SR (standard keys)', band: 'hf', risk: 'moderate', keyed: true },
+    iclass_se_elite: { name: 'iCLASS SE / SR (Elite keys)', band: 'hf', risk: 'moderate', keyed: true },
+    seos_std: { name: 'Seos (standard keys)', band: 'hf', risk: 'low', keyed: true },
+    seos_elite: { name: 'Seos (Elite keys)', band: 'hf', risk: 'low', keyed: true },
+    sio_mifare: { name: 'HID SIO on MIFARE Classic', band: 'hf', risk: 'moderate', keyed: true },
+    sio_desfire: { name: 'HID SIO on MIFARE DESFire', band: 'hf', risk: 'low', keyed: true },
+
     mifare_classic: { name: 'MIFARE Classic', band: 'hf', risk: 'high', keyed: true, sectorRead: true },
     mifare_plus: { name: 'MIFARE Plus (Security Level 3)', band: 'hf', risk: 'low', keyed: true, sectorRead: true },
-    desfire: { name: 'MIFARE DESFire EV1 / EV2 / EV3', band: 'hf', risk: 'low', keyed: true, sectorRead: true },
+    desfire_ev1: { name: 'MIFARE DESFire EV1', band: 'hf', risk: 'low', keyed: true, sectorRead: true },
+    desfire: { name: 'MIFARE DESFire EV2 / EV3', band: 'hf', risk: 'low', keyed: true, sectorRead: true },
     leaf_universal: { name: 'LEAF Universal', band: 'hf', risk: 'low' },
     leaf_enterprise: { name: 'LEAF Enterprise (custom keys)', band: 'hf', risk: 'low', keyed: true },
     leaf_verified: { name: 'LEAF Verified (public key)', band: 'hf', risk: 'low' },
@@ -80,377 +91,513 @@
     low: { label: 'Low', rank: 1, summary: 'Modern cryptography with no practical public clone attack when correctly configured.' }
   };
 
+  // ---------------------------------------------------------------------------
+  // Credentials. aliases feed the search box only.
+  // ---------------------------------------------------------------------------
   var credentials = [
     // 125 kHz
-    { id: 'hid-prox', name: 'HID Prox card or fob', group: '125 kHz proximity', techs: ['prox_hid'],
-      notes: 'The card transmits a fixed ID in the clear every time it is energized. Anyone who gets within reading range can capture and replay it.' },
-    { id: 'em4100', name: 'EM4100 / EM4102 card or fob', group: '125 kHz proximity', techs: ['prox_em'],
+    { id: 'hid-prox', name: 'HID Prox', group: '125 kHz proximity', techs: ['prox_hid'],
+      aliases: 'ProxCard II ISOProx II ProxKey 1326 1386 1346 H10301 26-bit Corporate 1000',
+      notes: 'The credential transmits a fixed ID in the clear every time it is energized. Anyone who gets within reading range can capture and replay it.' },
+    { id: 'em4100', name: 'EM4100 / EM4102', group: '125 kHz proximity', techs: ['prox_em'], aliases: 'EM Marin',
       notes: 'Read-only fixed ID with no authentication. Writable clone tags are sold openly.' },
-    { id: 'indala', name: 'Indala card or fob', group: '125 kHz proximity', techs: ['prox_indala'],
+    { id: 'indala', name: 'Indala', group: '125 kHz proximity', techs: ['prox_indala'], aliases: 'Motorola FlexCard FlexSecur',
       notes: 'Fixed ID with no authentication. Same exposure as other 125 kHz formats.' },
-    { id: 'awid', name: 'AWID card or fob', group: '125 kHz proximity', techs: ['prox_awid'],
+    { id: 'awid', name: 'AWID', group: '125 kHz proximity', techs: ['prox_awid'], aliases: 'LenelProx',
       notes: 'Fixed ID with no authentication. Same exposure as other 125 kHz formats.' },
-    { id: 'casi', name: 'GE / CASI ProxLite card', group: '125 kHz proximity', techs: ['prox_casi'],
+    { id: 'casi', name: 'GE / CASI ProxLite', group: '125 kHz proximity', techs: ['prox_casi'], aliases: 'CASI-Rusco Interlogix',
       notes: 'Legacy GE / CASI-Rusco proximity. Fixed ID with no authentication.' },
-    { id: 'pyramid', name: 'Farpointe Pyramid card (PSC-1)', group: '125 kHz proximity', techs: ['prox_pyramid'],
-      notes: 'Pyramid-format proximity card. A standard PSC-1 reads on Pyramid readers; HID-compatible versions (PSC-1-H) are sold separately.' },
-    { id: 'pyramid-h', name: 'Farpointe Pyramid HID-compatible card (PSC-1-H)', group: '125 kHz proximity', techs: ['prox_hid'],
-      notes: 'Pyramid card encoded in HID Proximity protocols and listed as compatible with HID proximity readers. Facility code and format must still match.' },
-    { id: 'paxton-token', name: 'Paxton token or card', group: '125 kHz proximity', techs: ['paxton_token'],
+    { id: 'pyramid', name: 'Farpointe Pyramid (PSC-1)', group: '125 kHz proximity', techs: ['prox_pyramid'], aliases: 'Keri PSC-1',
+      notes: 'Pyramid-format proximity credential. A standard PSC-1 reads on Pyramid readers; HID-compatible versions (PSC-1-H) are sold separately.' },
+    { id: 'pyramid-h', name: 'Farpointe Pyramid HID-compatible (PSC-1-H)', group: '125 kHz proximity', techs: ['prox_hid'], aliases: 'Keri PSC-1-H',
+      notes: 'Pyramid credential encoded in HID Proximity protocols and listed as compatible with HID proximity readers. Facility code and format must still match.' },
+    { id: 'paxton-token', name: 'Paxton token', group: '125 kHz proximity', techs: ['paxton_token'], aliases: 'Net2 Paxton10 keyfob',
       notes: 'Paxton proprietary token for Net2 and Paxton10 systems.' },
 
-    // HID smart cards
-    { id: 'iclass-legacy', name: 'iCLASS legacy (standard keys)', group: 'HID smart cards', techs: ['iclass_legacy'],
-      notes: 'The standard iCLASS master authentication key was publicly extracted in 2010, so standard-key cards can be read and copied with public tools.' },
-    { id: 'iclass-elite', name: 'iCLASS legacy (Elite / custom keys)', group: 'HID smart cards', techs: ['iclass_elite'],
-      notes: 'Elite keys raise the bar over standard keys, but published research showed practical attacks against iCLASS Elite as well.' },
-    { id: 'iclass-se', name: 'iCLASS SE or SR (Secure Identity Object)', group: 'HID smart cards', techs: ['iclass_se'],
-      notes: 'SIO adds a signed, encrypted data layer on top of the iCLASS chip. The overall risk depends on reader configuration, especially whether readers still accept legacy iCLASS data.' },
-    { id: 'seos', name: 'Seos card or fob', group: 'HID smart cards', techs: ['seos'],
-      notes: 'Current-generation HID credential with modern cryptography. Strongest when readers are not also accepting legacy technologies.' },
+    // HID iCLASS and Seos
+    { id: 'iclass-legacy', name: 'iCLASS (standard keys)', group: 'HID iCLASS and Seos', techs: ['iclass_legacy'], aliases: 'iCLASS legacy 2k 16k 32k',
+      notes: 'The standard iCLASS master authentication key was publicly extracted in 2010, so standard-key credentials can be read and copied with public tools.' },
+    { id: 'iclass-elite', name: 'iCLASS (Elite keys)', group: 'HID iCLASS and Seos', techs: ['iclass_elite'], aliases: 'iCLASS legacy Elite custom keys ICE',
+      notes: 'Elite keys raise the bar over standard keys, but published research showed practical attacks against iCLASS Elite as well. Reads only on readers loaded with the same Elite keys.' },
+    { id: 'iclass-se-std', name: 'iCLASS SE / SR (standard keys)', group: 'HID iCLASS and Seos', techs: ['iclass_se_std'], aliases: 'SIO Secure Identity Object',
+      notes: 'SIO adds a signed, encrypted data layer on top of the iCLASS chip. Overall risk depends on reader configuration, especially whether readers still accept legacy iCLASS data.' },
+    { id: 'iclass-se-elite', name: 'iCLASS SE / SR (Elite keys)', group: 'HID iCLASS and Seos', techs: ['iclass_se_elite'], aliases: 'SIO Secure Identity Object Elite ICE',
+      notes: 'iCLASS SE / SR programmed with site-specific Elite keys. Reads only on readers loaded with the same Elite keys.' },
+    { id: 'seos-std', name: 'Seos (standard keys)', group: 'HID iCLASS and Seos', techs: ['seos_std'], aliases: 'iCLASS Seos',
+      notes: 'Current-generation HID credential with modern cryptography, programmed with HID default keys. Not backward compatible with legacy iCLASS readers.' },
+    { id: 'seos-elite', name: 'Seos (Elite keys)', group: 'HID iCLASS and Seos', techs: ['seos_elite'], aliases: 'iCLASS Seos Elite ICE custom keys',
+      notes: 'Seos programmed with site-specific Elite keys. The strongest HID card option, readable only by readers loaded with the same Elite keys.' },
+    { id: 'sio-mifare', name: 'HID SIO on MIFARE Classic', group: 'HID iCLASS and Seos', techs: ['sio_mifare'], aliases: 'MIFARE Classic SIO',
+      notes: 'HID Secure Identity Object stored on a MIFARE Classic chip. The SIO is signed and encrypted, but it sits on a chip whose cipher is publicly broken.' },
+    { id: 'sio-desfire', name: 'HID SIO on MIFARE DESFire (EV1 / EV3)', group: 'HID iCLASS and Seos', techs: ['sio_desfire'], aliases: 'DESFire SIO profile 801 802',
+      notes: 'HID Secure Identity Object on DESFire. HID offers EV3 profiles alongside the legacy EV1 SIO application, which HID Signo, iCLASS SE, and multiCLASS SE readers support.' },
 
     // MIFARE / DESFire
-    { id: 'mifare-classic', name: 'MIFARE Classic 1K / 4K', group: 'MIFARE and DESFire', techs: ['mifare_classic'],
+    { id: 'mifare-classic', name: 'MIFARE Classic 1K / 4K', group: 'MIFARE and DESFire', techs: ['mifare_classic'], aliases: 'NXP MIFARE 1K 4K EV1',
       notes: 'The Crypto-1 cipher was publicly broken in 2008. Card keys can be recovered with public tools, especially when default keys are in use.' },
-    { id: 'mifare-plus', name: 'MIFARE Plus (Security Level 3)', group: 'MIFARE and DESFire', techs: ['mifare_plus'],
+    { id: 'mifare-plus', name: 'MIFARE Plus (Security Level 3)', group: 'MIFARE and DESFire', techs: ['mifare_plus'], aliases: 'NXP MIFARE Plus S X EV1 EV2 SL3',
       notes: 'AES-based when run in Security Level 3. MIFARE Plus cards left in Security Level 1 behave like MIFARE Classic and carry the same risk.' },
-    { id: 'desfire', name: 'MIFARE DESFire EV1 / EV2 / EV3 (site keys)', group: 'MIFARE and DESFire', techs: ['desfire'],
-      notes: 'AES-based and strong when the system reads a secured application with site keys. If the system reads only the card serial number, it can be imitated. The original pre-EV1 DESFire (MF3ICD40) was broken in 2011 and should be treated as high risk.' },
+    { id: 'desfire-ev1', name: 'MIFARE DESFire EV1 (site keys)', group: 'MIFARE and DESFire', techs: ['desfire_ev1'], aliases: 'NXP DESFire EV1',
+      notes: 'AES-capable DESFire. Some readers read EV1 only by serial number even when they read EV2 / EV3 securely. The original pre-EV1 DESFire (MF3ICD40) was broken in 2011 and should be treated as high risk.' },
+    { id: 'desfire', name: 'MIFARE DESFire EV2 / EV3 (site keys)', group: 'MIFARE and DESFire', techs: ['desfire'], aliases: 'NXP DESFire EV2 EV3',
+      notes: 'AES-based and strong when the system reads a secured application with site keys. EV3 adds secure messaging and proximity check features. If the system reads only the serial number, it can be imitated.' },
 
     // LEAF
-    { id: 'leaf-universal', name: 'LEAF Universal card', group: 'LEAF', techs: ['leaf_universal'],
+    { id: 'leaf-universal', name: 'LEAF Universal', group: 'LEAF', techs: ['leaf_universal'], aliases: 'Wavelynx LEAF',
       notes: 'Open LEAF credential on MIFARE DESFire EV3 with AES. Uses a shared key set so participating LEAF readers can read it without site keys.' },
-    { id: 'leaf-enterprise', name: 'LEAF Enterprise card (custom keys)', group: 'LEAF', techs: ['leaf_enterprise'],
+    { id: 'leaf-enterprise', name: 'LEAF Enterprise (custom keys)', group: 'LEAF', techs: ['leaf_enterprise'], aliases: 'Wavelynx LEAF Cc custom keys',
       notes: 'LEAF on MIFARE DESFire EV3 with keys exclusive to one organization. The organization chooses which reader makers receive its keys.' },
-    { id: 'leaf-verified', name: 'LEAF Verified card (public key)', group: 'LEAF', techs: ['leaf_verified'],
+    { id: 'leaf-verified', name: 'LEAF Verified (public key)', group: 'LEAF', techs: ['leaf_verified'], aliases: 'Wavelynx LEAF DUOX',
       notes: 'LEAF credential on MIFARE DUOX using P-256 public key cryptography. Newer than Universal and Enterprise, with narrower reader support today.' },
 
     // Open standards
-    { id: 'pkoc-card', name: 'PKOC card', group: 'Open standards', techs: ['pkoc_nfc'],
+    { id: 'pkoc-card', name: 'PKOC card', group: 'Open standards', techs: ['pkoc_nfc'], aliases: 'PSIA Public Key Open Credential',
       notes: 'PSIA open standard. The card holds a P-256 private key in a secure element and proves possession by signing a reader challenge, so there is no shared secret to steal. Royalty-free.' },
-    { id: 'pkoc-mobile', name: 'PKOC mobile credential', group: 'Open standards', techs: ['pkoc_ble', 'pkoc_nfc'],
+    { id: 'pkoc-mobile', name: 'PKOC mobile credential', group: 'Open standards', techs: ['pkoc_ble', 'pkoc_nfc'], aliases: 'PSIA Public Key Open Credential phone',
       notes: 'PKOC on a phone, usually over Bluetooth. Same public key model as PKOC cards.' },
-    { id: 'aliro', name: 'Aliro (phone or wallet)', group: 'Open standards', techs: ['aliro'],
+    { id: 'aliro', name: 'Aliro (phone or wallet)', group: 'Open standards', techs: ['aliro'], aliases: 'CSA Connectivity Standards Alliance UWB',
       notes: 'Connectivity Standards Alliance standard released February 26, 2026, backed by Apple, Google, and Samsung. Uses public key cryptography over NFC, Bluetooth, or Bluetooth plus UWB. Certified products were still emerging in late 2026.' },
 
     // Wallet badges
-    { id: 'wallet-hid', name: 'Apple / Google Wallet badge (HID Seos)', group: 'Wallet employee badges', techs: ['wallet_hid'],
+    { id: 'wallet-hid', name: 'Apple / Google Wallet badge (HID Seos)', group: 'Wallet employee badges', techs: ['wallet_hid'], aliases: 'iPhone Android employee badge',
       notes: 'Employee badge in Apple Wallet or Google Wallet, issued through an access control platform that uses HID Seos.' },
-    { id: 'wallet-wavelynx', name: 'Apple / Google Wallet badge (Wavelynx)', group: 'Wallet employee badges', techs: ['wallet_wavelynx'],
+    { id: 'wallet-wavelynx', name: 'Apple / Google Wallet badge (Wavelynx)', group: 'Wallet employee badges', techs: ['wallet_wavelynx'], aliases: 'iPhone Android Samsung employee badge',
       notes: 'Employee badge in Apple, Google, or Samsung Wallet, issued through a platform using Wavelynx.' },
-    { id: 'wallet-schlage', name: 'Apple / Google Wallet badge (Schlage)', group: 'Wallet employee badges', techs: ['wallet_schlage'],
+    { id: 'wallet-schlage', name: 'Apple / Google Wallet badge (Schlage)', group: 'Wallet employee badges', techs: ['wallet_schlage'], aliases: 'iPhone Android Allegion employee badge',
       notes: 'Allegion describes this as an NFC credential emulating MIFARE DESFire with AES-128.' },
-    { id: 'wallet-brivo', name: 'Apple / Google Wallet badge (Brivo)', group: 'Wallet employee badges', techs: ['wallet_brivo'],
+    { id: 'wallet-brivo', name: 'Apple / Google Wallet badge (Brivo)', group: 'Wallet employee badges', techs: ['wallet_brivo'], aliases: 'iPhone Android Brivo Wallet Key',
       notes: 'Brivo Wallet Key. Google Wallet requires Android 8 or later.' },
-    { id: 'wallet-verkada', name: 'Apple Wallet badge (Verkada)', group: 'Wallet employee badges', techs: ['wallet_verkada'],
+    { id: 'wallet-verkada', name: 'Apple Wallet badge (Verkada)', group: 'Wallet employee badges', techs: ['wallet_verkada'], aliases: 'iPhone employee badge',
       notes: 'Verkada Apple Wallet badge, supported on specific Verkada reader models.' },
-    { id: 'wallet-alta', name: 'Apple Wallet badge (Avigilon Alta)', group: 'Wallet employee badges', techs: ['wallet_alta'],
+    { id: 'wallet-alta', name: 'Apple Wallet badge (Avigilon Alta)', group: 'Wallet employee badges', techs: ['wallet_alta'], aliases: 'iPhone Openpath employee badge',
       notes: 'Avigilon Alta Apple Wallet badge, supported on specific Alta reader models.' },
-    { id: 'wallet-lenels2', name: 'Apple Wallet badge (LenelS2 OnGuard)', group: 'Wallet employee badges', techs: ['wallet_lenels2'],
+    { id: 'wallet-lenels2', name: 'Apple Wallet badge (LenelS2 OnGuard)', group: 'Wallet employee badges', techs: ['wallet_lenels2'], aliases: 'iPhone employee badge OnGuard',
       notes: 'Requires OnGuard 8.2 or later with the cloud connector and BlueDiamond readers on supported firmware.' },
 
     // Vendor mobile apps
-    { id: 'mobile-hid', name: 'HID Mobile Access', group: 'Vendor mobile apps', techs: ['mobile_hid'],
+    { id: 'mobile-hid', name: 'HID Mobile Access', group: 'Vendor mobile apps', techs: ['mobile_hid'], aliases: 'HID Mobile ID Origo phone',
       notes: 'HID phone credential over Bluetooth and NFC. Requires mobile-capable HID readers and licensing.' },
-    { id: 'mobile-wavelynx', name: 'Wavelynx mobile credential', group: 'Vendor mobile apps', techs: ['mobile_wavelynx'], notes: 'Wavelynx phone credential. Works on Wavelynx readers configured for it.' },
-    { id: 'mobile-stid', name: 'STid Mobile ID', group: 'Vendor mobile apps', techs: ['mobile_stid'], notes: 'STid phone credential over Bluetooth and NFC, with hands-free range options.' },
-    { id: 'mobile-conekt', name: 'Farpointe Conekt mobile', group: 'Vendor mobile apps', techs: ['mobile_conekt'], notes: 'Farpointe phone credential over Bluetooth for Conekt readers.' },
-    { id: 'mobile-schlage', name: 'Schlage Mobile Access', group: 'Vendor mobile apps', techs: ['mobile_schlage'], notes: 'Schlage phone credential for mobile-enabled Schlage readers and locks.' },
-    { id: 'mobile-verkada', name: 'Verkada Pass', group: 'Vendor mobile apps', techs: ['mobile_verkada'], notes: 'Verkada phone credential over Bluetooth for Verkada readers.' },
-    { id: 'mobile-alta', name: 'Avigilon Alta Open app', group: 'Vendor mobile apps', techs: ['mobile_alta'], notes: 'Avigilon Alta (formerly Openpath) phone credential.' },
-    { id: 'mobile-brivo', name: 'Brivo Mobile Pass / Mobile Key', group: 'Vendor mobile apps', techs: ['mobile_brivo'], notes: 'Brivo phone credential for Brivo readers.' },
-    { id: 'mobile-bluediamond', name: 'LenelS2 BlueDiamond mobile', group: 'Vendor mobile apps', techs: ['mobile_bluediamond'], notes: 'LenelS2 phone credential over Bluetooth for BlueDiamond readers.' },
-    { id: 'mobile-paxton', name: 'Paxton Key', group: 'Vendor mobile apps', techs: ['mobile_paxton'], notes: 'Paxton phone credential for Paxton10 and Net2 systems.' },
+    { id: 'mobile-wavelynx', name: 'Wavelynx mobile credential', group: 'Vendor mobile apps', techs: ['mobile_wavelynx'], aliases: 'MyPass phone', notes: 'Wavelynx phone credential. Works on Wavelynx readers configured for it.' },
+    { id: 'mobile-stid', name: 'STid Mobile ID', group: 'Vendor mobile apps', techs: ['mobile_stid'], aliases: 'phone', notes: 'STid phone credential over Bluetooth and NFC, with hands-free range options.' },
+    { id: 'mobile-conekt', name: 'Farpointe Conekt mobile', group: 'Vendor mobile apps', techs: ['mobile_conekt'], aliases: 'CMC-2 phone', notes: 'Farpointe phone credential over Bluetooth for Conekt readers.' },
+    { id: 'mobile-schlage', name: 'Schlage Mobile Access', group: 'Vendor mobile apps', techs: ['mobile_schlage'], aliases: 'Allegion phone', notes: 'Schlage phone credential for mobile-enabled Schlage readers and locks.' },
+    { id: 'mobile-verkada', name: 'Verkada Pass', group: 'Vendor mobile apps', techs: ['mobile_verkada'], aliases: 'phone', notes: 'Verkada phone credential over Bluetooth for Verkada readers.' },
+    { id: 'mobile-alta', name: 'Avigilon Alta Open app', group: 'Vendor mobile apps', techs: ['mobile_alta'], aliases: 'Openpath phone', notes: 'Avigilon Alta (formerly Openpath) phone credential.' },
+    { id: 'mobile-brivo', name: 'Brivo Mobile Pass / Mobile Key', group: 'Vendor mobile apps', techs: ['mobile_brivo'], aliases: 'phone', notes: 'Brivo phone credential for Brivo readers.' },
+    { id: 'mobile-bluediamond', name: 'LenelS2 BlueDiamond mobile', group: 'Vendor mobile apps', techs: ['mobile_bluediamond'], aliases: 'phone', notes: 'LenelS2 phone credential over Bluetooth for BlueDiamond readers.' },
+    { id: 'mobile-paxton', name: 'Paxton Key', group: 'Vendor mobile apps', techs: ['mobile_paxton'], aliases: 'phone', notes: 'Paxton phone credential for Paxton10 and Net2 systems.' },
 
     // Vendor platform cards
-    { id: 'verkada-card', name: 'Verkada DESFire EV3 card', group: 'Vendor platform cards', techs: ['verkada_card'], notes: 'Verkada-issued DESFire EV3 card. Read securely only by supported Verkada readers.' },
-    { id: 'alta-card', name: 'Avigilon Alta / Openpath DESFire card', group: 'Vendor platform cards', techs: ['alta_card'], notes: 'Alta-issued DESFire card. Third-party DESFire cards are read by serial number only on Alta readers.' },
-    { id: 'brivo-card', name: 'Brivo Unified Credential', group: 'Vendor platform cards', techs: ['brivo_card'], notes: 'Brivo DESFire EV3 card using the LEAF file structure.' },
-    { id: 'schlage-card', name: 'Schlage MIFARE / DESFire credential', group: 'Vendor platform cards', techs: ['schlage_card'], notes: 'Schlage-programmed MIFARE Classic, MIFARE Plus, or DESFire. Read securely by Schlage readers and locks; other brands typically read these by serial number only.' },
+    { id: 'verkada-card', name: 'Verkada DESFire EV3 card', group: 'Vendor platform cards', techs: ['verkada_card'], aliases: '', notes: 'Verkada-issued DESFire EV3 card. Read securely only by supported Verkada readers.' },
+    { id: 'alta-card', name: 'Avigilon Alta / Openpath DESFire card', group: 'Vendor platform cards', techs: ['alta_card'], aliases: 'EV3-A EV3-B', notes: 'Alta-issued DESFire card. Third-party DESFire cards are read by serial number only on Alta readers.' },
+    { id: 'brivo-card', name: 'Brivo Unified Credential', group: 'Vendor platform cards', techs: ['brivo_card'], aliases: 'DESFire LEAF', notes: 'Brivo DESFire EV3 card using the LEAF file structure.' },
+    { id: 'schlage-card', name: 'Schlage MIFARE / DESFire credential', group: 'Vendor platform cards', techs: ['schlage_card'], aliases: 'Allegion', notes: 'Schlage-programmed MIFARE Classic, MIFARE Plus, or DESFire. Read securely by Schlage readers and locks; other brands typically read these by serial number only.' },
 
     // Dual-technology
-    { id: 'combo-prox-iclass', name: 'Dual-technology: HID Prox + iCLASS legacy', group: 'Dual-technology (migration) cards', techs: ['prox_hid', 'iclass_legacy'],
-      notes: 'Useful for migrations. The card is only as secure as the weakest technology any reader at the site still accepts.' },
-    { id: 'combo-prox-seos', name: 'Dual-technology: HID Prox + Seos', group: 'Dual-technology (migration) cards', techs: ['prox_hid', 'seos'],
-      notes: 'Common bridge card for prox-to-Seos migrations. Once all readers read Seos, prox reading should be disabled or the clone risk remains.' },
-    { id: 'combo-prox-desfire', name: 'Dual-technology: HID Prox + DESFire', group: 'Dual-technology (migration) cards', techs: ['prox_hid', 'desfire'],
-      notes: 'Bridge card for prox-to-DESFire migrations. Disable prox reading once the migration is complete.' }
+    { id: 'combo-prox-iclass', name: 'HID Prox + iCLASS (dual technology)', group: 'Dual-technology (migration)', techs: ['prox_hid', 'iclass_legacy'], aliases: 'combo multi-technology',
+      notes: 'Useful for migrations. The credential is only as secure as the weakest technology any reader at the site still accepts.' },
+    { id: 'combo-prox-iclass-se', name: 'HID Prox + iCLASS SE (dual technology)', group: 'Dual-technology (migration)', techs: ['prox_hid', 'iclass_se_std'], aliases: 'combo multi-technology',
+      notes: 'Bridge credential for prox-to-iCLASS SE migrations. Disable prox reading once the migration is complete.' },
+    { id: 'combo-prox-seos', name: 'HID Prox + Seos (dual technology)', group: 'Dual-technology (migration)', techs: ['prox_hid', 'seos_std'], aliases: 'combo multi-technology',
+      notes: 'Common bridge credential for prox-to-Seos migrations. Once all readers read Seos, prox reading should be disabled or the clone risk remains.' },
+    { id: 'combo-prox-desfire', name: 'HID Prox + DESFire EV3 (dual technology)', group: 'Dual-technology (migration)', techs: ['prox_hid', 'desfire'], aliases: 'combo multi-technology',
+      notes: 'Bridge credential for prox-to-DESFire migrations. Disable prox reading once the migration is complete.' }
   ];
 
+  // ---------------------------------------------------------------------------
+  // Reader families and variants.
   // bands: radios present. ecosystem: vendor key. platform: set when the reader
   // only works with that vendor's own controllers.
-  var readers = [
-    // HID
-    { id: 'hid-prox-reader', name: 'HID 125 kHz proximity reader', group: 'HID', examples: 'ProxPoint Plus, ProxPro, MaxiProx',
-      bands: ['125'], ecosystem: 'hid', osdp: 'verify', sources: [],
+  // ---------------------------------------------------------------------------
+  var ELITE_ONLY = 'Elite-keyed credentials read only on readers loaded with the same Elite keys.';
+  var STD_ONLY = 'This reader is keyed for Elite credentials. Standard-key credentials need a standard-keyed reader.';
+  var ELITE_MATCH = 'Only credentials programmed with the same Elite keys (same Elite key reference) as the reader.';
+
+  var hidStandardKeys = {
+    'iclass_elite|iclass_se_elite|seos_elite': { s: 'no', n: ELITE_ONLY }
+  };
+  var hidEliteKeys = {
+    'iclass_legacy|iclass_se_std|seos_std': { s: 'no', n: STD_ONLY },
+    'iclass_elite|iclass_se_elite|seos_elite': { s: 'config', n: ELITE_MATCH },
+    'sio_mifare|sio_desfire': { s: 'verify', n: 'Confirm with HID whether this Elite configuration reads SIO on MIFARE or DESFire.' }
+  };
+
+  var families = [
+    // ---------------- HID ----------------
+    { id: 'hid-prox-reader', name: 'HID proximity reader (125 kHz)', group: 'HID', examples: 'ProxPoint Plus, ProxPro, MaxiProx, MiniProx, ThinLine II',
+      aliases: '6005 5355 5375 5365 5395', bands: ['125'], ecosystem: 'hid', osdp: 'verify', sources: [],
       support: {
         prox_hid: { s: 'yes' },
-        prox_awid: { s: 'verify', n: 'Some HID proximity models read other 125 kHz formats. Check the datasheet.' },
-        prox_em: { s: 'verify', n: 'Most HID proximity readers are built for HID Prox formats only. Check the datasheet.' },
+        'prox_awid|prox_em': { s: 'verify', n: 'Most HID proximity readers are built for HID Prox formats only. Check the datasheet.' },
         prox_indala: { s: 'verify', n: 'Indala usually needs an Indala-specific reader. Check the datasheet.' }
       } },
-    { id: 'iclass-legacy-reader', name: 'HID iCLASS legacy reader (pre-SE)', group: 'HID', examples: 'Original iCLASS R-series',
-      bands: ['hf'], ecosystem: 'hid', osdp: 'verify', sources: [],
+
+    { id: 'iclass-legacy', group: 'HID', bands: ['hf'], ecosystem: 'hid', osdp: 'verify', sources: [],
+      aliases: 'R10 R30 R40 RK40 iCLASS legacy',
       support: {
         iclass_legacy: { s: 'yes' },
-        iclass_elite: { s: 'config', n: 'Reader must be keyed with the same Elite keys as the cards.' },
-        iclass_se: { s: 'verify', n: 'Legacy readers cannot read SIO data. iCLASS SR cards may still work if their legacy application is programmed.' },
-        seos: { s: 'no' },
-        mifare_classic: { s: 'verify', n: 'Some legacy iCLASS readers read only the MIFARE serial number.' },
-        desfire: { s: 'verify', n: 'Some legacy iCLASS readers read only the DESFire serial number.' }
-      } },
-    { id: 'multiclass-legacy-reader', name: 'HID multiCLASS legacy reader (iCLASS + 125 kHz)', group: 'HID', examples: 'Original multiCLASS RP-series',
-      bands: ['125', 'hf'], ecosystem: 'hid', osdp: 'verify', sources: [],
+        'iclass_se_std|iclass_se_elite': { s: 'verify', n: 'Legacy readers cannot read SIO data. iCLASS SR credentials may still work if their legacy application is programmed.' },
+        'seos_std|seos_elite': { s: 'no', n: 'HID states Seos is not backward compatible with legacy iCLASS readers.' },
+        'sio_mifare|sio_desfire': { s: 'no', n: 'Legacy readers cannot read SIO data.' },
+        'mifare_classic|desfire_ev1|desfire': { s: 'verify', n: 'Some legacy iCLASS readers read only the serial number.' }
+      },
+      variants: [
+        { id: 'iclass-legacy-reader', name: 'HID iCLASS legacy reader (standard keys)', examples: 'Original iCLASS R10, R30, R40, RK40',
+          support: { iclass_elite: { s: 'no', n: ELITE_ONLY } } },
+        { id: 'iclass-legacy-elite-reader', name: 'HID iCLASS legacy reader (Elite keys)', examples: 'Original iCLASS R10, R30, R40, RK40 with Elite keys',
+          support: { iclass_legacy: { s: 'no', n: STD_ONLY }, iclass_elite: { s: 'config', n: ELITE_MATCH } } }
+      ] },
+
+    { id: 'multiclass-legacy', group: 'HID', bands: ['125', 'hf'], ecosystem: 'hid', osdp: 'verify', sources: [],
+      aliases: 'RP10 RP15 RP40 RPK40 multiCLASS legacy',
       support: {
         prox_hid: { s: 'yes' },
         iclass_legacy: { s: 'yes' },
-        iclass_elite: { s: 'config', n: 'Reader must be keyed with the same Elite keys as the cards.' },
-        iclass_se: { s: 'verify', n: 'Legacy readers cannot read SIO data. iCLASS SR cards may still work if their legacy application is programmed.' },
-        seos: { s: 'no' },
-        mifare_classic: { s: 'verify', n: 'Some legacy readers read only the MIFARE serial number.' },
-        desfire: { s: 'verify', n: 'Some legacy readers read only the DESFire serial number.' }
-      } },
-    { id: 'iclass-se-reader', name: 'HID iCLASS SE / multiCLASS SE reader', group: 'HID', examples: 'iCLASS SE R10 / R40, multiCLASS SE RP10 / RP40',
-      bands: ['125', 'hf', 'ble'], ecosystem: 'hid', osdp: 'config', sources: ['hid', 'hid2024'],
+        'iclass_se_std|iclass_se_elite': { s: 'verify', n: 'Legacy readers cannot read SIO data. iCLASS SR credentials may still work if their legacy application is programmed.' },
+        'seos_std|seos_elite': { s: 'no', n: 'HID states Seos is not backward compatible with legacy iCLASS readers.' },
+        'sio_mifare|sio_desfire': { s: 'no', n: 'Legacy readers cannot read SIO data.' },
+        'mifare_classic|desfire_ev1|desfire': { s: 'verify', n: 'Some legacy readers read only the serial number.' }
+      },
+      variants: [
+        { id: 'multiclass-legacy-reader', name: 'HID multiCLASS legacy reader (standard keys)', examples: 'Original multiCLASS RP10, RP40, RPK40',
+          support: { iclass_elite: { s: 'no', n: ELITE_ONLY } } },
+        { id: 'multiclass-legacy-elite-reader', name: 'HID multiCLASS legacy reader (Elite keys)', examples: 'Original multiCLASS RP10, RP40, RPK40 with Elite keys',
+          support: { iclass_legacy: { s: 'no', n: STD_ONLY }, iclass_elite: { s: 'config', n: ELITE_MATCH } } }
+      ] },
+
+    { id: 'iclass-se', group: 'HID', ecosystem: 'hid', osdp: 'config', sources: ['hid', 'hid2024'],
       support: {
-        prox_hid: { s: 'config', n: 'Only multiCLASS SE (RP) variants read 125 kHz.' },
-        prox_em: { s: 'config', n: 'multiCLASS SE (RP) variants only.' },
-        prox_indala: { s: 'config', n: 'multiCLASS SE (RP) variants only.' },
         iclass_legacy: { s: 'yes', n: 'HID recommends disabling technologies the site does not use. Leaving legacy iCLASS enabled keeps an easily cloned path open.' },
-        iclass_elite: { s: 'config', n: 'Reader must be keyed with the same Elite keys as the cards.' },
-        iclass_se: { s: 'yes' },
-        seos: { s: 'yes', n: 'Confirm firmware level for the specific model.' },
-        mifare_classic: { s: 'config', n: 'Confirm whether the reader reads SIO data or only the serial number.' },
-        desfire: { s: 'config', n: 'EV1 listed. Confirm whether it reads SIO / a secured application or only the serial number.' },
+        iclass_se_std: { s: 'yes' },
+        seos_std: { s: 'yes', n: 'Confirm firmware level for the specific model.' },
+        sio_desfire: { s: 'yes', n: 'HID lists the EV1 SIO application as supported. Confirm EV3 profile support for the firmware.' },
+        sio_mifare: { s: 'config', n: 'Confirm the reader configuration reads SIO on MIFARE.' },
+        mifare_classic: { s: 'config', n: 'Must be configured. Confirm whether it reads secured data or only the serial number.' },
+        'desfire_ev1|desfire': { s: 'config', n: 'Must be configured. Confirm whether it reads a secured application or only the serial number.' },
         mobile_hid: { s: 'config', n: 'Mobile-ready models only, plus mobile licensing.' },
         wallet_hid: { s: 'config', n: 'Mobile-ready ("Wallet ready") models only, using existing Seos keys.' }
-      } },
-    { id: 'signo-reader', name: 'HID Signo reader', group: 'HID', examples: 'Signo 20 / 40 series',
-      bands: ['125', 'hf', 'ble'], ecosystem: 'hid', osdp: 'yes', sources: ['hid', 'hid2024'],
+      },
+      variants: [
+        { id: 'iclass-se-reader', name: 'HID iCLASS SE reader (13.56 MHz, standard keys)', examples: 'iCLASS SE R10, R15, R40, RK40',
+          aliases: 'R10 R15 R40 RK40', bands: ['hf', 'ble'], support: hidStandardKeys },
+        { id: 'iclass-se-elite-reader', name: 'HID iCLASS SE reader (13.56 MHz, Elite keys)', examples: 'iCLASS SE R10, R15, R40, RK40 with Elite keys',
+          aliases: 'R10E R15E R40E RK40E', bands: ['hf', 'ble'], support: hidEliteKeys },
+        { id: 'multiclass-se-reader', name: 'HID multiCLASS SE reader (125 kHz + 13.56 MHz, standard keys)', examples: 'multiCLASS SE RP10, RP15, RP40, RPK40',
+          aliases: 'RP10 RP15 RP40 RPK40', bands: ['125', 'hf', 'ble'],
+          support: merge(hidStandardKeys, { prox_hid: { s: 'yes' }, 'prox_em|prox_indala': { s: 'config', n: 'Supported on multiCLASS SE; confirm the format is enabled.' } }) },
+        { id: 'multiclass-se-elite-reader', name: 'HID multiCLASS SE reader (125 kHz + 13.56 MHz, Elite keys)', examples: 'multiCLASS SE RP10, RP15, RP40, RPK40 with Elite keys',
+          aliases: 'RP10E RP15E RP40E RPK40E', bands: ['125', 'hf', 'ble'],
+          support: merge(hidEliteKeys, { prox_hid: { s: 'yes' }, 'prox_em|prox_indala': { s: 'config', n: 'Supported on multiCLASS SE; confirm the format is enabled.' } }) }
+      ] },
+
+    { id: 'signo', group: 'HID', ecosystem: 'hid', osdp: 'yes', sources: ['hid', 'hid2024'],
+      aliases: 'Signo 20 20K 40 40K 25B 30',
       support: {
-        prox_hid: { s: 'config', n: 'Only on 125 kHz-capable variants (not Signo 30 Decor or 25B biometric).' },
-        prox_em: { s: 'config', n: 'Only on 125 kHz-capable variants.' },
-        prox_indala: { s: 'config', n: 'Only on 125 kHz-capable variants.' },
-        iclass_legacy: { s: 'config', n: 'Can be enabled for migrations. HID recommends disabling technologies the site does not use.' },
-        iclass_elite: { s: 'config', n: 'Reader must be keyed with the same Elite keys as the cards.' },
-        iclass_se: { s: 'yes' },
-        seos: { s: 'yes' },
+        iclass_legacy: { s: 'yes', n: 'Part of the Standard profile. HID recommends disabling technologies the site does not use.' },
+        iclass_se_std: { s: 'yes' },
+        seos_std: { s: 'yes' },
+        sio_desfire: { s: 'yes', n: 'HID lists the EV1 SIO application as supported. Confirm EV3 profile support for the firmware.' },
+        sio_mifare: { s: 'config', n: 'Confirm the reader configuration reads SIO on MIFARE.' },
         mifare_classic: { s: 'config', n: 'Must be enabled. Confirm whether it reads secured data or only the serial number.' },
+        desfire_ev1: { s: 'config', n: 'Must be configured for the site application and keys.' },
         desfire: { s: 'config', n: 'Must be configured for the site application and keys. EV3 requires firmware 10.0.2.4 or later.' },
         mobile_hid: { s: 'yes', n: 'Requires mobile credential licensing.' },
         wallet_hid: { s: 'yes' }
-      } },
+      },
+      variants: [
+        { id: 'signo-reader', name: 'HID Signo (standard keys, Standard profile, with 125 kHz)', examples: 'Signo 20, 20K, 40, 40K',
+          bands: ['125', 'hf', 'ble'],
+          support: merge(hidStandardKeys, {
+            prox_hid: { s: 'yes', n: 'Part of the Standard profile.' },
+            prox_indala: { s: 'yes', n: 'Part of the Standard profile.' },
+            'prox_em|prox_awid': { s: 'config', n: 'Listed on the Signo datasheet for 125 kHz; confirm it is enabled in the ordered configuration.' }
+          }) },
+        { id: 'signo-hf-reader', name: 'HID Signo (standard keys, 13.56 MHz only)', examples: 'Signo 30 Decor, Signo 25B biometric, and 13.56 MHz-only Signo configurations',
+          aliases: 'Decor biometric fingerprint', bands: ['hf', 'ble'], support: hidStandardKeys },
+        { id: 'signo-seos-reader', name: 'HID Signo (standard keys, Seos profile)', examples: 'Signo ordered with the Seos profile',
+          bands: ['hf', 'ble'],
+          support: merge(hidStandardKeys, {
+            'iclass_legacy|iclass_se_std|sio_mifare|sio_desfire': { s: 'no', n: 'The Seos profile reads Seos credentials only.' },
+            'mifare_classic|desfire_ev1|desfire': { s: 'no', n: 'The Seos profile reads Seos credentials only.' }
+          }) },
+        { id: 'signo-elite-reader', name: 'HID Signo (Elite keys)', examples: 'Signo ordered with Elite keys (configuration "E")',
+          aliases: 'Elite ICE', bands: ['125', 'hf', 'ble'],
+          support: merge(hidEliteKeys, {
+            'prox_hid|prox_indala|prox_em|prox_awid': { s: 'config', n: 'Only on 125 kHz-capable configurations with the format enabled.' },
+            wallet_hid: { s: 'verify', n: 'Confirm with HID that wallet credentials are issued on the same Elite keys.' }
+          }) },
+        { id: 'signo-elite-seos-reader', name: 'HID Signo (Elite keys, Seos only)', examples: 'Signo ordered with an Elite (ICE) reference for Seos only',
+          aliases: 'Elite ICE', bands: ['hf', 'ble'],
+          support: merge(hidEliteKeys, {
+            'iclass_elite|iclass_se_elite': { s: 'no', n: 'HID states this configuration reads only Seos credentials with HID Elite keys.' },
+            'sio_mifare|sio_desfire|mifare_classic|desfire_ev1|desfire': { s: 'no', n: 'This configuration reads only Seos credentials with HID Elite keys.' },
+            wallet_hid: { s: 'verify', n: 'Confirm with HID that wallet credentials are issued on the same Elite keys.' }
+          }) }
+      ] },
 
-    // Wavelynx
-    { id: 'wavelynx-apex-summit', name: 'Wavelynx APEX Summit (125 kHz + 13.56 MHz)', group: 'Wavelynx', examples: 'APEX AX-10 / 15 / 20 / 25-S',
-      bands: ['125', 'hf', 'ble'], ecosystem: 'wavelynx', osdp: 'yes', sources: ['wavelynx'],
+    // ---------------- Wavelynx ----------------
+    { id: 'wavelynx', group: 'Wavelynx', ecosystem: 'wavelynx', osdp: 'yes', sources: ['wavelynx'],
       support: {
-        prox_hid: { s: 'yes', n: 'HID FSK formats up to 37 bits.' },
-        prox_em: { s: 'config', n: 'Requires custom output configuration.' },
-        prox_indala: { s: 'no', n: 'Wavelynx states Indala cannot be read.' },
-        iclass_legacy: { s: 'csn', n: 'Reads the serial number as shipped. Reading badge data requires a custom configuration.' },
-        iclass_elite: { s: 'csn', n: 'Serial number only as shipped.' },
-        seos: { s: 'no', n: 'Wavelynx states Seos cannot be read.' },
+        'iclass_legacy|iclass_elite': { s: 'csn', n: 'Reads the serial number as shipped. Reading badge data requires a custom configuration.' },
+        'seos_std|seos_elite': { s: 'no', n: 'Wavelynx states Seos cannot be read.' },
         mifare_classic: { s: 'csn', n: '32-bit serial number as shipped. Sector reads are a custom engineering project.' },
-        desfire: { s: 'config', n: 'EV2 / EV3 read securely with Wavelynx or customer keys. EV1 is read by serial number only.' },
+        desfire_ev1: { s: 'csn', n: 'DESFire EV1 is read by serial number only.' },
+        desfire: { s: 'config', n: 'EV2 / EV3 read securely with Wavelynx or customer keys.' },
         leaf_universal: { s: 'yes', n: 'Out of the box, no configuration.' },
         leaf_enterprise: { s: 'config', n: 'Requires a custom configuration file with the organization keys.' },
-        leaf_verified: { s: 'yes' },
         mobile_wavelynx: { s: 'config', n: 'Requires the Wavelynx mobile configuration.' },
         wallet_wavelynx: { s: 'config', n: 'Listed as supported with custom configuration.' },
         aliro: { s: 'verify', n: 'Announced as Aliro compatible; the Wavelynx Aliro wallet credential was described as in development.' }
-      } },
-    { id: 'wavelynx-apex-ascent', name: 'Wavelynx APEX Ascent (13.56 MHz only)', group: 'Wavelynx', examples: 'APEX AX-10 / 15 / 20 / 25-A',
-      bands: ['hf', 'ble'], ecosystem: 'wavelynx', osdp: 'yes', sources: ['wavelynx'],
-      support: {
-        iclass_legacy: { s: 'csn', n: 'Reads the serial number as shipped. Reading badge data requires a custom configuration.' },
-        iclass_elite: { s: 'csn', n: 'Serial number only as shipped.' },
-        seos: { s: 'no', n: 'Wavelynx states Seos cannot be read.' },
-        mifare_classic: { s: 'csn', n: '32-bit serial number as shipped. Sector reads are a custom engineering project.' },
-        desfire: { s: 'config', n: 'EV2 / EV3 read securely with Wavelynx or customer keys. EV1 is read by serial number only.' },
-        leaf_universal: { s: 'yes', n: 'Out of the box, no configuration.' },
-        leaf_enterprise: { s: 'config', n: 'Requires a custom configuration file with the organization keys.' },
-        leaf_verified: { s: 'yes' },
-        mobile_wavelynx: { s: 'config', n: 'Requires the Wavelynx mobile configuration.' },
-        wallet_wavelynx: { s: 'config', n: 'Listed as supported with custom configuration.' },
-        aliro: { s: 'verify', n: 'Announced as Aliro compatible; the Wavelynx Aliro wallet credential was described as in development.' }
-      } },
-    { id: 'wavelynx-ethos', name: 'Wavelynx Ethos (end of life Dec 31, 2026)', group: 'Wavelynx', examples: 'Ethos ET10 / ET20 / ET25',
-      bands: ['125', 'hf', 'ble'], ecosystem: 'wavelynx', osdp: 'yes', sources: ['wavelynx'],
-      support: {
-        prox_hid: { s: 'config', n: '125 kHz-capable models only.' },
-        prox_em: { s: 'config', n: '125 kHz-capable models, with custom output configuration.' },
-        prox_indala: { s: 'no', n: 'Wavelynx states Indala cannot be read.' },
-        prox_awid: { s: 'config', n: '125 kHz-capable models on firmware 2.4.0 or later.' },
-        prox_casi: { s: 'config', n: '125 kHz-capable models only.' },
-        iclass_legacy: { s: 'csn', n: 'Reads the serial number as shipped. Reading badge data requires a custom configuration.' },
-        iclass_elite: { s: 'csn', n: 'Serial number only as shipped.' },
-        seos: { s: 'no', n: 'Wavelynx states Seos cannot be read.' },
-        mifare_classic: { s: 'csn', n: '32-bit serial number as shipped.' },
-        desfire: { s: 'config', n: 'EV2 / EV3 read securely with Wavelynx or customer keys. EV1 is read by serial number only.' },
-        leaf_universal: { s: 'yes' },
-        leaf_enterprise: { s: 'config', n: 'Requires a custom configuration file with the organization keys.' },
-        mobile_wavelynx: { s: 'config', n: 'Requires the Wavelynx mobile configuration.' },
-        wallet_wavelynx: { s: 'config', n: 'Listed as supported with custom configuration.' },
-        aliro: { s: 'verify', n: 'Announced, but Ethos reaches end of life on December 31, 2026. APEX is the successor.' }
-      } },
+      },
+      variants: [
+        { id: 'wavelynx-apex-summit', name: 'Wavelynx APEX Summit (125 kHz + 13.56 MHz)', examples: 'APEX AX-10-S, AX-15-S, AX-20-S, AX-25-S',
+          aliases: 'AX-10 AX-15 AX-20 AX-25', bands: ['125', 'hf', 'ble'],
+          support: {
+            prox_hid: { s: 'yes', n: 'HID FSK formats up to 37 bits.' },
+            prox_em: { s: 'config', n: 'Requires custom output configuration.' },
+            prox_indala: { s: 'no', n: 'Wavelynx states Indala cannot be read.' },
+            leaf_verified: { s: 'yes' }
+          } },
+        { id: 'wavelynx-apex-ascent', name: 'Wavelynx APEX Ascent (13.56 MHz only)', examples: 'APEX AX-10-A, AX-15-A, AX-20-A, AX-25-A',
+          aliases: 'AX-10 AX-15 AX-20 AX-25', bands: ['hf', 'ble'],
+          support: { leaf_verified: { s: 'yes' } } },
+        { id: 'wavelynx-ethos', name: 'Wavelynx Ethos with 125 kHz (end of life Dec 31, 2026)', examples: 'Ethos ET10, ET20, ET25 with 125 kHz',
+          aliases: 'ET10 ET20 ET25 7WS', bands: ['125', 'hf', 'ble'],
+          support: {
+            prox_hid: { s: 'yes', n: 'HID FSK formats.' },
+            prox_em: { s: 'config', n: 'Requires custom output configuration.' },
+            prox_indala: { s: 'no', n: 'Wavelynx states Indala cannot be read.' },
+            prox_awid: { s: 'config', n: 'Requires firmware 2.4.0 or later.' },
+            prox_casi: { s: 'yes' },
+            aliro: { s: 'verify', n: 'Announced, but Ethos reaches end of life on December 31, 2026. APEX is the successor.' }
+          } },
+        { id: 'wavelynx-ethos-hf', name: 'Wavelynx Ethos 13.56 MHz only (end of life Dec 31, 2026)', examples: 'Ethos ET10, ET20, ET25 without 125 kHz',
+          aliases: 'ET10 ET20 ET25 2WS', bands: ['hf', 'ble'],
+          support: { aliro: { s: 'verify', n: 'Announced, but Ethos reaches end of life on December 31, 2026. APEX is the successor.' } } }
+      ] },
 
-    // STid
-    { id: 'stid-architect-blue', name: 'STid Architect Blue (13.56 MHz + Bluetooth)', group: 'STid', examples: 'ARCS-B-BT series',
-      bands: ['hf', 'ble'], ecosystem: 'stid', osdp: 'yes', sources: ['stid'],
+    // ---------------- STid ----------------
+    { id: 'stid', group: 'STid', ecosystem: 'stid', osdp: 'yes', sources: ['stid'],
       support: {
         mifare_classic: { s: 'config', n: 'Serial number or secured sector read depending on configuration and model.' },
         mifare_plus: { s: 'yes' },
-        desfire: { s: 'yes', n: 'DESFire EV1, EV2, and EV3, with Secure Messaging and Proximity Check on EV3.' },
+        desfire_ev1: { s: 'yes' },
+        desfire: { s: 'yes', n: 'EV3 adds Secure Messaging and Proximity Check.' },
         iclass_legacy: { s: 'verify', n: 'Some Architect models read iCLASS by serial number only.' },
         mobile_stid: { s: 'yes' }
-      } },
-    { id: 'stid-architect-blue-hybrid', name: 'STid Architect Blue Hybrid (125 kHz + 13.56 MHz + Bluetooth)', group: 'STid', examples: 'Architect Blue Hybrid / Multi-Prox',
-      bands: ['125', 'hf', 'ble'], ecosystem: 'stid', osdp: 'yes', sources: ['stid'],
-      support: {
-        prox_hid: { s: 'yes' },
-        prox_em: { s: 'verify', n: 'EM42xx and EM4x50 are listed. EM4100 / EM4102 is not named explicitly.' },
-        prox_indala: { s: 'config', n: 'Listed for 26-bit and 27-bit Wiegand formats only.' },
-        prox_awid: { s: 'yes' },
-        mifare_classic: { s: 'config', n: 'Serial number or secured sector read depending on configuration and model.' },
-        mifare_plus: { s: 'yes' },
-        desfire: { s: 'yes', n: 'DESFire EV1, EV2, and EV3.' },
-        iclass_legacy: { s: 'verify', n: 'Some Architect models read iCLASS by serial number only.' },
-        mobile_stid: { s: 'yes' }
-      } },
+      },
+      variants: [
+        { id: 'stid-architect-blue', name: 'STid Architect Blue (13.56 MHz + Bluetooth)', examples: 'Architect Blue ARCS-B-BT series, Touchscreen, Biometrics',
+          aliases: 'ARCS ARC', bands: ['hf', 'ble'] },
+        { id: 'stid-architect-blue-hybrid', name: 'STid Architect Blue Hybrid (125 kHz + 13.56 MHz + Bluetooth)', examples: 'Architect Blue Hybrid / Multi-Prox',
+          aliases: 'ARCS Multi-Prox', bands: ['125', 'hf', 'ble'],
+          support: {
+            prox_hid: { s: 'yes' },
+            prox_em: { s: 'verify', n: 'EM42xx and EM4x50 are listed. EM4100 / EM4102 is not named explicitly.' },
+            prox_indala: { s: 'config', n: 'Listed for 26-bit and 27-bit Wiegand formats only.' },
+            prox_awid: { s: 'yes' }
+          } }
+      ] },
 
-    // Farpointe
-    { id: 'farpointe-pyramid', name: 'Farpointe Pyramid proximity reader', group: 'Farpointe Data', examples: 'P-300, P-500, P-640, P-900',
-      bands: ['125'], ecosystem: 'farpointe', osdp: 'verify', sources: ['farpointe'],
+    // ---------------- Farpointe ----------------
+    { id: 'farpointe-pyramid', group: 'Farpointe Data', ecosystem: 'farpointe', osdp: 'verify', sources: ['farpointe'], bands: ['125'],
+      aliases: 'P-300 P-500 P-530 P-640 P-710 P-900 Keri',
       support: {
         prox_pyramid: { s: 'yes' },
-        prox_hid: { s: 'config', n: 'Factory "-H" models only (such as P-300-H).' },
-        prox_awid: { s: 'config', n: 'Factory "-A" models only.' },
+        prox_hid: { s: 'no', n: 'Requires a factory "-H" model.' },
+        prox_awid: { s: 'no', n: 'Requires a factory "-A" model.' },
         prox_indala: { s: 'verify', n: 'Listed as optional by a third party; not confirmed by Farpointe.' }
-      } },
+      },
+      variants: [
+        { id: 'farpointe-pyramid-reader', name: 'Farpointe Pyramid reader (Pyramid format)', examples: 'P-300, P-500, P-640, P-900' },
+        { id: 'farpointe-pyramid-h', name: 'Farpointe Pyramid reader, HID-compatible (-H)', examples: 'P-300-H, P-500-H, P-640-H',
+          aliases: 'P-300-H', support: { prox_hid: { s: 'yes', n: 'Factory "-H" model.' } } },
+        { id: 'farpointe-pyramid-a', name: 'Farpointe Pyramid reader, AWID-compatible (-A)', examples: 'P-300-A, P-500-A',
+          aliases: 'P-300-A', support: { prox_awid: { s: 'yes', n: 'Factory "-A" model.' } } },
+        { id: 'farpointe-pyramid-ha', name: 'Farpointe Pyramid reader, HID + AWID (-H-A)', examples: 'P-300-H-A, P-500-H-A',
+          aliases: 'P-300-H-A', support: { prox_hid: { s: 'yes' }, prox_awid: { s: 'yes' } } }
+      ] },
     { id: 'farpointe-delta', name: 'Farpointe Delta smart card reader', group: 'Farpointe Data', examples: 'Delta3, Delta5, Delta64',
-      bands: ['hf'], ecosystem: 'farpointe', osdp: 'config', sources: ['farpointe'],
+      aliases: 'Delta3 Delta5 Delta64 OSDP', bands: ['hf'], ecosystem: 'farpointe', osdp: 'config', sources: ['farpointe'],
       support: {
-        desfire: { s: 'yes', n: 'EV1 and EV2 confirmed. EV3 support varies by source; confirm on the datasheet.' }
+        desfire_ev1: { s: 'yes' },
+        desfire: { s: 'yes', n: 'EV2 confirmed. EV3 support varies by source; confirm on the datasheet.' }
       } },
-    { id: 'farpointe-conekt', name: 'Farpointe Conekt mobile-ready reader', group: 'Farpointe Data', examples: 'CSR-35L, CSR-6.2L / 6.4L, DE2-125',
-      bands: ['125', 'hf', 'ble'], ecosystem: 'farpointe', osdp: 'yes', sources: ['farpointe'],
+    { id: 'farpointe-conekt', group: 'Farpointe Data', ecosystem: 'farpointe', osdp: 'yes', sources: ['farpointe'],
       support: {
-        prox_hid: { s: 'verify', n: '125 kHz only on "-P" / DE2-125 variants, and supported formats are not confirmed.' },
-        prox_pyramid: { s: 'verify', n: '125 kHz only on "-P" / DE2-125 variants, and supported formats are not confirmed.' },
         mifare_classic: { s: 'config', n: 'Listed on the datasheet. Serial number versus secured read is not stated.' },
-        desfire: { s: 'yes', n: 'Older material lists EV1 / EV2; newer material lists EV2 / EV3.' },
+        desfire_ev1: { s: 'yes' },
+        desfire: { s: 'yes', n: 'Newer material lists EV2 / EV3.' },
         mobile_conekt: { s: 'yes' }
-      } },
+      },
+      variants: [
+        { id: 'farpointe-conekt-reader', name: 'Farpointe Conekt reader (13.56 MHz + Bluetooth)', examples: 'CSR-35L, CSR-6.2L, CSR-6.4L',
+          aliases: 'CSR-35L CSR-6.2L CSR-6.4L', bands: ['hf', 'ble'] },
+        { id: 'farpointe-conekt-prox', name: 'Farpointe Conekt reader with 125 kHz', examples: 'CSR-35P, DE2-125',
+          aliases: 'CSR-35P DE2-125', bands: ['125', 'hf', 'ble'],
+          support: { 'prox_hid|prox_pyramid': { s: 'verify', n: '125 kHz is present, but supported formats are not confirmed.' } } }
+      ] },
 
-    // Allegion / Schlage
-    { id: 'schlage-mt', name: 'Schlage MT / MTB multi-technology reader', group: 'Allegion / Schlage', examples: 'MT11, MT15, MTB11, MTB15, MTKB15',
-      bands: ['125', 'hf', 'ble'], ecosystem: 'schlage', osdp: 'config', sources: ['schlage'],
+    // ---------------- Allegion / Schlage ----------------
+    { id: 'schlage-mt', group: 'Allegion / Schlage', bands: ['125', 'hf'], ecosystem: 'schlage', sources: ['schlage'],
       support: {
         prox_hid: { s: 'yes', n: 'Up to 37 bits.' },
         prox_awid: { s: 'yes', n: 'Up to 42 bits.' },
-        iclass_legacy: { s: 'csn' },
-        iclass_elite: { s: 'csn' },
-        iclass_se: { s: 'csn' },
-        mifare_classic: { s: 'csn', n: 'Other brands are read by serial number. Schlage-programmed cards are read securely.' },
-        mifare_plus: { s: 'csn', n: 'Other brands are read by serial number. Schlage-programmed cards are read securely.' },
-        desfire: { s: 'csn', n: 'Other brands are read by serial number. Schlage-programmed cards are read securely.' },
+        'iclass_legacy|iclass_elite|iclass_se_std|iclass_se_elite': { s: 'csn' },
+        'mifare_classic|mifare_plus|desfire_ev1|desfire': { s: 'csn', n: 'Other brands are read by serial number. Schlage-programmed credentials are read securely.' },
         leaf_enterprise: { s: 'config', n: 'Listed as a LEAF custom DESFire configuration.' },
-        schlage_card: { s: 'yes' },
-        mobile_schlage: { s: 'config', n: 'MTB (mobile-enabled) models only.' },
-        wallet_schlage: { s: 'config', n: 'MTB (mobile-enabled) models only.' }
-      } },
+        schlage_card: { s: 'yes' }
+      },
+      variants: [
+        { id: 'schlage-mt-reader', name: 'Schlage MT multi-technology reader', examples: 'MT11 mullion, MT15 single gang, MTK15 keypad',
+          aliases: 'MT11 MT15 MTK15', osdp: 'verify' },
+        { id: 'schlage-mtb-reader', name: 'Schlage MTB mobile-enabled reader', examples: 'MTB11 mullion, MTB15 single gang, MTKB15 keypad',
+          aliases: 'MTB11 MTB15 MTKB15', bands: ['125', 'hf', 'ble'], osdp: 'yes',
+          support: { mobile_schlage: { s: 'yes' }, wallet_schlage: { s: 'yes' } } }
+      ] },
 
-    // Cloud platforms
-    { id: 'verkada-reader', name: 'Verkada door reader', group: 'Verkada', examples: 'AD31, AD32, AD33, AD34, AD62, AD64',
-      bands: ['125', 'hf', 'ble'], ecosystem: 'verkada', platform: 'Verkada access controllers', osdp: 'verify', sources: ['verkada'],
+    // ---------------- Cloud platforms ----------------
+    { id: 'verkada', group: 'Verkada', bands: ['125', 'hf', 'ble'], ecosystem: 'verkada', platform: 'Verkada access controllers', osdp: 'verify', sources: ['verkada'],
       support: {
         prox_hid: { s: 'yes', n: 'H10301 26-bit, H10302 / H10304 37-bit, and Corporate 1000 35-bit listed.' },
         prox_indala: { s: 'no', n: 'Verkada states Indala is not supported; use a third-party reader.' },
-        iclass_legacy: { s: 'no', n: 'Verkada states iCLASS is not supported on Verkada readers.' },
-        iclass_elite: { s: 'no' }, iclass_se: { s: 'no' }, seos: { s: 'no' },
-        mifare_classic: { s: 'csn' },
-        desfire: { s: 'csn', n: 'Third-party DESFire cards are read by serial number.' },
-        verkada_card: { s: 'config', n: 'Secure read listed on newer models such as AD34. Confirm the model.' },
-        mobile_verkada: { s: 'yes' },
-        wallet_verkada: { s: 'config', n: 'AD34 and AD64 only.' }
-      } },
-    { id: 'alta-reader', name: 'Avigilon Alta (Openpath) Smart Reader', group: 'Avigilon Alta', examples: 'Smart Reader v2, Smart Keypad Reader, Video Reader Pro',
-      bands: ['125', 'hf', 'ble'], ecosystem: 'alta', platform: 'Avigilon Alta controllers', osdp: 'verify', sources: ['alta'],
+        'iclass_legacy|iclass_elite|iclass_se_std|iclass_se_elite|seos_std|seos_elite': { s: 'no', n: 'Verkada states iCLASS is not supported on Verkada readers.' },
+        'mifare_classic|desfire_ev1|desfire': { s: 'csn', n: 'Third-party cards are read by serial number.' },
+        mobile_verkada: { s: 'yes' }
+      },
+      variants: [
+        { id: 'verkada-ad34', name: 'Verkada AD34 / AD64 reader', examples: 'AD34, AD64 keypad', aliases: 'AD34 AD64', osdp: 'yes',
+          support: { verkada_card: { s: 'yes' }, wallet_verkada: { s: 'yes' } } },
+        { id: 'verkada-reader', name: 'Verkada AD31 / AD32 / AD33 reader', examples: 'AD31, AD32, AD33', aliases: 'AD31 AD32 AD33',
+          support: { verkada_card: { s: 'verify', n: 'Secure reading of Verkada cards is documented for the AD34 / AD64.' }, wallet_verkada: { s: 'no', n: 'Apple Wallet is not supported on these models.' } } }
+      ] },
+    { id: 'alta-reader', name: 'Avigilon Alta (Openpath) Smart Reader', group: 'Avigilon Alta', examples: 'Smart Reader v2, Smart Keypad Reader v2, Video Reader Pro',
+      aliases: 'Openpath OP-R2X OP-RKP OP-VID', bands: ['125', 'hf', 'ble'], ecosystem: 'alta', platform: 'Avigilon Alta controllers', osdp: 'verify', sources: ['alta'],
       support: {
         prox_hid: { s: 'verify', n: 'Older datasheets list HID Proximity; the current datasheet lists Avigilon prox cards.' },
         iclass_legacy: { s: 'verify', n: 'Avigilon support documentation conflicts on iCLASS.' },
-        seos: { s: 'no', n: 'Avigilon states Seos will not function natively.' },
+        'seos_std|seos_elite': { s: 'no', n: 'Avigilon states Seos will not function natively.' },
         mifare_classic: { s: 'csn', n: 'Enrolled as "Mifare Fast (CSN)".' },
-        desfire: { s: 'csn', n: 'Third-party DESFire is read by serial number only.' },
+        'desfire_ev1|desfire': { s: 'csn', n: 'Third-party DESFire is read by serial number only.' },
         alta_card: { s: 'yes' },
         mobile_alta: { s: 'yes' },
-        wallet_alta: { s: 'config', n: 'Specific v2 models; video readers made after June 2023.' }
+        wallet_alta: { s: 'config', n: 'Mullion Smart Reader v2, Standard Smart Keypad Reader v2, and video readers made after June 2023.' }
       } },
     { id: 'brivo-reader', name: 'Brivo Smart Reader', group: 'Brivo', examples: 'AX-R5, AX-R10, AX-R15, AX-R20, AX-R25',
-      bands: ['125', 'hf', 'ble'], ecosystem: 'brivo', osdp: 'yes', sources: ['brivo'],
+      aliases: 'AX-R5 AX-R10 AX-R15 AX-R20 AX-R25', bands: ['125', 'hf', 'ble'], ecosystem: 'brivo', osdp: 'yes', sources: ['brivo'],
       support: {
         prox_hid: { s: 'verify', n: 'Brivo lists legacy 125 kHz proximity without naming formats.' },
-        mifare_classic: { s: 'csn', n: 'Serial number reading is disabled when Brivo Wallet Key is enabled.' },
-        desfire: { s: 'csn', n: 'Serial number reading is disabled when Brivo Wallet Key is enabled.' },
-        leaf_universal: { s: 'verify', n: 'Brivo cards use the LEAF file structure; reading third-party LEAF Universal cards is not confirmed.' },
+        'mifare_classic|desfire_ev1|desfire': { s: 'csn', n: 'Serial number reading is disabled when Brivo Wallet Key is enabled.' },
+        leaf_universal: { s: 'verify', n: 'Brivo cards use the LEAF file structure; reading third-party LEAF Universal credentials is not confirmed.' },
         brivo_card: { s: 'yes' },
         mobile_brivo: { s: 'yes' },
         wallet_brivo: { s: 'yes' }
       } },
     { id: 'bluediamond-reader', name: 'LenelS2 BlueDiamond reader', group: 'LenelS2', examples: 'BlueDiamond mobile and multi-technology readers',
-      bands: ['125', 'hf', 'ble'], ecosystem: 'lenels2', osdp: 'yes', sources: ['lenels2'],
+      aliases: 'Lenel S2 OnGuard', bands: ['125', 'hf', 'ble'], ecosystem: 'lenels2', osdp: 'yes', sources: ['lenels2'],
       support: {
-        prox_hid: { s: 'yes' }, prox_awid: { s: 'yes' }, prox_casi: { s: 'yes' },
+        'prox_hid|prox_awid|prox_casi': { s: 'yes' },
         iclass_legacy: { s: 'yes', n: 'Standard keys only.' },
         iclass_elite: { s: 'no', n: 'LenelS2 states Elite keys are not supported.' },
-        iclass_se: { s: 'no' }, seos: { s: 'no' },
+        'iclass_se_std|iclass_se_elite|seos_std|seos_elite': { s: 'no', n: 'LenelS2 states iCLASS SE and Seos are not supported.' },
         mifare_classic: { s: 'config', n: 'Listed. Serial number versus secured read is not stated.' },
-        desfire: { s: 'config', n: 'EV1 / EV2 listed; the 2025 brochure adds EV3. Serial number versus secured read is not stated.' },
+        desfire_ev1: { s: 'config', n: 'Listed. Serial number versus secured read is not stated.' },
+        desfire: { s: 'config', n: 'EV2 listed; the 2025 brochure adds EV3. Serial number versus secured read is not stated.' },
         mobile_bluediamond: { s: 'yes' },
         wallet_lenels2: { s: 'config', n: 'Requires OnGuard 8.2 or later, the cloud connector, and supported reader firmware. North America.' }
       } },
     { id: 'identiv-ts', name: 'Identiv uTrust TS reader', group: 'Identiv', examples: 'uTrust TS series',
-      bands: ['hf'], ecosystem: 'identiv', osdp: 'yes', sources: ['identiv'],
+      aliases: 'Hirsch uTrust TS', bands: ['hf'], ecosystem: 'identiv', osdp: 'yes', sources: ['identiv'],
       support: {
         iclass_legacy: { s: 'csn' },
-        mifare_classic: { s: 'csn', n: 'Older ordering guides list serial number reads. Confirm for current models.' },
-        desfire: { s: 'csn', n: 'Older ordering guides list serial number reads. Confirm for current models.' }
+        'mifare_classic|desfire_ev1|desfire': { s: 'csn', n: 'Older ordering guides list serial number reads. Confirm for current models.' }
       } },
-    { id: 'paxton-reader', name: 'Paxton reader (Paxton10 / Net2)', group: 'Paxton', examples: 'Paxton10 readers, Net2 readers',
-      bands: ['125', 'hf', 'ble'], ecosystem: 'paxton', platform: 'Paxton10 or Net2 controllers (some Net2 models offer Wiegand output)', osdp: 'verify', sources: ['paxton'],
+    { id: 'paxton', group: 'Paxton', bands: ['125', 'hf', 'ble'], ecosystem: 'paxton', osdp: 'verify', sources: ['paxton'],
       support: {
         paxton_token: { s: 'yes' },
         prox_em: { s: 'yes', n: 'Serial number of EM4100 / EM4102.' },
-        prox_hid: { s: 'config', n: 'Paxton10 readers, and Net2 HID-capable models. Net2 readers switched to Wiegand output stop reading Paxton and EM tokens.' },
         mifare_classic: { s: 'csn', n: 'Serial number, with some models also reading user memory.' },
-        desfire: { s: 'csn' },
-        mobile_paxton: { s: 'config', n: 'Paxton10 v3.3 or later, or Net2 with smartphone credentials.' }
-      } },
+        'desfire_ev1|desfire': { s: 'csn' }
+      },
+      variants: [
+        { id: 'paxton10-reader', name: 'Paxton10 reader', examples: 'Paxton10 readers and keypad readers', aliases: 'Paxton 10',
+          platform: 'Paxton10 controllers',
+          support: { prox_hid: { s: 'yes' }, mobile_paxton: { s: 'config', n: 'Paxton10 v3.3 or later.' } } },
+        { id: 'paxton-net2-reader', name: 'Paxton Net2 reader', examples: 'Net2 proximity and MIFARE readers', aliases: 'Net2 P50',
+          platform: 'Net2 controllers (some models offer Wiegand output)',
+          support: {
+            prox_hid: { s: 'config', n: 'HID-capable Net2 models only. Readers switched to Wiegand output stop reading Paxton and EM tokens.' },
+            mobile_paxton: { s: 'config', n: 'Net2 with smartphone credentials enabled.' }
+          } }
+      ] },
     { id: 'elatec-secustos', name: 'ELATEC TWN4 Secustos reader', group: 'ELATEC', examples: 'TWN4 Secustos SG30',
-      bands: ['125', 'hf', 'ble'], ecosystem: 'elatec', osdp: 'yes', sources: ['elatec'],
+      aliases: 'SG30 Allegion', bands: ['125', 'hf', 'ble'], ecosystem: 'elatec', osdp: 'yes', sources: ['elatec'],
       support: {
-        pkoc_nfc: { s: 'config', n: 'Listed by ELATEC among supported credentials. Confirm firmware and configuration.' },
-        pkoc_ble: { s: 'config', n: 'Listed by ELATEC among supported credentials. Confirm firmware and configuration.' },
+        'pkoc_nfc|pkoc_ble': { s: 'config', n: 'Listed by ELATEC among supported credentials. Confirm firmware and configuration.' },
         leaf_universal: { s: 'config', n: 'Listed by ELATEC among supported credentials. Confirm configuration.' },
         aliro: { s: 'verify', n: 'Listed by ELATEC; confirm certification status.' }
       } },
 
-    // Generic
+    // ---------------- Generic ----------------
     { id: 'other-prox-reader', name: 'Other-brand 125 kHz proximity reader', group: 'Other', examples: 'Single-technology EM, Indala, or AWID readers',
-      bands: ['125'], ecosystem: null, osdp: 'verify', sources: [],
-      support: {} },
+      bands: ['125'], ecosystem: null, osdp: 'verify', sources: [], support: {} },
     { id: 'open-smart-reader', name: 'Other-brand 13.56 MHz smart reader', group: 'Other', examples: 'Readers built on open MIFARE and DESFire standards',
       bands: ['hf'], ecosystem: null, osdp: 'verify', sources: [],
       support: {
         mifare_classic: { s: 'yes' },
-        desfire: { s: 'config', n: 'Must be configured with the site application and keys. Out of the box many read only the serial number.' }
+        'desfire_ev1|desfire': { s: 'config', n: 'Must be configured with the site application and keys. Out of the box many read only the serial number.' }
       } }
   ];
 
-  // Dual-technology bridge cards that exist for credentials-first migrations.
+  // ---------------------------------------------------------------------------
+  // Expansion helpers
+  // ---------------------------------------------------------------------------
+  function merge(a, b) {
+    var out = {};
+    [a, b].forEach(function (src) { Object.keys(src || {}).forEach(function (k) { out[k] = src[k]; }); });
+    return out;
+  }
+
+  // Split "a|b" keys into one entry per technology. Later keys win.
+  function expandSupport(table) {
+    var out = {};
+    Object.keys(table || {}).forEach(function (key) {
+      key.split('|').forEach(function (t) { out[t] = table[key]; });
+    });
+    return out;
+  }
+
+  function expandFamilies(list) {
+    var readers = [];
+    list.forEach(function (fam) {
+      var base = expandSupport(fam.support);
+      var variants = fam.variants || [fam];
+      variants.forEach(function (v) {
+        var support = merge(base, v === fam ? {} : expandSupport(v.support));
+        Object.keys(support).forEach(function (k) { if (support[k] === null) delete support[k]; });
+        readers.push({
+          id: v.id,
+          name: v.name || fam.name,
+          group: fam.group,
+          examples: v.examples || fam.examples || '',
+          aliases: [fam.aliases, v === fam ? '' : v.aliases].filter(Boolean).join(' '),
+          bands: v.bands || fam.bands,
+          ecosystem: fam.ecosystem,
+          platform: v.platform || fam.platform || null,
+          osdp: v.osdp || fam.osdp,
+          sources: fam.sources || [],
+          support: support
+        });
+      });
+    });
+    return readers;
+  }
+
+  var readers = expandFamilies(families);
+
+  // Dual-technology bridge credentials that exist for credentials-first migrations.
   var bridgeCards = {
-    prox_hid: ['iclass_legacy', 'iclass_se', 'seos', 'desfire']
+    prox_hid: ['iclass_legacy', 'iclass_se_std', 'seos_std', 'desfire']
   };
 
   // Shown in the "Sources" list. Research citations first, then manufacturer documents.
@@ -461,11 +608,11 @@
     iclass2012: { label: 'Garcia, de Koning Gans, Verdult, and Meriac, "Dismantling iClass and iClass Elite," ESORICS 2012.' },
     desfire2011: { label: 'Oswald and Paar, "Breaking Mifare DESFire MF3ICD40: Power Analysis and Templates in the Real World," CHES 2011.' },
     hid2024: { label: 'HID Global reader security notification, January 2024.' },
-    hid: { label: 'HID Global product information for Signo, iCLASS SE, multiCLASS SE, and MIFARE DESFire EV3.', url: 'https://www.hidglobal.com' },
+    hid: { label: 'HID Global Readers and Credentials How to Order Guide (PLT-02630) and Signo, iCLASS SE, and multiCLASS SE product information.', url: 'https://www.hidglobal.com/readers-and-credentials-order-guides' },
     wavelynx: { label: 'Wavelynx Credential Compatibility Guide and APEX datasheet, July 2026.', url: 'https://wavelynx.com' },
     stid: { label: 'STid Architect Blue product information.', url: 'https://stid-security.com' },
     farpointe: { label: 'Farpointe Data Pyramid, Delta, and Conekt datasheets.', url: 'https://www.farpointedata.com' },
-    schlage: { label: 'Schlage readers and credentials compatibility guide and multi-technology reader datasheets.', url: 'https://commercial.schlage.com' },
+    schlage: { label: 'Schlage readers and credentials compatibility guide and MT / MTB reader datasheets.', url: 'https://commercial.schlage.com' },
     verkada: { label: 'Verkada supported card formats and reader datasheets.', url: 'https://help.verkada.com/access-control/installation/badge-reader-support/supported-card-formats' },
     alta: { label: 'Avigilon Alta Smart Reader datasheet and reader card compatibility documentation.', url: 'https://support.avigilon.com/s/article/Openpath-Reader-Card-Compatibility?language=en_US' },
     brivo: { label: 'Brivo Smart Readers and Unified Credential datasheets.', url: 'https://resources.brivo.com' },
@@ -480,7 +627,7 @@
   };
 
   var data = {
-    version: '0.2.0',
+    version: '0.3.0',
     technologies: technologies,
     riskLevels: riskLevels,
     credentials: credentials,
