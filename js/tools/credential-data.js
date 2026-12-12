@@ -38,6 +38,7 @@
     prox_casi: { name: 'GE / CASI ProxLite (125 kHz)', band: '125', risk: 'critical' },
     prox_pyramid: { name: 'Farpointe Pyramid (125 kHz)', band: '125', risk: 'critical' },
     paxton_token: { name: 'Paxton token', band: '125', risk: 'high', ecosystem: 'paxton' },
+    prox_kantech: { name: 'Kantech ioProx (125 kHz)', band: '125', risk: 'critical', ecosystem: 'kantech' },
 
     iclass_legacy: { name: 'iCLASS (standard keys)', band: 'hf', risk: 'high' },
     iclass_elite: { name: 'iCLASS (Elite keys)', band: 'hf', risk: 'high', keyed: true },
@@ -55,10 +56,12 @@
     leaf_universal: { name: 'LEAF Universal', band: 'hf', risk: 'low' },
     leaf_enterprise: { name: 'LEAF Enterprise (custom keys)', band: 'hf', risk: 'low', keyed: true },
     leaf_verified: { name: 'LEAF Verified (public key)', band: 'hf', risk: 'low' },
+    piv: { name: 'PIV, PIV-I, and CAC (FIPS 201)', band: 'hf', risk: 'low' },
     pkoc_nfc: { name: 'PKOC over NFC', band: 'hf', risk: 'low' },
     pkoc_ble: { name: 'PKOC over Bluetooth', band: 'ble', risk: 'low' },
     aliro: { name: 'Aliro', band: 'hf', risk: 'low' },
 
+    kantech_iosmart: { name: 'Kantech ioSmart (MIFARE Plus EV1, Kantech keys)', band: 'hf', risk: 'low', keyed: true, ecosystem: 'kantech' },
     verkada_card: { name: 'Verkada DESFire EV3 card', band: 'hf', risk: 'low', ecosystem: 'verkada' },
     alta_card: { name: 'Avigilon Alta / Openpath DESFire card', band: 'hf', risk: 'low', ecosystem: 'alta' },
     brivo_card: { name: 'Brivo Unified Credential', band: 'hf', risk: 'low', ecosystem: 'brivo' },
@@ -74,6 +77,7 @@
     mobile_brivo: { name: 'Brivo Mobile Pass / Mobile Key', band: 'ble', risk: 'low', ecosystem: 'brivo' },
     mobile_bluediamond: { name: 'LenelS2 BlueDiamond mobile', band: 'ble', risk: 'low', ecosystem: 'lenels2' },
     mobile_paxton: { name: 'Paxton Key', band: 'ble', risk: 'low', ecosystem: 'paxton' },
+    mobile_kantech: { name: 'Kantech ioSmart mobile credential', band: 'ble', risk: 'low', ecosystem: 'kantech' },
 
     wallet_hid: { name: 'Wallet badge on HID Seos', band: 'hf', risk: 'low', ecosystem: 'hid' },
     wallet_wavelynx: { name: 'Wallet badge on Wavelynx', band: 'hf', risk: 'low', ecosystem: 'wavelynx' },
@@ -101,6 +105,8 @@
       notes: 'The credential transmits a fixed ID in the clear every time it is energized. Anyone who gets within reading range can capture and replay it.' },
     { id: 'em4100', name: 'EM4100 / EM4102', group: '125 kHz proximity', techs: ['prox_em'], aliases: 'EM Marin',
       notes: 'Read-only fixed ID with no authentication. Writable clone tags are sold openly.' },
+    { id: 'kantech-ioprox', name: 'Kantech ioProx', group: '125 kHz proximity', techs: ['prox_kantech'], aliases: 'XSF Extended Secure Format',
+      notes: 'Kantech 125 kHz card encoded with both Kantech XSF and 26-bit data. No cryptography: common handheld tools read and copy it, and the number is printed on the card.' },
     { id: 'indala', name: 'Indala', group: '125 kHz proximity', techs: ['prox_indala'], aliases: 'Motorola FlexCard FlexSecur',
       notes: 'Fixed ID with no authentication. Same exposure as other 125 kHz formats.' },
     { id: 'awid', name: 'AWID', group: '125 kHz proximity', techs: ['prox_awid'], aliases: 'LenelProx',
@@ -151,6 +157,8 @@
       notes: 'LEAF credential on MIFARE DUOX using P-256 public key cryptography. Newer than Universal and Enterprise, with narrower reader support today.' },
 
     // Open standards
+    { id: 'piv-card', name: 'PIV, PIV-I, or CAC card (FIPS 201)', group: 'Open standards', techs: ['piv'], aliases: 'government federal TWIC CIV FICAM common access card',
+      notes: 'US government smart card. Secure when the reader and system authenticate the card with its certificates; systems that read only the card number (CHUID) can be fooled by a copy.' },
     { id: 'pkoc-card', name: 'PKOC card', group: 'Open standards', techs: ['pkoc_nfc'], aliases: 'PSIA Public Key Open Credential',
       notes: 'PSIA open standard. The card holds a P-256 private key in a secure element and proves possession by signing a reader challenge, so there is no shared secret to steal. Royalty-free.' },
     { id: 'pkoc-mobile', name: 'PKOC mobile credential', group: 'Open standards', techs: ['pkoc_ble', 'pkoc_nfc'], aliases: 'PSIA Public Key Open Credential phone',
@@ -185,9 +193,12 @@
     { id: 'mobile-alta', name: 'Avigilon Alta Open app', group: 'Vendor mobile apps', techs: ['mobile_alta'], aliases: 'Openpath phone', notes: 'Avigilon Alta (formerly Openpath) phone credential.' },
     { id: 'mobile-brivo', name: 'Brivo Mobile Pass / Mobile Key', group: 'Vendor mobile apps', techs: ['mobile_brivo'], aliases: 'phone', notes: 'Brivo phone credential for Brivo readers.' },
     { id: 'mobile-bluediamond', name: 'LenelS2 BlueDiamond mobile', group: 'Vendor mobile apps', techs: ['mobile_bluediamond'], aliases: 'phone', notes: 'LenelS2 phone credential over Bluetooth for BlueDiamond readers.' },
+    { id: 'mobile-kantech', name: 'Kantech ioSmart mobile credential', group: 'Vendor mobile apps', techs: ['mobile_kantech'], aliases: 'SmartTap goPass phone', notes: 'Kantech phone credential over Bluetooth for second-generation ioSmart readers.' },
     { id: 'mobile-paxton', name: 'Paxton Key', group: 'Vendor mobile apps', techs: ['mobile_paxton'], aliases: 'phone', notes: 'Paxton phone credential for Paxton10 and Net2 systems.' },
 
     // Vendor platform cards
+    { id: 'kantech-iosmart-card', name: 'Kantech ioSmart card', group: 'Vendor platform cards', techs: ['kantech_iosmart'], aliases: 'MIFARE Plus EV1 MFP-2K',
+      notes: 'MIFARE Plus EV1 card protected with Kantech AES-128 keys. Read securely only by Kantech ioSmart readers; other readers see only the serial number.' },
     { id: 'verkada-card', name: 'Verkada DESFire EV3 card', group: 'Vendor platform cards', techs: ['verkada_card'], aliases: '', notes: 'Verkada-issued DESFire EV3 card. Read securely only by supported Verkada readers.' },
     { id: 'alta-card', name: 'Avigilon Alta / Openpath DESFire card', group: 'Vendor platform cards', techs: ['alta_card'], aliases: 'EV3-A EV3-B', notes: 'Alta-issued DESFire card. Third-party DESFire cards are read by serial number only on Alta readers.' },
     { id: 'brivo-card', name: 'Brivo Unified Credential', group: 'Vendor platform cards', techs: ['brivo_card'], aliases: 'DESFire LEAF', notes: 'Brivo DESFire EV3 card using the LEAF file structure.' },
@@ -538,6 +549,57 @@
         aliro: { s: 'verify', n: 'Listed by ELATEC; confirm certification status.' }
       } },
 
+    // ---------------- Hirsch (Identiv) ----------------
+    { id: 'hirsch-ts-scramblepad', group: 'Hirsch (Identiv)', ecosystem: 'identiv', sources: ['hirsch'],
+      aliases: 'Hirsch ScramblePad TS uTrust 8332 8352 8336 8356 Velocity DIGI*TRAC Mx',
+      support: {
+        piv: { s: 'yes', n: 'On the GSA FIPS 201 approved list. Full certificate checks require Hirsch controllers and the FICAM models.' },
+        'mifare_classic|desfire_ev1|desfire': { s: 'config', n: 'Listed by Hirsch. Confirm whether the reader reads a secured application or only the serial number.' }
+      },
+      variants: [
+        { id: 'hirsch-ts-scramblepad-hflf', name: 'Hirsch TS ScramblePad (13.56 MHz + 125 kHz)', examples: '8332, 8336 (with contact slot)', aliases: '8332 8336 HF/LF', bands: ['125', 'hf'], osdp: 'config',
+          support: { 'prox_hid|prox_indala|prox_casi|prox_awid': { s: 'yes', n: '125 kHz formats listed for HF/LF models.' } } },
+        { id: 'hirsch-ts-scramblepad-hf', name: 'Hirsch TS ScramblePad (13.56 MHz only)', examples: '8352, 8356 (with contact slot)', aliases: '8352 8356 HF', bands: ['hf'], osdp: 'config' }
+      ] },
+    { id: 'hirsch-scramblefactor', name: 'Hirsch ScrambleFactor', group: 'Hirsch (Identiv)', examples: 'SF.1 (8400, 8410), SF.3 with fingerprint (8403, 8413)',
+      aliases: 'ScrambleFactor SF.1 SF.3 touchscreen biometric', bands: ['125', 'hf'], ecosystem: 'identiv', osdp: 'verify', sources: ['hirsch'],
+      support: {
+        piv: { s: 'yes', n: 'Built for federal high-assurance and multi-factor use.' },
+        'prox_hid|prox_indala|prox_casi|prox_awid': { s: 'config', n: 'HF/LF models (8410, 8413) only.' }
+      } },
+    { id: 'hirsch-scrambleprox', name: 'Hirsch ScrambleProx (legacy)', group: 'Hirsch (Identiv)', examples: 'DS47L-SPX, DS47L-SPX-I',
+      aliases: 'ScramblePad DS47L SPX', bands: ['125'], ecosystem: 'identiv', osdp: 'no', sources: ['hirsch'],
+      support: {
+        prox_hid: { s: 'config', n: 'DS47L-SPX models.' },
+        prox_indala: { s: 'config', n: 'DS47L-SPX-I models.' }
+      } },
+
+    // ---------------- Kantech ----------------
+    { id: 'kantech-ioprox-reader', name: 'Kantech ioProx reader (125 kHz)', group: 'Kantech', examples: 'P225XSF, P325XSF, P225KPXSF, P325KPXSF, P600',
+      aliases: 'ioProx XSF W26 P225 P325 P600 Johnson Controls Tyco', bands: ['125'], ecosystem: 'kantech', osdp: 'verify', sources: ['kantech'],
+      support: {
+        prox_kantech: { s: 'yes', n: 'XSF output works only with Kantech EntraPass systems; W26 models output 26-bit Wiegand.' },
+        prox_hid: { s: 'verify', n: 'Not confirmed. ioProx uses its own 125 kHz modulation.' }
+      } },
+    { id: 'kantech-iosmart', group: 'Kantech', ecosystem: 'kantech', sources: ['kantech'],
+      aliases: 'ioSmart KT-MUL KT-SG Johnson Controls Tyco',
+      support: {
+        kantech_iosmart: { s: 'yes', n: 'Encrypted read with Kantech AES-128 keys.' },
+        'mifare_classic|mifare_plus|desfire_ev1': { s: 'csn', n: 'Kantech lists third-party MIFARE and DESFire cards as serial number reads.' },
+        desfire: { s: 'verify', n: 'DESFire EV2 / EV3 support not confirmed.' }
+      },
+      variants: [
+        { id: 'kantech-iosmart-sc', name: 'Kantech ioSmart reader (13.56 MHz only)', examples: 'KT-MUL-SC, KT-SG-SC', aliases: 'SC', bands: ['hf'], osdp: 'verify' },
+        { id: 'kantech-iosmart-mt', name: 'Kantech ioSmart multi-technology reader (with 125 kHz)', examples: 'KT-MUL-MT, KT-SG-MT, KT-SG-MT-KP', aliases: 'MT KP', bands: ['125', 'hf'], osdp: 'verify',
+          support: { prox_kantech: { s: 'yes' }, prox_hid: { s: 'yes', n: 'Common formats such as 26-bit and Corporate 1000.' } } },
+        { id: 'kantech-iosmart-gen2', name: 'Kantech ioSmart second generation (Bluetooth, OSDP)', examples: 'KT-MUL-MT2, KT-SG-MT2, KT-SG-MT-KP2, KT-MUL-SC2', aliases: 'MT2 SC2 KP2 SmartTap', bands: ['125', 'hf', 'ble'], osdp: 'yes',
+          support: {
+            mobile_kantech: { s: 'yes' },
+            prox_kantech: { s: 'config', n: 'MT2 models only.' },
+            prox_hid: { s: 'config', n: 'MT2 models only, common formats.' }
+          } }
+      ] },
+
     // ---------------- Generic ----------------
     { id: 'other-prox-reader', name: 'Other-brand 125 kHz proximity reader', group: 'Other', examples: 'Single-technology EM, Indala, or AWID readers',
       bands: ['125'], ecosystem: null, osdp: 'verify', sources: [], support: {} },
@@ -618,6 +680,8 @@
     brivo: { label: 'Brivo Smart Readers and Unified Credential datasheets.', url: 'https://resources.brivo.com' },
     lenels2: { label: 'LenelS2 BlueDiamond brochure (May 2025) and datasheet.', url: 'https://www.lenels2.com' },
     identiv: { label: 'Identiv uTrust TS reader datasheet and ordering guide.', url: 'https://www.identiv.com' },
+    hirsch: { label: 'Hirsch (Identiv) TS ScramblePad, ScramblePad SC, ScrambleFactor, and DIGI*TRAC reader family datasheets.', url: 'https://www.hirschsecure.com' },
+    kantech: { label: 'Kantech ioProx and ioSmart product guide (2018) and ioSmart second-generation datasheets.', url: 'https://www.kantech.com' },
     paxton: { label: 'Paxton reader product pages and datasheets.', url: 'https://www.paxton-access.com' },
     elatec: { label: 'ELATEC TWN4 Secustos reader series.', url: 'https://www.elatec-rfid.com/en-us/product-detail/twn4-secustos-reader-series' },
     leaf: { label: 'LEAF Community and LEAF Universal specifications.', url: 'https://www.leaf-community.com' },
