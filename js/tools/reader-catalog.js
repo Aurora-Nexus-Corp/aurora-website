@@ -2870,7 +2870,7 @@
     "colors": [
       "black"
     ],
-    "ledNote": "Multi-color light. Position not confirmed.",
+    "ledNote": "Can show a constant white locator light; amber means card plus PIN is required. Layout not confirmed.",
     "markings": [
       "Paxton"
     ],
@@ -2940,7 +2940,7 @@
       "white"
     ],
     "led": "three",
-    "ledNote": "Three small lights: red, amber, and green.",
+    "ledNote": "Three small lights (red, amber, and green), all lit at idle. A single green or red light shows the result of a read.",
     "markings": [
       "Paxton"
     ],
@@ -2966,7 +2966,7 @@
     "maker": "Paxton",
     "family": "net2",
     "name": "Paxton Net2 P50",
-    "models": "P50",
+    "models": "P50, P50 MIFARE (353-467)",
     "shape": "wall",
     "size": "3.9 x 2.0 in",
     "colors": [
@@ -2974,7 +2974,7 @@
       "white"
     ],
     "led": "three",
-    "ledNote": "Three small lights: red, amber, and green.",
+    "ledNote": "Three small lights (red, amber, and green), all lit at idle. A single green or red light shows the result of a read.",
     "markings": [
       "Paxton"
     ],
@@ -3007,7 +3007,7 @@
       "white"
     ],
     "led": "three",
-    "ledNote": "Three small lights: red, amber, and green.",
+    "ledNote": "Three small lights (red, amber, and green), all lit at idle. A single green or red light shows the result of a read.",
     "markings": [
       "Paxton"
     ],
@@ -3431,6 +3431,259 @@
     "summary": "The second-generation single-gang ioSmart reader, with Bluetooth and OSDP. KP2 models add a keypad.",
     "recognize": [
       "Part numbers end in 2 (such as KT-SG-MT2)."
+    ]
+  },
+  {
+    "id": "hirsch-ts-scramblepad",
+    "maker": "Hirsch (Identiv)",
+    "family": "hirsch",
+    "name": "Hirsch TS ScramblePad",
+    "models": "8332, 8352",
+    "aliases": "Identiv uTrust",
+    "shape": "wall",
+    "size": "5.75 x 4.5 in face",
+    "colors": [
+      "black"
+    ],
+    "led": "single",
+    "ledNote": "One multi-color status light. The keypad digits light up.",
+    "markings": [
+      "Hirsch",
+      "ScramblePad"
+    ],
+    "features": [
+      "keypad"
+    ],
+    "compat": [
+      {
+        "id": "hirsch-ts-scramblepad-hflf",
+        "label": "HF/LF models (8332, 8336)"
+      },
+      {
+        "id": "hirsch-ts-scramblepad-hf",
+        "label": "HF-only models (8352, 8356)"
+      }
+    ],
+    "sources": [
+      "https://files.identiv.com/products/physical-access/readers/scramblepad-readers/Identiv_Hirsch-TS-ScramblePad-Readers_DataSheet.pdf",
+      "https://go.hirschsecure.com/hubfs/PACs/datasheet/Hirsch-TS-ScramblePad-Readers-Data-Sheet.pdf",
+      "https://www.wcsecurity.com/store/products/hirsch-8332abt0000/",
+      "https://www.wcsecurity.com/store/products/hirsch-8332abtr000/"
+    ],
+    "summary": "A card reader and scrambling keypad, common in government and high-security sites. Reads PIV and CAC cards; HF/LF models also read 125 kHz.",
+    "recognize": [
+      "A keypad whose digits are shown on the keys themselves. Digits appear on the keys in random positions each time, so people nearby cannot learn a PIN from finger positions or key wear.",
+      "Black, larger than a light switch plate.",
+      "Part numbers start with 8332 (HF/LF) or 8352 (HF only). Models ending R000 or F000 support OSDP."
+    ]
+  },
+  {
+    "id": "hirsch-ts-scramblepad-sc",
+    "maker": "Hirsch (Identiv)",
+    "family": "hirsch",
+    "name": "Hirsch TS ScramblePad SC",
+    "models": "8336, 8356",
+    "aliases": "Identiv uTrust",
+    "shape": "wall",
+    "size": "5.0 x 3.5 x 2.75 in",
+    "colors": [
+      "black"
+    ],
+    "led": "single",
+    "ledNote": "One multi-color status light. The keypad digits light up.",
+    "markings": [
+      "Hirsch",
+      "ScramblePad"
+    ],
+    "features": [
+      "keypad"
+    ],
+    "compat": [
+      {
+        "id": "hirsch-ts-scramblepad-hflf",
+        "label": "HF/LF models (8332, 8336)"
+      },
+      {
+        "id": "hirsch-ts-scramblepad-hf",
+        "label": "HF-only models (8352, 8356)"
+      }
+    ],
+    "sources": [
+      "https://files.identiv.com/products/physical-access/readers/scramblepad-readers/Hirsch-TS-ScramblePad-SC-datasheet.pdf",
+      "https://identivdocs.atlassian.net/wiki/spaces/HBI/pages/84936039/8336+uTrust+Touch+Secure+ScramblePad+SC+Reader"
+    ],
+    "summary": "The TS ScramblePad with a slot for contact smart cards, used where PIV cards are inserted rather than tapped.",
+    "recognize": [
+      "A scrambling keypad with a card slot.",
+      "Black, and deeper than most readers, about 2.75 inches."
+    ]
+  },
+  {
+    "id": "hirsch-scramblefactor-sf1",
+    "maker": "Hirsch (Identiv)",
+    "family": "hirsch",
+    "name": "Hirsch ScrambleFactor SF.1",
+    "models": "8400, 8410",
+    "aliases": "Identiv",
+    "shape": "wall",
+    "size": "6.1 x 4.5 in",
+    "ledNote": "Not confirmed.",
+    "markings": [
+      "Hirsch",
+      "ScrambleFactor"
+    ],
+    "features": [
+      "touchscreen",
+      "keypad"
+    ],
+    "compat": [
+      {
+        "id": "hirsch-scramblefactor",
+        "label": "ScrambleFactor"
+      }
+    ],
+    "sources": [
+      "https://go.hirschsecure.com/hubfs/44142801/PACs/datasheet/ScrambleFactor_Data_Sheet.pdf",
+      "https://www.guardall.com.ph/products/hirsch-scramble-factor-high-assurance-biometrics-and-multi-factor-authentication-reader/",
+      "https://www.biometricupdate.com/202403/identiv-launches-biometric-mfa-reader-for-federal-government-access-control"
+    ],
+    "summary": "A reader with a 4.3 inch touchscreen showing a scrambling keypad, built for federal multi-factor use. Launched in 2024.",
+    "recognize": [
+      "A large touchscreen on the face. Digits appear on the keys in random positions each time, so people nearby cannot learn a PIN from finger positions or key wear."
+    ]
+  },
+  {
+    "id": "hirsch-scramblefactor-sf3",
+    "maker": "Hirsch (Identiv)",
+    "family": "hirsch",
+    "name": "Hirsch ScrambleFactor SF.3",
+    "models": "8403, 8413",
+    "aliases": "Identiv",
+    "shape": "wall",
+    "size": "6.1 x 4.5 in",
+    "ledNote": "Not confirmed.",
+    "markings": [
+      "Hirsch",
+      "ScrambleFactor"
+    ],
+    "features": [
+      "touchscreen",
+      "keypad",
+      "fingerprint"
+    ],
+    "compat": [
+      {
+        "id": "hirsch-scramblefactor",
+        "label": "ScrambleFactor"
+      }
+    ],
+    "sources": [
+      "https://go.hirschsecure.com/hubfs/44142801/PACs/datasheet/ScrambleFactor_Data_Sheet.pdf",
+      "https://www.guardall.com.ph/products/hirsch-scramble-factor-high-assurance-biometrics-and-multi-factor-authentication-reader/",
+      "https://www.biometricupdate.com/202403/identiv-launches-biometric-mfa-reader-for-federal-government-access-control"
+    ],
+    "summary": "The ScrambleFactor with a fingerprint sensor and a contact card slot, for three-factor entry.",
+    "recognize": [
+      "A touchscreen plus a fingerprint sensor."
+    ]
+  },
+  {
+    "id": "hirsch-scrambleprox",
+    "maker": "Hirsch (Identiv)",
+    "family": "hirsch",
+    "name": "Hirsch ScrambleProx (legacy)",
+    "models": "DS47L-SPX, DS47L-SPX-I",
+    "shape": "wall",
+    "size": "4.5 x 3.5 in",
+    "colors": [
+      "black"
+    ],
+    "ledNote": "Four status lights (red, green, and two yellow), and digits shown on the keys.",
+    "markings": [
+      "Hirsch",
+      "ScramblePad"
+    ],
+    "features": [
+      "keypad"
+    ],
+    "compat": [
+      {
+        "id": "hirsch-scrambleprox",
+        "label": "ScrambleProx"
+      }
+    ],
+    "sources": [
+      "https://sourcesecurity.com/hirsch-ds47l-spx-technical-details.html",
+      "https://www.securityinformed.com/datasheets/hirsch-electronics-scramblepad/co-827-ga/ScramblePad Prox.pdf",
+      "https://www.wcsecurity.com/store/products/hirsch-ds47l-spx-ts/",
+      "https://go.hirschsecure.com/hubfs/44142801/PACs/datasheet/Hirsch_ScramblePad_Reader_Family_DIGI-TRAC_DS.pdf"
+    ],
+    "summary": "The older ScramblePad with a built-in 125 kHz proximity reader (HID Prox or Indala). It uses Hirsch wiring, not OSDP.",
+    "recognize": [
+      "A black keypad with lit digits on the keys. Digits appear on the keys in random positions each time, so people nearby cannot learn a PIN from finger positions or key wear.",
+      "Part numbers start with DS47L."
+    ]
+  },
+  {
+    "id": "paxton10-vandal-reader",
+    "maker": "Paxton",
+    "family": "paxton10",
+    "name": "Paxton10 vandal resistant reader",
+    "models": "010-254",
+    "shape": "mullion",
+    "size": "4.2 x 2.3 in",
+    "colors": [
+      "black"
+    ],
+    "ledNote": "Not confirmed.",
+    "markings": [
+      "Paxton"
+    ],
+    "features": [],
+    "compat": [
+      {
+        "id": "paxton10-reader",
+        "label": "Paxton10"
+      }
+    ],
+    "sources": [
+      "https://www.paxton-access.com/wp-content/uploads/2019/10/DS0023.pdf",
+      "https://shop.imlss.com/item_view/item/431900",
+      "https://adiglobaldistribution.us/Product/GA-010254US",
+      "https://www.securityinformed.com/paxton-access-010-254-access-control-reader-technical-details.html"
+    ],
+    "summary": "A heavier, impact-rated Paxton10 reader for exposed locations.",
+    "recognize": [
+      "Black and heavier than the slimline reader, about 500 g."
+    ]
+  },
+  {
+    "id": "paxton-net2-kp50",
+    "maker": "Paxton",
+    "family": "net2",
+    "name": "Paxton Net2 KP50",
+    "models": "355-110",
+    "shape": "wall",
+    "size": "3.9 x 2.0 in",
+    "ledNote": "Not confirmed.",
+    "markings": [
+      "Paxton"
+    ],
+    "features": [
+      "keypad"
+    ],
+    "compat": [
+      {
+        "id": "paxton-net2-reader",
+        "label": "Net2"
+      }
+    ],
+    "sources": [
+      "https://sourcesecurity.com/datasheets/paxton-access-355-110/co-1283-ga/Proximity KP series keypads.pdf"
+    ],
+    "summary": "A mid-size Net2 proximity reader with a keypad.",
+    "recognize": [
+      "Same size as the P50, with a keypad."
     ]
   }
 ];

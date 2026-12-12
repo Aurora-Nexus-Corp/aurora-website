@@ -56,6 +56,7 @@
     leaf_universal: { name: 'LEAF Universal', band: 'hf', risk: 'low' },
     leaf_enterprise: { name: 'LEAF Enterprise (custom keys)', band: 'hf', risk: 'low', keyed: true },
     leaf_verified: { name: 'LEAF Verified (public key)', band: 'hf', risk: 'low' },
+    piv: { name: 'PIV, PIV-I, and CAC (FIPS 201)', band: 'hf', risk: 'low' },
     pkoc_nfc: { name: 'PKOC over NFC', band: 'hf', risk: 'low' },
     pkoc_ble: { name: 'PKOC over Bluetooth', band: 'ble', risk: 'low' },
     aliro: { name: 'Aliro', band: 'hf', risk: 'low' },
@@ -156,6 +157,8 @@
       notes: 'LEAF credential on MIFARE DUOX using P-256 public key cryptography. Newer than Universal and Enterprise, with narrower reader support today.' },
 
     // Open standards
+    { id: 'piv-card', name: 'PIV, PIV-I, or CAC card (FIPS 201)', group: 'Open standards', techs: ['piv'], aliases: 'government federal TWIC CIV FICAM common access card',
+      notes: 'US government smart card. Secure when the reader and system authenticate the card with its certificates; systems that read only the card number (CHUID) can be fooled by a copy.' },
     { id: 'pkoc-card', name: 'PKOC card', group: 'Open standards', techs: ['pkoc_nfc'], aliases: 'PSIA Public Key Open Credential',
       notes: 'PSIA open standard. The card holds a P-256 private key in a secure element and proves possession by signing a reader challenge, so there is no shared secret to steal. Royalty-free.' },
     { id: 'pkoc-mobile', name: 'PKOC mobile credential', group: 'Open standards', techs: ['pkoc_ble', 'pkoc_nfc'], aliases: 'PSIA Public Key Open Credential phone',
@@ -546,6 +549,31 @@
         aliro: { s: 'verify', n: 'Listed by ELATEC; confirm certification status.' }
       } },
 
+    // ---------------- Hirsch (Identiv) ----------------
+    { id: 'hirsch-ts-scramblepad', group: 'Hirsch (Identiv)', ecosystem: 'identiv', sources: ['hirsch'],
+      aliases: 'Hirsch ScramblePad TS uTrust 8332 8352 8336 8356 Velocity DIGI*TRAC Mx',
+      support: {
+        piv: { s: 'yes', n: 'On the GSA FIPS 201 approved list. Full certificate checks require Hirsch controllers and the FICAM models.' },
+        'mifare_classic|desfire_ev1|desfire': { s: 'config', n: 'Listed by Hirsch. Confirm whether the reader reads a secured application or only the serial number.' }
+      },
+      variants: [
+        { id: 'hirsch-ts-scramblepad-hflf', name: 'Hirsch TS ScramblePad (13.56 MHz + 125 kHz)', examples: '8332, 8336 (with contact slot)', aliases: '8332 8336 HF/LF', bands: ['125', 'hf'], osdp: 'config',
+          support: { 'prox_hid|prox_indala|prox_casi|prox_awid': { s: 'yes', n: '125 kHz formats listed for HF/LF models.' } } },
+        { id: 'hirsch-ts-scramblepad-hf', name: 'Hirsch TS ScramblePad (13.56 MHz only)', examples: '8352, 8356 (with contact slot)', aliases: '8352 8356 HF', bands: ['hf'], osdp: 'config' }
+      ] },
+    { id: 'hirsch-scramblefactor', name: 'Hirsch ScrambleFactor', group: 'Hirsch (Identiv)', examples: 'SF.1 (8400, 8410), SF.3 with fingerprint (8403, 8413)',
+      aliases: 'ScrambleFactor SF.1 SF.3 touchscreen biometric', bands: ['125', 'hf'], ecosystem: 'identiv', osdp: 'verify', sources: ['hirsch'],
+      support: {
+        piv: { s: 'yes', n: 'Built for federal high-assurance and multi-factor use.' },
+        'prox_hid|prox_indala|prox_casi|prox_awid': { s: 'config', n: 'HF/LF models (8410, 8413) only.' }
+      } },
+    { id: 'hirsch-scrambleprox', name: 'Hirsch ScrambleProx (legacy)', group: 'Hirsch (Identiv)', examples: 'DS47L-SPX, DS47L-SPX-I',
+      aliases: 'ScramblePad DS47L SPX', bands: ['125'], ecosystem: 'identiv', osdp: 'no', sources: ['hirsch'],
+      support: {
+        prox_hid: { s: 'config', n: 'DS47L-SPX models.' },
+        prox_indala: { s: 'config', n: 'DS47L-SPX-I models.' }
+      } },
+
     // ---------------- Kantech ----------------
     { id: 'kantech-ioprox-reader', name: 'Kantech ioProx reader (125 kHz)', group: 'Kantech', examples: 'P225XSF, P325XSF, P225KPXSF, P325KPXSF, P600',
       aliases: 'ioProx XSF W26 P225 P325 P600 Johnson Controls Tyco', bands: ['125'], ecosystem: 'kantech', osdp: 'verify', sources: ['kantech'],
@@ -652,6 +680,7 @@
     brivo: { label: 'Brivo Smart Readers and Unified Credential datasheets.', url: 'https://resources.brivo.com' },
     lenels2: { label: 'LenelS2 BlueDiamond brochure (May 2025) and datasheet.', url: 'https://www.lenels2.com' },
     identiv: { label: 'Identiv uTrust TS reader datasheet and ordering guide.', url: 'https://www.identiv.com' },
+    hirsch: { label: 'Hirsch (Identiv) TS ScramblePad, ScramblePad SC, ScrambleFactor, and DIGI*TRAC reader family datasheets.', url: 'https://www.hirschsecure.com' },
     kantech: { label: 'Kantech ioProx and ioSmart product guide (2018) and ioSmart second-generation datasheets.', url: 'https://www.kantech.com' },
     paxton: { label: 'Paxton reader product pages and datasheets.', url: 'https://www.paxton-access.com' },
     elatec: { label: 'ELATEC TWN4 Secustos reader series.', url: 'https://www.elatec-rfid.com/en-us/product-detail/twn4-secustos-reader-series' },

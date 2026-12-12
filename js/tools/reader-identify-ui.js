@@ -294,7 +294,7 @@
   }
 
   var ALERT = { error: 'an-alert--error', warning: 'an-alert--warning', success: 'an-alert--success', info: 'an-alert--info' };
-  var OSDP_TEXT = { yes: 'Supports OSDP.', config: 'Supports OSDP on some models or when configured.', verify: 'OSDP support not confirmed. Check the datasheet.', no: 'Wiegand only.' };
+  var OSDP_TEXT = { yes: 'Supports OSDP.', config: 'Supports OSDP on some models or when configured.', verify: 'OSDP support not confirmed. Check the datasheet.', no: 'Does not support OSDP.' };
 
   function labelFor(list, id) { var x = byId(list, id); return x ? x.label : id; }
 
