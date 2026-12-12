@@ -40,7 +40,7 @@ Serve the site over HTTP rather than opening files directly, so relative paths, 
 - `credential-compatibility.html` - unlisted credential and reader compatibility checker and migration planner (prototype).
 - `css/styles.css` - site layout layer. `css/learn.css` - learn pages. `css/tools.css` - prototype tools.
 - `js/main.js` - shared behavior: mobile navigation, header, contact form submission.
-- `js/tools/reader-catalog.js` - physical reader models for the identification tool (appearance fields only where sourced; missing means not confirmed). `js/tools/reader-art.js` - draws readers from catalog attributes. `js/tools/reader-identify-ui.js` - filter and detail page UI.
+- `js/tools/reader-catalog.js` - physical reader models for the identification tool (appearance fields only where sourced; missing means not confirmed; `oem` records the real manufacturer of rebranded readers, only with a cited source). `js/tools/reader-art.js` - draws readers from catalog attributes. `js/tools/reader-identify-ui.js` - filter and detail page UI.
 - `js/tools/credential-data.js` - compatibility data (technology level only). `js/tools/credential-compat.js` - pure logic, runs in the browser and in Node. `js/tools/credential-tool-ui.js` - DOM and UI for the tool.
 - `tests/credential-compat.test.js` - data integrity and logic tests for the compatibility tool. `tests/reader-catalog.test.js` - integrity tests for the reader catalog.
 - `vendor/aurora/` - compiled design system CSS and JS. Do not edit by hand.

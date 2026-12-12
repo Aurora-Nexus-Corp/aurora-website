@@ -142,11 +142,18 @@
     groups.appendChild(toggleGroup('feature', 'Anything else on the front?', FEATURES, null));
 
     // Quick words drawn from the catalog's printed markings.
+    // The most common words show first; the rest sit behind a toggle.
     var words = {};
-    READERS.forEach(function (r) { (r.markings || []).forEach(function (m) { words[m] = true; }); });
-    Object.keys(words).sort(function (a, b) { return a.localeCompare(b); }).forEach(function (w) {
+    READERS.forEach(function (r) { (r.markings || []).forEach(function (m) { words[m] = (words[m] || 0) + 1; }); });
+    var TOP = 12;
+    var top = Object.keys(words).sort(function (a, b) { return words[b] - words[a] || a.localeCompare(b); }).slice(0, TOP);
+    var ordered = top.slice().sort(function (a, b) { return a.localeCompare(b); })
+      .concat(Object.keys(words).filter(function (w) { return top.indexOf(w) === -1; }).sort(function (a, b) { return a.localeCompare(b); }));
+    var extra = [];
+    ordered.forEach(function (w, i) {
       var b = el('button', 'an-badge an-badge--outline ri-word', w);
       b.type = 'button';
+      if (i >= TOP) { b.hidden = true; extra.push(b); }
       b.addEventListener('click', function () {
         qInput.value = w;
         state.q = w;
@@ -154,6 +161,18 @@
       });
       wordsEl.appendChild(b);
     });
+    if (extra.length) {
+      var more = el('button', 'an-btn an-btn--ghost an-btn--sm ri-more', 'Show all ' + ordered.length);
+      more.type = 'button';
+      more.setAttribute('aria-expanded', 'false');
+      more.addEventListener('click', function () {
+        var open = more.getAttribute('aria-expanded') !== 'true';
+        extra.forEach(function (x) { x.hidden = !open; });
+        more.setAttribute('aria-expanded', open ? 'true' : 'false');
+        more.textContent = open ? 'Show fewer' : 'Show all ' + ordered.length;
+      });
+      wordsEl.appendChild(more);
+    }
 
     qInput.value = state.q;
     qInput.addEventListener('input', function () { state.q = qInput.value; update(); });
@@ -295,6 +314,7 @@
   }
 
   var ALERT = { error: 'an-alert--error', warning: 'an-alert--warning', success: 'an-alert--success', info: 'an-alert--info' };
+  var GENERIC = { 'open-smart-reader': '13.56 MHz smart card readers', 'other-prox-reader': '125 kHz proximity readers' };
   var OSDP_TEXT = { yes: 'Supports OSDP.', config: 'Supports OSDP on some models or when configured.', verify: 'OSDP support not confirmed. Check the datasheet.', no: 'Does not support OSDP.' };
 
   function labelFor(list, id) { var x = byId(list, id); return x ? x.label : id; }
@@ -398,6 +418,13 @@
       root.appendChild(ul);
     }
 
+    if (r.reads && r.reads.length) {
+      root.appendChild(el('h2', null, 'What the manufacturer lists'));
+      var rl = el('ul');
+      r.reads.forEach(function (t) { rl.appendChild(el('li', null, t)); });
+      root.appendChild(rl);
+    }
+
     var configs = (r.compat || []).map(function (c) {
       var cr = data && byId(data.readers, c.id);
       return cr ? { cfg: c, reader: cr } : null;
@@ -416,6 +443,9 @@
         } else {
           box = el('details', 'rd-config');
           box.appendChild(el('summary', null, item.cfg.label || item.reader.name));
+        }
+        if (GENERIC[item.reader.id]) {
+          box.appendChild(el('p', 'rd-note', 'We do not have model-specific compatibility data for this reader yet. This is general guidance for ' + GENERIC[item.reader.id] + '. Confirm the details against the manufacturer\'s datasheet.'));
         }
         var rows = readList(item.reader);
         var v = verdict(rows);

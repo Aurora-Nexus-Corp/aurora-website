@@ -41,10 +41,10 @@ test('appearance values come from the filter vocabularies', function () {
     if (r.status) assert.ok(STATUS.indexOf(r.status) !== -1, r.id + ' status ' + r.status);
   });
 });
-test('every reader links to at least one compatibility configuration that exists', function () {
+test('every reader links to compatibility configurations that exist, or lists what it reads', function () {
   catalog.readers.forEach(function (r) {
-    assert.ok(r.compat && r.compat.length, r.id + ' has no compat');
-    r.compat.forEach(function (c) { assert.ok(readerIds.indexOf(c.id) !== -1, r.id + ' -> unknown ' + c.id); });
+    assert.ok((r.compat && r.compat.length) || (r.reads && r.reads.length), r.id + ' has no compat and no reads');
+    (r.compat || []).forEach(function (c) { assert.ok(readerIds.indexOf(c.id) !== -1, r.id + ' -> unknown ' + c.id); });
   });
 });
 test('links are https', function () {
