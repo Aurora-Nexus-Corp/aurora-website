@@ -3096,6 +3096,342 @@
     "sources": [
       "https://www.elatec-rfid.com/fileadmin/Documents/Data-Sheet/elatec-twn4-secustos-sg30-data-sheet-en.pdf"
     ]
+  },
+  {
+    "id": "kantech-ioprox-p225",
+    "maker": "Kantech",
+    "family": "kantech-ioprox",
+    "name": "Kantech ioProx P225",
+    "models": "P225XSF, P225W26",
+    "shape": "mullion",
+    "size": "4.5 x 1.75 in",
+    "colors": [
+      "black"
+    ],
+    "ledNote": "A two-color light that turns green on a good read. Position not confirmed.",
+    "markings": [
+      "Kantech",
+      "ioProx"
+    ],
+    "features": [],
+    "compat": [
+      {
+        "id": "kantech-ioprox-reader",
+        "label": "Kantech ioProx (125 kHz)"
+      }
+    ],
+    "sources": [
+      "https://www.securityinformed.com/kantech-p225xsf-technical-details.html",
+      "https://norbain.com/ioprox-reader-xsf-mullion-kantech-0251660",
+      "https://www.jmac.com/Kantech_KAN_P225XSF_p/KANTECH-P225XSF.htm",
+      "https://www.adiglobaldistribution.us/Product/KW-P225XSF"
+    ],
+    "summary": "Kantech's 125 kHz proximity mullion reader. ioProx cards are easy to copy.",
+    "recognize": [
+      "Black, about 4.5 inches tall.",
+      "XSF and W26 versions share the same housing; the part number tells you which."
+    ]
+  },
+  {
+    "id": "kantech-ioprox-p225kp",
+    "maker": "Kantech",
+    "family": "kantech-ioprox",
+    "name": "Kantech ioProx P225 keypad",
+    "models": "P225KPXSF, P225KPW26",
+    "shape": "mullion",
+    "size": "4.5 x 1.75 in",
+    "colors": [
+      "black"
+    ],
+    "ledNote": "A two-color light that turns green on a good read. Position not confirmed.",
+    "markings": [
+      "Kantech",
+      "ioProx"
+    ],
+    "features": [
+      "keypad"
+    ],
+    "compat": [
+      {
+        "id": "kantech-ioprox-reader",
+        "label": "Kantech ioProx (125 kHz)"
+      }
+    ],
+    "sources": [
+      "https://www.securityinformed.com/kantech-p225kpxsf-technical-details.html",
+      "https://www.adiglobaldistribution.us/Product/KW-P225KPXSF",
+      "https://www.jmac.com/Kantech_KAN_P225KPXSF_p/KANTECH-P225KPXSF.htm",
+      "https://cdn.adiglobaldistribution.us/pim/Original/10059/kantech-readers-comparison-chart_Manufacturer_Brochure.pdf"
+    ],
+    "summary": "The ioProx mullion reader with a keypad.",
+    "recognize": [
+      "A keypad in a narrow black housing the same size as the P225."
+    ]
+  },
+  {
+    "id": "kantech-ioprox-p325",
+    "maker": "Kantech",
+    "family": "kantech-ioprox",
+    "name": "Kantech ioProx P325",
+    "models": "P325XSF, P325W26",
+    "shape": "wall",
+    "size": "4.6 x 2.8 in",
+    "colors": [
+      "black"
+    ],
+    "ledNote": "A two-color light that turns green on a good read. Position not confirmed.",
+    "markings": [
+      "Kantech",
+      "ioProx"
+    ],
+    "features": [],
+    "compat": [
+      {
+        "id": "kantech-ioprox-reader",
+        "label": "Kantech ioProx (125 kHz)"
+      }
+    ],
+    "sources": [
+      "https://norbain.com/ioprox-reader-xsf-single-gang-kantech-0274470",
+      "https://www.securityinformed.com/kantech-p325xsf-technical-details.html",
+      "https://www.jmac.com/Kantech_P325XSF_p/KANTECH-P325XSF.htm",
+      "https://adiglobaldistribution.us/Product/KW-P325XSF"
+    ],
+    "summary": "Kantech's single-gang 125 kHz proximity reader.",
+    "recognize": [
+      "Black, switch-plate size."
+    ]
+  },
+  {
+    "id": "kantech-ioprox-p325kp",
+    "maker": "Kantech",
+    "family": "kantech-ioprox",
+    "name": "Kantech ioProx P325 keypad",
+    "models": "P325KPXSF, P325KPW26",
+    "shape": "wall",
+    "size": "4.6 x 2.8 in",
+    "ledNote": "A two-color light that turns green on a good read. Position not confirmed.",
+    "markings": [
+      "Kantech",
+      "ioProx"
+    ],
+    "features": [
+      "keypad"
+    ],
+    "compat": [
+      {
+        "id": "kantech-ioprox-reader",
+        "label": "Kantech ioProx (125 kHz)"
+      }
+    ],
+    "sources": [
+      "https://www.sourcesecurity.com/kantech-p325kpxsf-technical-details.html",
+      "https://www.adiglobaldistribution.us/product/KW-P325KPXSF",
+      "https://absupply.net/kantech-p325kpw26-single-gang-ioprox-26-bit-standard-proximity-reader-w-integrated-keypad-.aspx?ppt=3"
+    ],
+    "summary": "The single-gang ioProx reader with a keypad.",
+    "recognize": [
+      "Switch-plate size with a keypad."
+    ]
+  },
+  {
+    "id": "kantech-ioprox-p600",
+    "maker": "Kantech",
+    "family": "kantech-ioprox",
+    "name": "Kantech ioProx P600",
+    "models": "P600",
+    "shape": "large",
+    "size": "about 11 x 11 in",
+    "ledNote": "Not confirmed.",
+    "markings": [
+      "Kantech",
+      "ioProx"
+    ],
+    "features": [],
+    "compat": [
+      {
+        "id": "kantech-ioprox-reader",
+        "label": "Kantech ioProx (125 kHz)"
+      }
+    ],
+    "sources": [
+      "https://www.securityinformed.com/kantech-p600-technical-details.html",
+      "https://www.adiglobaldistribution.us/Product/KW-P600",
+      "https://cdn.adiglobaldistribution.us/pim/Original/10046/Upload_KW-P600_AssemblyInstructions.pdf",
+      "https://absupply.net/kantech-p600-ioprox-xsf-proximity-long-range-reader.aspx?ppt=3"
+    ],
+    "summary": "Kantech's long-range 125 kHz reader for gates and parking.",
+    "recognize": [
+      "A large square panel, about 11 inches on a side."
+    ]
+  },
+  {
+    "id": "kantech-iosmart-mullion",
+    "maker": "Kantech",
+    "family": "kantech-iosmart",
+    "name": "Kantech ioSmart mullion",
+    "models": "KT-MUL-SC, KT-MUL-MT",
+    "shape": "mullion",
+    "size": "4.6 x 1.8 in",
+    "led": "bar",
+    "ledNote": "An LED status bar that can show red, green, yellow, and blue. Position not confirmed.",
+    "markings": [
+      "Kantech",
+      "ioSmart"
+    ],
+    "features": [],
+    "compat": [
+      {
+        "id": "kantech-iosmart-sc",
+        "label": "ioSmart SC (13.56 MHz only)"
+      },
+      {
+        "id": "kantech-iosmart-mt",
+        "label": "ioSmart MT (adds 125 kHz)"
+      }
+    ],
+    "sources": [
+      "https://www.secpral.ro/catalog_online/Kantech_prod_guide_2018/files/basic-html/page29.html",
+      "https://www.secpral.ro/catalog_online/Kantech_prod_guide_2018/files/basic-html/page30.html",
+      "https://www.securityinformed.com/kantech-kt-mul-sc-access-control-reader-technical-details.html",
+      "https://www.securityinformed.com/kantech-kt-mul-mt-access-control-reader-technical-details.html"
+    ],
+    "summary": "Kantech's 13.56 MHz smart card mullion reader. It reads Kantech ioSmart cards securely and other MIFARE and DESFire cards by serial number only. MT models add 125 kHz.",
+    "recognize": [
+      "SC models read 13.56 MHz only; MT models add 125 kHz. The part number tells you which."
+    ]
+  },
+  {
+    "id": "kantech-iosmart-single-gang",
+    "maker": "Kantech",
+    "family": "kantech-iosmart",
+    "name": "Kantech ioSmart single gang",
+    "models": "KT-SG-SC, KT-SG-MT",
+    "shape": "wall",
+    "size": "4.6 x 2.8 in",
+    "led": "bar",
+    "ledNote": "An LED status bar that can show red, green, yellow, and blue. Position not confirmed.",
+    "markings": [
+      "Kantech",
+      "ioSmart"
+    ],
+    "features": [],
+    "compat": [
+      {
+        "id": "kantech-iosmart-sc",
+        "label": "ioSmart SC (13.56 MHz only)"
+      },
+      {
+        "id": "kantech-iosmart-mt",
+        "label": "ioSmart MT (adds 125 kHz)"
+      }
+    ],
+    "sources": [
+      "https://www.securityinformed.com/kantech-kt-sg-mt-access-control-reader-technical-details.html",
+      "https://www.sourcesecurity.com/kantech-kt-sg-sc-access-control-reader-technical-details.html",
+      "https://www.secpral.ro/catalog_online/Kantech_prod_guide_2018/files/basic-html/page30.html",
+      "https://www.fireandsafetyplus.com/product/kantech-kt-sg-mt-iosmart-multi-technology-smartcard-reader-1-gang/"
+    ],
+    "summary": "The single-gang ioSmart reader.",
+    "recognize": [
+      "Switch-plate size. SC or MT in the part number tells you whether it also reads 125 kHz."
+    ]
+  },
+  {
+    "id": "kantech-iosmart-keypad",
+    "maker": "Kantech",
+    "family": "kantech-iosmart",
+    "name": "Kantech ioSmart single gang keypad",
+    "models": "KT-SG-MT-KP",
+    "shape": "wall",
+    "size": "4.6 x 2.8 in",
+    "colors": [
+      "black"
+    ],
+    "led": "bar",
+    "ledNote": "An LED status bar that can show red, green, yellow, and blue. Position not confirmed.",
+    "markings": [
+      "Kantech",
+      "ioSmart"
+    ],
+    "features": [
+      "keypad"
+    ],
+    "compat": [
+      {
+        "id": "kantech-iosmart-mt",
+        "label": "ioSmart MT (adds 125 kHz)"
+      }
+    ],
+    "sources": [
+      "https://www.adiglobaldistribution.co.uk/Product/KT-SG-MT-KP",
+      "https://www.securityinformed.com/kantech-kt-sg-mt-kp-access-control-reader-technical-details.html",
+      "https://www.jmac.com/Kantech_KT_SG_MT_KP_p/kantech-kt-sg-mt-kp.htm"
+    ],
+    "summary": "The single-gang ioSmart multi-technology reader with a keypad.",
+    "recognize": [
+      "Black, switch-plate size, with a keypad."
+    ]
+  },
+  {
+    "id": "kantech-iosmart-gen2-mullion",
+    "maker": "Kantech",
+    "family": "kantech-iosmart",
+    "name": "Kantech ioSmart mullion, second generation",
+    "models": "KT-MUL-SC2, KT-MUL-MT2, KT-MUL-MT-KP2",
+    "shape": "mullion",
+    "ledNote": "Not confirmed.",
+    "markings": [
+      "Kantech",
+      "ioSmart"
+    ],
+    "features": [],
+    "compat": [
+      {
+        "id": "kantech-iosmart-gen2",
+        "label": "ioSmart second generation"
+      }
+    ],
+    "sources": [
+      "https://cdn.adiglobaldistribution.us/pim/Original/10137/KW-KTMULMT2_Product-Data-Sheet.pdf",
+      "https://www.securityinformed.com/kantech-kt-mul-mt2-access-control-reader-technical-details.html",
+      "https://www.securityinformed.com/kantech-kt-mul-sc2-access-control-reader-technical-details.html",
+      "https://www.securityinformed.com/kantech-kt-mul-mt-kp2-access-control-reader-technical-details.html"
+    ],
+    "summary": "The second-generation ioSmart mullion reader. Adds Bluetooth for Kantech mobile credentials and supports OSDP.",
+    "recognize": [
+      "Part numbers end in 2 (such as KT-MUL-MT2). KP2 models add a keypad."
+    ]
+  },
+  {
+    "id": "kantech-iosmart-gen2-single-gang",
+    "maker": "Kantech",
+    "family": "kantech-iosmart",
+    "name": "Kantech ioSmart single gang, second generation",
+    "models": "KT-SG-MT2, KT-SG-SC-KP2, KT-SG-MT-KP2",
+    "shape": "wall",
+    "ledNote": "Not confirmed.",
+    "markings": [
+      "Kantech",
+      "ioSmart"
+    ],
+    "features": [],
+    "compat": [
+      {
+        "id": "kantech-iosmart-gen2",
+        "label": "ioSmart second generation"
+      }
+    ],
+    "sources": [
+      "https://www.securityinformed.com/kantech-kt-sg-mt2-access-control-reader-technical-details.html",
+      "https://www.securityinformed.com/kantech-kt-sg-mt-kp2-access-control-reader-technical-details.html",
+      "https://cdn.adiglobaldistribution.us/pim/Original/10439/KW-SGMTKP2_Additional-Resources.pdf",
+      "https://www.adiglobaldistribution.us/Product/KW-SGMTKP2"
+    ],
+    "summary": "The second-generation single-gang ioSmart reader, with Bluetooth and OSDP. KP2 models add a keypad.",
+    "recognize": [
+      "Part numbers end in 2 (such as KT-SG-MT2)."
+    ]
   }
 ];
   var api = { version: '0.1.0', readers: readers };

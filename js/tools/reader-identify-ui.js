@@ -54,6 +54,8 @@
     'LenelS2': 'https://www.lenels2.com',
     'Identiv': 'https://www.identiv.com',
     'Paxton': 'https://www.paxton-access.com',
+    'Kantech': 'https://www.kantech.com',
+    'Hirsch (Identiv)': 'https://www.hirschsecure.com',
     'ELATEC': 'https://www.elatec-rfid.com'
   };
 
