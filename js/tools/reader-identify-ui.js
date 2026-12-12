@@ -184,7 +184,7 @@
         if (!state.feature.every(function (x) { return f.indexOf(x) !== -1; })) return false;
       }
       if (state.q.trim()) {
-        var hay = norm([r.name, r.maker, r.models, (r.markings || []).join(' '), r.aliases || ''].join(' '));
+        var hay = norm([r.name, r.maker, r.models, (r.markings || []).join(' '), r.aliases || '', oemText(r)].join(' '));
         hay = hay + ' ' + hay.replace(/ /g, '');
         var tokens = norm(state.q).split(' ').filter(Boolean);
         if (!tokens.every(function (t) { return hay.indexOf(t) !== -1; })) return false;
@@ -217,6 +217,7 @@
       body.appendChild(el('span', 'ri-card__maker', r.maker));
       body.appendChild(el('strong', 'ri-card__name', r.name));
       if (r.models) body.appendChild(el('span', 'ri-card__models', r.models));
+      if (r.oem && r.oem.madeBy) body.appendChild(el('span', 'ri-card__models', 'Made by ' + r.oem.madeBy));
       if (r.status === 'discontinued') body.appendChild(el('span', 'an-badge an-badge--muted an-badge--subtle an-badge--sm', 'Discontinued'));
       if (r.status === 'eol') body.appendChild(el('span', 'an-badge an-badge--warning an-badge--subtle an-badge--sm', 'End of life 2026'));
       a.appendChild(body);
@@ -298,6 +299,53 @@
 
   function labelFor(list, id) { var x = byId(list, id); return x ? x.label : id; }
 
+  // OEM: a reader sold under one brand but made by another company. The
+  // catalog records it on the rebranded reader (oem.madeBy, oem.madeById) and
+  // may list other brand names on the original (oem.soldAs).
+  function oemText(r) {
+    if (!r.oem) return '';
+    return [r.oem.madeBy || '', (r.oem.soldAs || []).join(' '), rebrandsOf(r).map(function (x) { return x.maker + ' ' + x.name; }).join(' ')].join(' ');
+  }
+  function rebrandsOf(r) {
+    return READERS.filter(function (x) { return x.oem && x.oem.madeById === r.id; });
+  }
+  function alsoSoldAs(r) {
+    var out = [];
+    rebrandsOf(r).forEach(function (x) { if (out.indexOf(x.name) === -1) out.push(x.name); });
+    ((r.oem && r.oem.soldAs) || []).forEach(function (n) { if (out.indexOf(n) === -1) out.push(n); });
+    return out;
+  }
+  function oemSection(root, r) {
+    var base = r.oem && r.oem.madeById ? byId(READERS, r.oem.madeById) : null;
+    var rebrands = rebrandsOf(r);
+    if (!(r.oem && (r.oem.madeBy || r.oem.note)) && !rebrands.length) return;
+    root.appendChild(el('h2', null, 'Who makes it'));
+    if (r.oem && r.oem.madeBy) {
+      root.appendChild(el('p', null, 'This reader carries the ' + r.maker + ' brand but is manufactured by ' + r.oem.madeBy + '. Readers built on the same hardware usually share the same card technologies and firmware family, so the ' + r.oem.madeBy + ' documentation is often the best reference for it.'));
+    }
+    if (r.oem && r.oem.note) root.appendChild(el('p', null, r.oem.note));
+    if (base) {
+      var p = el('p');
+      p.appendChild(document.createTextNode('Based on: '));
+      var a = el('a', null, base.name);
+      a.href = readerUrl(base);
+      p.appendChild(a);
+      root.appendChild(p);
+    }
+    if (rebrands.length) {
+      root.appendChild(el('p', null, 'Other companies sell this reader under their own brand:'));
+      var ul = el('ul');
+      rebrands.forEach(function (x) {
+        var li = el('li');
+        var a2 = el('a', null, x.name);
+        a2.href = readerUrl(x);
+        li.appendChild(a2);
+        ul.appendChild(li);
+      });
+      root.appendChild(ul);
+    }
+  }
+
   function initDetail(root) {
     var id = new URLSearchParams(window.location.search).get('id');
     var r = byId(READERS, id);
@@ -319,8 +367,11 @@
     var facts = el('div', 'rd-facts');
     var dl = el('dl', 'rd-dl');
     function fact(k, v) { if (!v) return; dl.appendChild(el('dt', null, k)); dl.appendChild(el('dd', null, v)); }
-    fact('Manufacturer', r.maker);
+    fact('Brand', r.maker);
+    fact('Made by', r.oem && r.oem.madeBy ? r.oem.madeBy : null);
     fact('Models', r.models);
+    var soldAs = alsoSoldAs(r);
+    fact('Also sold as', soldAs.length ? soldAs.join(', ') : null);
     fact('Status', r.status === 'discontinued' ? 'Discontinued. Still common in the field.' : r.status === 'eol' ? 'End of life December 31, 2026.' : null);
     fact('Shape', labelFor(SHAPES, r.shape) + (r.size ? ', ' + r.size : ''));
     fact('Colors', r.colors ? r.colors.map(function (c) { return { black: 'Black', gray: 'Gray', white: 'White', beige: 'Beige or cream', silver: 'Silver' }[c] || c; }).join(', ') : 'Not confirmed');
@@ -337,6 +388,8 @@
     }
     top.appendChild(facts);
     root.appendChild(top);
+
+    oemSection(root, r);
 
     if (r.recognize && r.recognize.length) {
       root.appendChild(el('h2', null, 'How to recognize it'));
@@ -433,7 +486,10 @@
       root.appendChild(sl);
     }
 
-    var similar = READERS.filter(function (x) { return x.id !== r.id && (x.family === r.family || (x.maker === r.maker && x.shape === r.shape)); }).slice(0, 4);
+    var related = function (x) { return (x.oem && x.oem.madeById === r.id) || (r.oem && r.oem.madeById === x.id); };
+    var similar = READERS.filter(function (x) { return x.id !== r.id && related(x); })
+      .concat(READERS.filter(function (x) { return x.id !== r.id && !related(x) && (x.family === r.family || (x.maker === r.maker && x.shape === r.shape)); }))
+      .slice(0, 4);
     if (similar.length) {
       root.appendChild(el('h2', null, 'Looks similar'));
       var grid = el('div', 'ri-results ri-results--compact');

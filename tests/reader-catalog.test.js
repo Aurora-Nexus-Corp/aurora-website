@@ -53,6 +53,19 @@ test('links are https', function () {
     (r.sources || []).forEach(function (s) { assert.ok(/^https:\/\//.test(s), r.id + ' source ' + s); });
   });
 });
+test('OEM records are well formed and sourced', function () {
+  var ids = catalog.readers.map(function (r) { return r.id; });
+  catalog.readers.forEach(function (r) {
+    if (!r.oem) return;
+    assert.ok(r.oem.madeBy || (r.oem.soldAs && r.oem.soldAs.length) || r.oem.note, r.id + ' empty oem');
+    if (r.oem.madeById) {
+      assert.ok(ids.indexOf(r.oem.madeById) !== -1, r.id + ' -> unknown madeById ' + r.oem.madeById);
+      assert.notStrictEqual(r.oem.madeById, r.id, r.id + ' made by itself');
+    }
+    if (r.oem.madeBy) assert.notStrictEqual(r.oem.madeBy, r.maker, r.id + ' madeBy equals brand');
+    assert.ok(r.sources && r.sources.length, r.id + ' OEM claim without sources');
+  });
+});
 test('every reader renders as an SVG drawing', function () {
   catalog.readers.forEach(function (r) {
     var svg = art.render(r);
