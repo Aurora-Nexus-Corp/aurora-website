@@ -20,7 +20,11 @@ cp ../aurora-nexus-design-system/dist/js/aurora.min.js vendor/aurora/aurora.min.
 
 ## Unlisted learning section
 
-`learn/` holds the credentials and readers guides (hub at `learn/index.html`). Like the tool below, every page carries `noindex, nofollow` and nothing in the site navigation links to it yet. Pages use `css/learn.css`; diagrams are inline SVG styled with design tokens so they follow light and dark mode. Asset paths are relative (`../`) because the pages sit one folder down.
+`learn/` is the Learn section. `learn/index.html` is the front door and lists topic areas; topics without content yet show as "Coming soon" cards. Section pages are `learn/access-control.html` and `learn/credentials-and-readers.html`; guide files stay flat in `learn/` so their URLs do not change when they move between sections.
+
+`learn/identify-your-reader.html` filters reader models by shape, color, light, features, and words, and `learn/reader.html?id=<id>` shows one model. Data is in `js/tools/reader-catalog.js`: appearance fields are set only where a source supported them, and a missing field counts as "not confirmed" (shown as a possible match, never excluded). Each model links to one or more reader configurations in `credential-data.js` for what it reads and its security verdict. Readers are drawn by `js/tools/reader-art.js`; add a `photo` path to an entry to show a photo instead.
+
+Like the tool below, every page carries `noindex, nofollow` and nothing in the site navigation links to it yet. Pages use `css/learn.css`; diagrams are inline SVG styled with design tokens so they follow light and dark mode. Asset paths are relative (`../`) because the pages sit one folder down.
 
 ## Unlisted tools (prototypes)
 
