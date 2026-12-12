@@ -1,0 +1,63 @@
+// Run with: node tests/reader-catalog.test.js
+'use strict';
+var assert = require('assert');
+var data = require('../js/tools/credential-data.js');
+var catalog = require('../js/tools/reader-catalog.js');
+var art = require('../js/tools/reader-art.js');
+
+var passed = 0;
+function test(name, fn) {
+  try { fn(); passed++; console.log('ok   ' + name); }
+  catch (e) { console.error('FAIL ' + name + '\n     ' + e.message); process.exitCode = 1; }
+}
+
+var SHAPES = ['mullion', 'wall', 'square', 'large'];
+var COLORS = ['black', 'gray', 'white', 'beige', 'silver'];
+var LIGHTS = ['bar', 'ring', 'dots', 'single', 'pair', 'three'];
+var FEATURES = ['keypad', 'fingerprint', 'touchscreen', 'camera', 'button', 'glass'];
+var STATUS = ['discontinued', 'eol'];
+var readerIds = data.readers.map(function (r) { return r.id; });
+
+test('reader ids are unique and URL-safe', function () {
+  var seen = {};
+  catalog.readers.forEach(function (r) {
+    assert.ok(/^[a-z0-9-]+$/.test(r.id), r.id);
+    assert.ok(!seen[r.id], 'duplicate ' + r.id);
+    seen[r.id] = true;
+  });
+});
+test('every reader has a name, maker, shape, and summary', function () {
+  catalog.readers.forEach(function (r) {
+    assert.ok(r.name && r.maker && r.summary, r.id);
+    assert.ok(SHAPES.indexOf(r.shape) !== -1, r.id + ' shape ' + r.shape);
+  });
+});
+test('appearance values come from the filter vocabularies', function () {
+  catalog.readers.forEach(function (r) {
+    (r.colors || []).forEach(function (c) { assert.ok(COLORS.indexOf(c) !== -1, r.id + ' color ' + c); });
+    if (r.led) assert.ok(LIGHTS.indexOf(r.led) !== -1, r.id + ' led ' + r.led);
+    (r.ledAlt || []).forEach(function (l) { assert.ok(LIGHTS.indexOf(l) !== -1, r.id + ' ledAlt ' + l); });
+    (r.features || []).forEach(function (f) { assert.ok(FEATURES.indexOf(f) !== -1, r.id + ' feature ' + f); });
+    if (r.status) assert.ok(STATUS.indexOf(r.status) !== -1, r.id + ' status ' + r.status);
+  });
+});
+test('every reader links to at least one compatibility configuration that exists', function () {
+  catalog.readers.forEach(function (r) {
+    assert.ok(r.compat && r.compat.length, r.id + ' has no compat');
+    r.compat.forEach(function (c) { assert.ok(readerIds.indexOf(c.id) !== -1, r.id + ' -> unknown ' + c.id); });
+  });
+});
+test('links are https', function () {
+  catalog.readers.forEach(function (r) {
+    if (r.url) assert.ok(/^https:\/\//.test(r.url), r.id + ' url');
+    (r.sources || []).forEach(function (s) { assert.ok(/^https:\/\//.test(s), r.id + ' source ' + s); });
+  });
+});
+test('every reader renders as an SVG drawing', function () {
+  catalog.readers.forEach(function (r) {
+    var svg = art.render(r);
+    assert.ok(/^<svg[\s\S]*<\/svg>$/.test(svg), r.id);
+  });
+});
+
+console.log('\n' + passed + ' passed' + (process.exitCode ? ', some FAILED' : ''));

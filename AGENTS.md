@@ -25,7 +25,7 @@ There is nothing to install and nothing to build. Run everything from the reposi
 | --- | --- |
 | Install | None required |
 | Run locally | `python3 -m http.server 8000 --bind 127.0.0.1` then open http://localhost:8000/ |
-| Test | `node tests/credential-compat.test.js` (exits non-zero on any failure) |
+| Test | `node tests/credential-compat.test.js` and `node tests/reader-catalog.test.js` (each exits non-zero on any failure) |
 | Syntax check JS | `for f in js/*.js js/tools/*.js tests/*.js; do node --check "$f"; done` |
 | Lint | None configured |
 | Type-check | None configured (plain JavaScript) |
@@ -36,19 +36,20 @@ Serve the site over HTTP rather than opening files directly, so relative paths, 
 ## Folder structure
 
 - `*.html` (root) - one file per page: `index.html`, product pages (`digital-security-planner.html`, `aurora-verify.html`, `nexus-erp.html`, `labs.html`, `beta-preview.html`), company pages (`about.html`, `contact.html`, `security.html`), and legal or policy pages (`privacy-policy.html`, `terms-of-service.html`, `beta-terms.html`, `subprocessors.html`, `workplace-policy.html`, `vaccine-policy.html`).
-- `learn/` - unlisted credentials and readers guides, hub at `learn/index.html`. Pages sit one folder down, so asset paths use `../`.
+- `learn/` - unlisted Learn section. `learn/index.html` is the front door (topic cards, planned topics shown as coming soon); `access-control.html` and `credentials-and-readers.html` are section pages; guides sit flat in the folder; `identify-your-reader.html` and `reader.html?id=` are the reader identification tool. Pages sit one folder down, so asset paths use `../`.
 - `credential-compatibility.html` - unlisted credential and reader compatibility checker and migration planner (prototype).
 - `css/styles.css` - site layout layer. `css/learn.css` - learn pages. `css/tools.css` - prototype tools.
 - `js/main.js` - shared behavior: mobile navigation, header, contact form submission.
+- `js/tools/reader-catalog.js` - physical reader models for the identification tool (appearance fields only where sourced; missing means not confirmed). `js/tools/reader-art.js` - draws readers from catalog attributes. `js/tools/reader-identify-ui.js` - filter and detail page UI.
 - `js/tools/credential-data.js` - compatibility data (technology level only). `js/tools/credential-compat.js` - pure logic, runs in the browser and in Node. `js/tools/credential-tool-ui.js` - DOM and UI for the tool.
-- `tests/credential-compat.test.js` - data integrity and logic tests for the compatibility tool.
+- `tests/credential-compat.test.js` - data integrity and logic tests for the compatibility tool. `tests/reader-catalog.test.js` - integrity tests for the reader catalog.
 - `vendor/aurora/` - compiled design system CSS and JS. Do not edit by hand.
 - `assets/brand/` - logos and icons. `assets/dsp/` - product screenshots and lockups.
 - `CNAME`, `.nojekyll`, `favicon.ico` - GitHub Pages configuration and site icon.
 
 ## Conventions and patterns
 
-- No templating: the header, navigation, footer, and the inline theme script in `<head>` are copied into every page. A change to any of them must be made in all 22 HTML files (root and `learn/`). Search with `grep -l` to find every copy.
+- No templating: the header, navigation, footer, and the inline theme script in `<head>` are copied into every page. A change to any of them must be made in all 27 HTML files (root and `learn/`). Search with `grep -l` to find every copy.
 - Use design system tokens only in CSS, such as `rgb(var(--color-*))`, `var(--spacing-*)`, and `var(--radius-*)`. Do not hard-code colors, spacing, or fonts. Reuse design system component classes (prefixed `an-`) before writing new ones.
 - Support light and dark mode. The theme is stored in `localStorage` under `aurora-theme`; inline SVG diagrams in `learn/` are styled with tokens so they follow the theme.
 - Keep pages accessible: semantic landmarks, labelled form fields, ARIA on interactive widgets, keyboard support (the existing comboboxes and mobile menu are the pattern to follow).
