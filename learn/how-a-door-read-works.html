@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Step by step from badge tap to door unlock: what the credential, reader, wiring, and controller each do, and where security breaks down.">
+  <title>How a door read works | Aurora Nexus</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/aurora-nexus-mark.svg">
+  <link rel="apple-touch-icon" href="../assets/brand/aurora-nexus-apple-touch-icon-180.png">
+  <script>
+    try {
+      var t = localStorage.getItem('aurora-theme');
+      if (t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.classList.add('dark');
+      } else if (t) {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../vendor/aurora/aurora.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/learn.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html" class="brand-logo">
+          <img src="../assets/brand/aurora-nexus-mark.svg" alt="" width="32" height="32" class="brand-mark-img">
+          <span>Aurora Nexus</span>
+        </a>
+
+        <div class="mobile-controls">
+          <button type="button" class="an-btn an-btn--ghost an-btn--icon an-btn--sm theme-toggle-btn" data-an-theme-toggle aria-label="Toggle color theme" title="Toggle light or dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          </button>
+          <button type="button" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-links">
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../digital-security-planner.html" class="nav-link">Digital Security Planner</a></li>
+          <li><a href="../labs.html" class="nav-link">Future concepts</a></li>
+          <li><a href="../about.html" class="nav-link">About</a></li>
+          <li class="nav-actions">
+            <button type="button" class="an-btn an-btn--ghost an-btn--icon an-btn--sm theme-toggle-btn" data-an-theme-toggle aria-label="Toggle color theme" title="Toggle light or dark theme">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+            </button>
+            <a href="https://app.auroranexus.ai" class="an-btn an-btn--outline an-btn--sm" target="_blank" rel="noopener noreferrer">Log in</a>
+            <a href="../contact.html?interest=digital-security-planner" class="an-btn an-btn--sm">Join the beta</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Learn &middot; Credentials and readers</span>
+        <h1>How a door read works</h1>
+        <p>What happens in the second between tapping a badge and hearing the lock release.</p>
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container learn-shell learn-prose">
+        <ol class="learn-crumbs" aria-label="Breadcrumb">
+          <li><a href="index.html">Credentials and readers</a></li>
+          <li aria-current="page">How a door read works</li>
+        </ol>
+
+        <div class="learn-summary">
+          <h2>In short</h2>
+          <ul>
+            <li>The reader powers the card with a radio field, and the two exchange data.</li>
+            <li>The reader turns what it read into a number and sends it down a wire to the controller.</li>
+            <li>The controller, not the reader, decides whether the door opens.</li>
+            <li>An attacker can target the card, the radio exchange, the wire, or the reader itself. Good systems protect all four.</li>
+          </ul>
+        </div>
+
+        <h2 id="steps">The five steps</h2>
+        <figure class="learn-figure">
+          <svg viewBox="0 0 760 300" role="img" aria-labelledby="read-dg-title read-dg-desc">
+            <title id="read-dg-title">The five steps of a door read</title>
+            <desc id="read-dg-desc">One: the reader energizes the credential. Two: the credential and reader exchange data, ideally after proving to each other they share a key. Three: the reader extracts the credential number. Four: the reader sends the number to the controller over Wiegand or OSDP. Five: the controller checks the access list and releases the lock.</desc>
+            <defs>
+              <marker id="read-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-arrow"/></marker>
+            </defs>
+            <g>
+              <circle cx="40" cy="40" r="18" class="dg-box dg-box--primary"/><text x="40" y="46" text-anchor="middle" class="dg-text">1</text>
+              <text x="72" y="36" class="dg-text">Power up</text>
+              <text x="72" y="56" class="dg-sub">The reader's radio field wakes the card. Most cards have no battery.</text>
+            </g>
+            <g>
+              <circle cx="40" cy="96" r="18" class="dg-box dg-box--primary"/><text x="40" y="102" text-anchor="middle" class="dg-text">2</text>
+              <text x="72" y="92" class="dg-text">Prove and exchange</text>
+              <text x="72" y="112" class="dg-sub">Smart credentials and reader prove they share a key, then exchange encrypted data.</text>
+            </g>
+            <g>
+              <circle cx="40" cy="152" r="18" class="dg-box dg-box--primary"/><text x="40" y="158" text-anchor="middle" class="dg-text">3</text>
+              <text x="72" y="148" class="dg-text">Extract the number</text>
+              <text x="72" y="168" class="dg-sub">The reader pulls out the credential number, such as facility code 12, card 4501.</text>
+            </g>
+            <g>
+              <circle cx="40" cy="208" r="18" class="dg-box dg-box--primary"/><text x="40" y="214" text-anchor="middle" class="dg-text">4</text>
+              <text x="72" y="204" class="dg-text">Send it down the wire</text>
+              <text x="72" y="224" class="dg-sub">Over Wiegand (unencrypted, one way) or OSDP (encrypted with Secure Channel).</text>
+            </g>
+            <g>
+              <circle cx="40" cy="264" r="18" class="dg-box dg-box--good"/><text x="40" y="270" text-anchor="middle" class="dg-text">5</text>
+              <text x="72" y="260" class="dg-text">Decide and unlock</text>
+              <text x="72" y="280" class="dg-sub">The controller checks the access list and schedule, logs the event, and releases the lock.</text>
+            </g>
+            <line x1="40" y1="60" x2="40" y2="76" class="dg-line"/>
+            <line x1="40" y1="116" x2="40" y2="132" class="dg-line"/>
+            <line x1="40" y1="172" x2="40" y2="188" class="dg-line"/>
+            <line x1="40" y1="228" x2="40" y2="244" class="dg-line"/>
+          </svg>
+          <figcaption>Steps 1 to 3 happen over radio between credential and reader. Step 4 is the wire. Step 5 happens in the controller.</figcaption>
+        </figure>
+
+        <h3>1. Power up</h3>
+        <p>Most access cards and fobs have no battery. The reader constantly emits a weak radio field, and when a card comes close, a coil antenna inside the card harvests enough energy from that field to run its chip. That is why cards only work within a few centimeters to a few inches of the reader. Phones are different: they have their own power and usually talk to the reader over Bluetooth or NFC.</p>
+
+        <h3>2. Prove and exchange</h3>
+        <p>This is the step that separates weak credentials from strong ones.</p>
+        <ul>
+          <li><strong>Older 125 kHz proximity cards skip it entirely.</strong> The card simply repeats a fixed number every time it is powered. Anything that can listen can record that number, and anything that can transmit it can pretend to be the card.</li>
+          <li><strong>Smart cards (13.56 MHz) can do a challenge and response.</strong> The reader and card each prove they know a shared secret key without ever sending the key itself, then encrypt the data they exchange. A copy of the card is useless without the key. See <a href="keys-and-keysets.html">keys and keysets</a>.</li>
+          <li><strong>Public key credentials (PKOC, Aliro, LEAF Verified) go further.</strong> The credential holds a private key that never leaves it, and the reader checks a signature using a public key that does not need to be kept secret. See <a href="open-credential-standards.html">PKOC, LEAF, and Aliro</a>.</li>
+        </ul>
+        <p>A common shortcut undermines all of this: some readers read only the card's serial number (often called CSN or UID), which every chip announces before any security happens. Cards with a changeable serial number are sold openly, so a serial-number-only system can be fooled even when the card itself is strong.</p>
+
+        <h3>3. Extract the number</h3>
+        <p>Whatever the technology, the reader ends up with a credential number, usually in a standard bit format such as the 26-bit format that carries a facility code and a card number. The controller only ever sees this number, which is why a card that has been copied looks identical to the real one.</p>
+
+        <h3>4. Send it down the wire</h3>
+        <p>Most installed readers still use <strong>Wiegand</strong>, a 1980s-era interface that sends the number unencrypted, in one direction, over a few wires. Anyone who can reach those wires, often just by removing the reader from the wall, can capture and replay badge numbers. <strong>OSDP</strong> replaces Wiegand with a two-way connection that supervises the reader and, with Secure Channel turned on, encrypts the traffic. See <a href="osdp.html">OSDP and Wiegand</a>.</p>
+
+        <h3>5. Decide and unlock</h3>
+        <p>The controller compares the number with the list of credentials allowed at that door at that time, logs the attempt, and if approved, energizes or de-energizes the lock. Keeping the decision in the controller (on the secure side of the door) rather than in the reader (on the public side) is a basic design principle: someone who pries the reader off the wall should not be able to open the door with it.</p>
+
+        <h2 id="attacks">Where attackers aim</h2>
+        <div class="an-table-wrap learn-table-wrap">
+          <table class="an-table an-table--compact learn-table">
+            <thead><tr><th scope="col">Target</th><th scope="col">Typical attack</th><th scope="col">What prevents it</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">The credential</th><td>Read a badge from a short distance and write a copy</td><td>Smart or public key credentials with keys only the site controls</td></tr>
+              <tr><th scope="row">Serial-number reads</th><td>Program a card with a matching serial number</td><td>Readers configured to read the secure data, not the serial number</td></tr>
+              <tr><th scope="row">The wire</th><td>Clip a small recorder onto the reader wiring to capture and replay numbers</td><td>OSDP with Secure Channel, tamper switches, protected cabling</td></tr>
+              <tr><th scope="row">The reader</th><td>Tamper with or replace the reader, or reconfigure it with a configuration card</td><td>Tamper monitoring, OSDP supervision, firmware updates, locked configuration</td></tr>
+              <tr><th scope="row">The people</th><td>Tailgating or borrowing a badge</td><td>Not a credential problem: turnstiles, policy, and video verification</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="ask">Questions to ask about any door</h2>
+        <ol>
+          <li>What credential technology are we issuing, and does it do real cryptographic authentication?</li>
+          <li>Are the readers reading the secure data, or only the serial number?</li>
+          <li>Who owns the keys, and could we buy credentials from more than one supplier?</li>
+          <li>Are the readers wired with Wiegand or OSDP, and is Secure Channel actually on?</li>
+          <li>Do old, weaker technologies stay enabled on the readers after a migration?</li>
+        </ol>
+        <p>The <a href="../credential-compatibility.html">compatibility checker</a> answers several of these for a specific card and reader.</p>
+
+        <nav class="learn-pager" aria-label="Guide navigation">
+          <a href="index.html"><span>Back to</span><strong>Credentials and readers</strong></a>
+          <a class="learn-pager__next" href="card-technologies.html"><span>Next</span><strong>Card technologies</strong></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="brand-logo">
+            <img src="../assets/brand/aurora-nexus-mark.svg" alt="" width="32" height="32" class="brand-mark-img">
+            <span>Aurora Nexus</span>
+          </a>
+          <p>Independent software engineering for electronic security and low-voltage integration firms.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../digital-security-planner.html">Digital Security Planner</a></li>
+            <li><a href="../labs.html">Future concepts &amp; labs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="../about.html">About us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../security.html">Security</a></li>
+            <li><a href="../privacy-policy.html">Privacy policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of service</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Connect</h2>
+          <ul>
+            <li><a href="mailto:info@auroranexus.ai">info@auroranexus.ai</a></li>
+            <li><a href="https://www.linkedin.com/company/auroranexuscorp/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aurora Nexus Corp. All rights reserved.</p>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/company/auroranexuscorp/" target="_blank" rel="noopener noreferrer" aria-label="Aurora Nexus on LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/aurora/aurora.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

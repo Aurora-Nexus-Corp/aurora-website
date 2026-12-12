@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Plain-language guides to access control credentials, card readers, keys, OSDP, PKOC, LEAF, and Aliro, with diagrams and links to the standards bodies.">
+  <title>Credentials and readers: a practical guide | Aurora Nexus</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/aurora-nexus-mark.svg">
+  <link rel="apple-touch-icon" href="../assets/brand/aurora-nexus-apple-touch-icon-180.png">
+  <script>
+    try {
+      var t = localStorage.getItem('aurora-theme');
+      if (t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.classList.add('dark');
+      } else if (t) {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../vendor/aurora/aurora.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/learn.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html" class="brand-logo">
+          <img src="../assets/brand/aurora-nexus-mark.svg" alt="" width="32" height="32" class="brand-mark-img">
+          <span>Aurora Nexus</span>
+        </a>
+
+        <div class="mobile-controls">
+          <button type="button" class="an-btn an-btn--ghost an-btn--icon an-btn--sm theme-toggle-btn" data-an-theme-toggle aria-label="Toggle color theme" title="Toggle light or dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          </button>
+          <button type="button" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-links">
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../digital-security-planner.html" class="nav-link">Digital Security Planner</a></li>
+          <li><a href="../labs.html" class="nav-link">Future concepts</a></li>
+          <li><a href="../about.html" class="nav-link">About</a></li>
+          <li class="nav-actions">
+            <button type="button" class="an-btn an-btn--ghost an-btn--icon an-btn--sm theme-toggle-btn" data-an-theme-toggle aria-label="Toggle color theme" title="Toggle light or dark theme">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+            </button>
+            <a href="https://app.auroranexus.ai" class="an-btn an-btn--outline an-btn--sm" target="_blank" rel="noopener noreferrer">Log in</a>
+            <a href="../contact.html?interest=digital-security-planner" class="an-btn an-btn--sm">Join the beta</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Aurora Labs &middot; Learn</span>
+        <h1>Credentials and readers</h1>
+        <p>How access control cards, phones, and readers actually work, why some are easy to copy, and what the newer open standards change.</p>
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container learn-shell learn-prose">
+
+        <h2 id="parts">The parts of a door</h2>
+        <p>Every badge-controlled door has the same basic chain. A <strong>credential</strong> (a card, fob, phone, or watch) is presented to a <strong>reader</strong>. The reader passes what it learned over a <strong>wire</strong> to a <strong>controller</strong>, which checks the number against the list of people allowed through that door at that time and, if the answer is yes, releases the <strong>lock</strong>. The access control <strong>software</strong> is where people and schedules are managed.</p>
+        <p>Security can fail at any link. The guides below take each link in turn.</p>
+
+        <figure class="learn-figure">
+          <svg viewBox="0 0 760 212" role="img" aria-labelledby="hub-dg-title hub-dg-desc">
+            <title id="hub-dg-title">The access control chain</title>
+            <desc id="hub-dg-desc">A credential talks to a reader over radio. The reader talks to a controller over a wire. The controller checks the software's access list and releases the lock.</desc>
+            <defs>
+              <marker id="hub-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-arrow"/></marker>
+            </defs>
+            <rect x="10" y="60" width="130" height="80" rx="10" class="dg-box dg-box--primary"/>
+            <text x="75" y="96" text-anchor="middle" class="dg-text">Credential</text>
+            <text x="75" y="118" text-anchor="middle" class="dg-sub">card, fob, phone</text>
+            <rect x="215" y="60" width="130" height="80" rx="10" class="dg-box"/>
+            <text x="280" y="96" text-anchor="middle" class="dg-text">Reader</text>
+            <text x="280" y="118" text-anchor="middle" class="dg-sub">at the door</text>
+            <rect x="420" y="60" width="140" height="80" rx="10" class="dg-box"/>
+            <text x="490" y="96" text-anchor="middle" class="dg-text">Controller</text>
+            <text x="490" y="118" text-anchor="middle" class="dg-sub">decides yes / no</text>
+            <rect x="630" y="60" width="120" height="80" rx="10" class="dg-box"/>
+            <text x="690" y="96" text-anchor="middle" class="dg-text">Lock</text>
+            <text x="690" y="118" text-anchor="middle" class="dg-sub">strike, maglock</text>
+            <line x1="142" y1="100" x2="211" y2="100" class="dg-line dg-line--primary dg-line--dash" marker-end="url(#hub-ar)"/>
+            <text x="177" y="50" text-anchor="middle" class="dg-label dg-label--primary">RADIO</text>
+            <line x1="347" y1="100" x2="416" y2="100" class="dg-line" marker-end="url(#hub-ar)"/>
+            <text x="382" y="50" text-anchor="middle" class="dg-label">WIRE</text>
+            <line x1="562" y1="100" x2="626" y2="100" class="dg-line" marker-end="url(#hub-ar)"/>
+            <rect x="400" y="168" width="180" height="34" rx="8" class="dg-box"/>
+            <text x="490" y="190" text-anchor="middle" class="dg-sub">Software and access list</text>
+            <line x1="490" y1="166" x2="490" y2="144" class="dg-line" marker-end="url(#hub-ar)"/>
+            <text x="177" y="165" text-anchor="middle" class="dg-sub">Card technology, keys,</text>
+            <text x="177" y="183" text-anchor="middle" class="dg-sub">PKOC, LEAF, Aliro</text>
+            <text x="382" y="165" text-anchor="middle" class="dg-sub">Wiegand or OSDP</text>
+          </svg>
+          <figcaption>The radio link between credential and reader is governed by the card technology and its keys. The wire from reader to controller is Wiegand or OSDP.</figcaption>
+        </figure>
+
+        <h2 id="guides">Guides</h2>
+        <div class="learn-grid">
+          <a class="an-card learn-card" href="how-a-door-read-works.html">
+            <h3>How a door read works</h3>
+            <p>Step by step from tap to unlock, and the questions to ask at each step.</p>
+            <span class="learn-card__more">Read the guide</span>
+          </a>
+          <a class="an-card learn-card" href="card-technologies.html">
+            <h3>Card technologies</h3>
+            <p>125 kHz proximity, 13.56 MHz smart cards, and mobile credentials, and why some are copied in seconds.</p>
+            <span class="learn-card__more">Read the guide</span>
+          </a>
+          <a class="an-card learn-card" href="keys-and-keysets.html">
+            <h3>Keys and keysets</h3>
+            <p>What a key is, standard versus custom keys, and why who owns the keys decides who you can buy from.</p>
+            <span class="learn-card__more">Read the guide</span>
+          </a>
+          <a class="an-card learn-card" href="osdp.html">
+            <h3>OSDP and Wiegand</h3>
+            <p>The wire between reader and controller, and why the industry is moving off Wiegand.</p>
+            <span class="learn-card__more">Read the guide</span>
+          </a>
+          <a class="an-card learn-card" href="open-credential-standards.html">
+            <h3>PKOC, LEAF, and Aliro</h3>
+            <p>Three open credential standards, what each solves, and how they differ.</p>
+            <span class="learn-card__more">Read the guide</span>
+          </a>
+          <a class="an-card learn-card" href="../credential-compatibility.html">
+            <h3>Compatibility checker</h3>
+            <p>Check whether a credential works with a reader and plan a migration to something more secure.</p>
+            <span class="learn-card__more">Open the tool</span>
+          </a>
+        </div>
+
+        <h2 id="start">Where to start</h2>
+        <ul>
+          <li><strong>Not sure what badges you have?</strong> Start with <a href="card-technologies.html">card technologies</a>. If they are 125 kHz proximity, that is the single biggest risk to fix.</li>
+          <li><strong>Planning new readers?</strong> Read <a href="osdp.html">OSDP and Wiegand</a> and <a href="keys-and-keysets.html">keys and keysets</a> before choosing hardware.</li>
+          <li><strong>Want to avoid lock-in?</strong> Read <a href="open-credential-standards.html">PKOC, LEAF, and Aliro</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="brand-logo">
+            <img src="../assets/brand/aurora-nexus-mark.svg" alt="" width="32" height="32" class="brand-mark-img">
+            <span>Aurora Nexus</span>
+          </a>
+          <p>Independent software engineering for electronic security and low-voltage integration firms.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../digital-security-planner.html">Digital Security Planner</a></li>
+            <li><a href="../labs.html">Future concepts &amp; labs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="../about.html">About us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../security.html">Security</a></li>
+            <li><a href="../privacy-policy.html">Privacy policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of service</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Connect</h2>
+          <ul>
+            <li><a href="mailto:info@auroranexus.ai">info@auroranexus.ai</a></li>
+            <li><a href="https://www.linkedin.com/company/auroranexuscorp/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aurora Nexus Corp. All rights reserved.</p>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/company/auroranexuscorp/" target="_blank" rel="noopener noreferrer" aria-label="Aurora Nexus on LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/aurora/aurora.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

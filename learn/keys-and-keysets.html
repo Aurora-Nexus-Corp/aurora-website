@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="What a key is in access control, standard versus Elite and custom keys, key diversification, why key ownership determines who you can buy from, and how to protect keys.">
+  <title>Access control keys and keysets explained | Aurora Nexus</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/aurora-nexus-mark.svg">
+  <link rel="apple-touch-icon" href="../assets/brand/aurora-nexus-apple-touch-icon-180.png">
+  <script>
+    try {
+      var t = localStorage.getItem('aurora-theme');
+      if (t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.classList.add('dark');
+      } else if (t) {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../vendor/aurora/aurora.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/learn.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html" class="brand-logo">
+          <img src="../assets/brand/aurora-nexus-mark.svg" alt="" width="32" height="32" class="brand-mark-img">
+          <span>Aurora Nexus</span>
+        </a>
+
+        <div class="mobile-controls">
+          <button type="button" class="an-btn an-btn--ghost an-btn--icon an-btn--sm theme-toggle-btn" data-an-theme-toggle aria-label="Toggle color theme" title="Toggle light or dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          </button>
+          <button type="button" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-links">
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../digital-security-planner.html" class="nav-link">Digital Security Planner</a></li>
+          <li><a href="../labs.html" class="nav-link">Future concepts</a></li>
+          <li><a href="../about.html" class="nav-link">About</a></li>
+          <li class="nav-actions">
+            <button type="button" class="an-btn an-btn--ghost an-btn--icon an-btn--sm theme-toggle-btn" data-an-theme-toggle aria-label="Toggle color theme" title="Toggle light or dark theme">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+            </button>
+            <a href="https://app.auroranexus.ai" class="an-btn an-btn--outline an-btn--sm" target="_blank" rel="noopener noreferrer">Log in</a>
+            <a href="../contact.html?interest=digital-security-planner" class="an-btn an-btn--sm">Join the beta</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Learn &middot; Credentials and readers</span>
+        <h1>Keys and keysets</h1>
+        <p>A smart card is only as secure as the secret key behind it, and whoever controls that key controls who you can buy from.</p>
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container learn-shell learn-prose">
+        <ol class="learn-crumbs" aria-label="Breadcrumb">
+          <li><a href="index.html">Credentials and readers</a></li>
+          <li aria-current="page">Keys and keysets</li>
+        </ol>
+
+        <div class="learn-summary">
+          <h2>In short</h2>
+          <ul>
+            <li>A <strong>key</strong> is the secret a smart card and reader use to prove they trust each other and to encrypt what they exchange.</li>
+            <li><strong>Standard keys</strong> are shared by every customer of a product. <strong>Custom keys</strong> (such as HID Elite) are unique to one organization.</li>
+            <li>A reader and card must share the same keys to work together, which is why a Signo reader with standard keys and one with Elite keys read different cards.</li>
+            <li>Who holds your keys decides whether you can buy readers and cards from more than one supplier.</li>
+          </ul>
+        </div>
+
+        <nav class="learn-toc" aria-label="On this page">
+          <strong>On this page</strong>
+          <ol>
+            <li><a href="#what">What a key does</a></li>
+            <li><a href="#standard-custom">Standard keys versus custom keys</a></li>
+            <li><a href="#diversification">Key diversification</a></li>
+            <li><a href="#match">Why keys must match</a></li>
+            <li><a href="#ownership">Who owns the keys</a></li>
+            <li><a href="#protect">Where keys leak</a></li>
+            <li><a href="#checklist">Checklist</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="what">What a key does</h2>
+        <p>Think of a smart card as a locked box with the badge number inside. The <strong>key</strong> is a long secret number that opens it. When a card meets a reader:</p>
+        <ol>
+          <li>The reader sends a random challenge.</li>
+          <li>The card answers using its key. The reader checks the answer using the same key, and the card checks the reader the same way. Neither side ever sends the key itself.</li>
+          <li>Only after both checks pass does the card release the badge data, encrypted.</li>
+        </ol>
+        <p>A copier without the key cannot answer the challenge, so it cannot produce a working copy. That is the entire advantage of a smart card over a proximity card, and it disappears if the key becomes known.</p>
+
+        <h2 id="standard-custom">Standard keys versus custom keys</h2>
+        <figure class="learn-figure">
+          <svg viewBox="0 0 760 250" role="img" aria-labelledby="keys-title keys-desc">
+            <title id="keys-title">Standard keys compared with custom keys</title>
+            <desc id="keys-desc">With standard keys, Company A, Company B, and Company C all use the same key, so a reader or card from any of them works at the others. With custom keys, each company has its own key, and cards only work on readers loaded with that company's key.</desc>
+            <text x="10" y="22" class="dg-label">STANDARD KEYS</text>
+            <rect x="10" y="40" width="340" height="60" rx="10" class="dg-box dg-box--warn"/>
+            <text x="180" y="68" text-anchor="middle" class="dg-text">One key, shared by every customer</text>
+            <text x="180" y="88" text-anchor="middle" class="dg-sub">Company A = Company B = Company C</text>
+            <rect x="10" y="116" width="105" height="46" rx="8" class="dg-box"/>
+            <text x="62" y="144" text-anchor="middle" class="dg-sub">Company A</text>
+            <rect x="127" y="116" width="105" height="46" rx="8" class="dg-box"/>
+            <text x="179" y="144" text-anchor="middle" class="dg-sub">Company B</text>
+            <rect x="244" y="116" width="106" height="46" rx="8" class="dg-box"/>
+            <text x="297" y="144" text-anchor="middle" class="dg-sub">Company C</text>
+            <text x="180" y="192" text-anchor="middle" class="dg-sub">Easy to buy and replace.</text>
+            <text x="180" y="212" text-anchor="middle" class="dg-sub">One leak affects every customer.</text>
+
+            <text x="410" y="22" class="dg-label dg-label--good">CUSTOM KEYS (SUCH AS ELITE)</text>
+            <rect x="410" y="40" width="105" height="60" rx="10" class="dg-box dg-box--good"/>
+            <text x="462" y="68" text-anchor="middle" class="dg-text">Key A</text>
+            <text x="462" y="88" text-anchor="middle" class="dg-sub">Company A</text>
+            <rect x="527" y="40" width="105" height="60" rx="10" class="dg-box dg-box--good"/>
+            <text x="579" y="68" text-anchor="middle" class="dg-text">Key B</text>
+            <text x="579" y="88" text-anchor="middle" class="dg-sub">Company B</text>
+            <rect x="644" y="40" width="106" height="60" rx="10" class="dg-box dg-box--good"/>
+            <text x="697" y="68" text-anchor="middle" class="dg-text">Key C</text>
+            <text x="697" y="88" text-anchor="middle" class="dg-sub">Company C</text>
+            <text x="580" y="192" text-anchor="middle" class="dg-sub">A leak affects one organization.</text>
+            <text x="580" y="212" text-anchor="middle" class="dg-sub">Cards and readers must be ordered with your key.</text>
+          </svg>
+          <figcaption>Custom keys contain the damage from a leak and stop outsiders ordering working cards, at the cost of more controlled purchasing.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Standard keys</strong> ship by default. They make cards and readers interchangeable between customers, which is convenient. But a standard key exists in every reader and card of that product line worldwide, so if it ever leaks, every site using it is affected. That happened with legacy iCLASS: all standard iCLASS cards shared one master key, which researchers extracted from a reader in 2010.</li>
+          <li><strong>Custom keys</strong> are unique to one organization. HID's <strong>Elite</strong> program assigns a customer-specific key that HID keeps and loads into that customer's cards and readers, available only after formal enrollment with HID. Some encoders can also create fully <strong>user-defined keys</strong>, which the manufacturer does not store, so the organization is responsible for keeping them safe.</li>
+        </ul>
+
+        <h2 id="diversification">Key diversification</h2>
+        <p>Well-designed systems do not put the master key on the cards at all. Instead, each card gets its own key, calculated from the master key and the card's unique serial number. This is called <strong>key diversification</strong>. If one card is attacked and its key recovered, that key opens only that card. The master key stays in the readers, ideally inside a tamper-resistant chip called a secure element or SAM (secure access module).</p>
+        <p>Diversification only helps if the method is sound. The 2011 and 2012 research on iCLASS succeeded largely because of weaknesses in how card keys were derived. Modern schemes, such as NXP's AES-based method for DESFire, use standard cryptographic functions.</p>
+
+        <h2 id="match">Why keys must match</h2>
+        <p>A reader can only read cards whose keys it holds. That is why the same reader model can behave very differently depending on how it was ordered:</p>
+        <div class="an-table-wrap learn-table-wrap">
+          <table class="an-table an-table--compact learn-table">
+            <thead><tr><th scope="col">HID Signo ordered with</th><th scope="col">Reads</th><th scope="col">Does not read</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Standard keys</th><td>Seos, iCLASS SE / SR, and iCLASS on standard keys</td><td>Elite-keyed cards</td></tr>
+              <tr><th scope="row">Standard keys, Seos only</th><td>Seos on standard keys</td><td>iCLASS of any kind</td></tr>
+              <tr><th scope="row">Elite keys</th><td>Seos, iCLASS SE / SR, and iCLASS with the same Elite keys</td><td>Standard-key cards, and other customers' Elite cards</td></tr>
+              <tr><th scope="row">Elite keys, Seos only</th><td>Seos with the same Elite keys</td><td>iCLASS of any kind, and standard-key cards</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="learn-reviewed">Based on HID's ordering guide configurations. Confirm the exact configuration on the reader's part number with HID or your integrator.</p>
+        <p>The same applies to other manufacturers: a DESFire card programmed with one organization's application keys will not work on a reader that has not been given those keys, even if the reader "supports DESFire." The <a href="../credential-compatibility.html">compatibility checker</a> models these keyset differences for common readers.</p>
+
+        <h2 id="ownership">Who owns the keys</h2>
+        <p>Key ownership is the question most buyers never ask, and it has the biggest long-term effect on cost and flexibility.</p>
+        <ul>
+          <li><strong>Manufacturer-held keys.</strong> If only the manufacturer can load your keys into readers and cards, you can only buy from that manufacturer and its authorized partners. Prices and lead times are theirs to set.</li>
+          <li><strong>Customer-held keys.</strong> If your organization holds its keys (or they are held in escrow for you), you can authorize other manufacturers to build compatible readers and cards. DESFire with customer keys and LEAF Enterprise work this way.</li>
+          <li><strong>No secret keys.</strong> Public key credentials such as PKOC, LEAF Verified, and Aliro avoid the question, because readers hold no secrets. See <a href="open-credential-standards.html">PKOC, LEAF, and Aliro</a>.</li>
+        </ul>
+        <p>Even an open chip such as DESFire can lock you in if a supplier programs it with keys only they hold.</p>
+
+        <h2 id="protect">Where keys leak</h2>
+        <p>Keys are rarely broken by cryptography. They leak from the places they are stored:</p>
+        <ul>
+          <li><strong>Readers.</strong> Older readers stored keys in ordinary memory that researchers could read out. Modern readers keep them in certified secure elements.</li>
+          <li><strong>Configuration cards.</strong> Many readers are reconfigured by presenting a special card. In January 2024 HID disclosed that sensitive data, potentially including keys, could be extracted from iCLASS SE reader configuration cards (CVE-2024-23806 and CVE-2024-22388; CISA advisory ICSA-24-037-02). The attack needs physical access and skill, but HID's guidance was to lock readers against further configuration changes, destroy configuration cards, and consider moving to new keys.</li>
+          <li><strong>Encoders and people.</strong> Card printers, encoders, and the staff and files that hold custom keys all need the same protection as the keys themselves.</li>
+        </ul>
+
+        <h2 id="checklist">Checklist</h2>
+        <ol>
+          <li>Find out whether your credentials use standard keys, manufacturer-held custom keys, or keys your organization holds.</li>
+          <li>Get the keyset written into specifications and purchase orders, so replacement readers and cards arrive with the right keys.</li>
+          <li>Disable legacy technologies on readers once they are no longer issued, so an old key cannot be used as a weaker way in.</li>
+          <li>Secure or destroy reader configuration cards, and lock reader configuration where the manufacturer supports it.</li>
+          <li>For new projects, compare the cost of key management with public key options that need none.</li>
+        </ol>
+
+        <details class="learn-detail">
+          <summary>Technical detail</summary>
+          <div class="learn-detail__body">
+            <ul>
+              <li>MIFARE DESFire uses a card (PICC) master key that controls creating and deleting applications, and up to 14 keys per application. DESFire EV3 supports multiple key sets per application for faster key rolling.</li>
+              <li>NXP application note AN10922 describes CMAC-based key diversification for AES and 3DES, using a master key plus up to 31 bytes of card-specific input such as the UID.</li>
+              <li>Legacy iCLASS diversified keys with single DES plus a proprietary function that the 2011 WOOT paper showed could be inverted; the 2012 ESORICS paper extended attacks to iCLASS Elite.</li>
+            </ul>
+          </div>
+        </details>
+
+        <h2 id="sources">Sources</h2>
+        <ul class="learn-sources">
+          <li><a href="https://www.hidglobal.com/access-control/iclass-elite-se-elite" target="_blank" rel="noopener noreferrer">HID Global: iCLASS Elite and SE Elite program</a>.</li>
+          <li><a href="https://www.hidglobal.com/readers-and-credentials-order-guides" target="_blank" rel="noopener noreferrer">HID Global: Readers and Credentials How to Order Guide</a>.</li>
+          <li><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-24-037-02" target="_blank" rel="noopener noreferrer">CISA advisory ICSA-24-037-02: HID Global reader configuration cards</a>.</li>
+          <li><a href="https://www.nxp.com/docs/en/application-note/AN10922.pdf" target="_blank" rel="noopener noreferrer">NXP AN10922: Symmetric key diversifications</a> (PDF).</li>
+          <li>Meriac and Plötz, 27th Chaos Communication Congress, 2010; Garcia et al., USENIX WOOT 2011 and ESORICS 2012.</li>
+        </ul>
+
+        <nav class="learn-pager" aria-label="Guide navigation">
+          <a href="card-technologies.html"><span>Previous</span><strong>Card technologies</strong></a>
+          <a class="learn-pager__next" href="osdp.html"><span>Next</span><strong>OSDP and Wiegand</strong></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="brand-logo">
+            <img src="../assets/brand/aurora-nexus-mark.svg" alt="" width="32" height="32" class="brand-mark-img">
+            <span>Aurora Nexus</span>
+          </a>
+          <p>Independent software engineering for electronic security and low-voltage integration firms.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../digital-security-planner.html">Digital Security Planner</a></li>
+            <li><a href="../labs.html">Future concepts &amp; labs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="../about.html">About us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../security.html">Security</a></li>
+            <li><a href="../privacy-policy.html">Privacy policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of service</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Connect</h2>
+          <ul>
+            <li><a href="mailto:info@auroranexus.ai">info@auroranexus.ai</a></li>
+            <li><a href="https://www.linkedin.com/company/auroranexuscorp/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aurora Nexus Corp. All rights reserved.</p>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/company/auroranexuscorp/" target="_blank" rel="noopener noreferrer" aria-label="Aurora Nexus on LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/aurora/aurora.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
