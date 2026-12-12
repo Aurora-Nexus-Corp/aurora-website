@@ -24,6 +24,8 @@ cp ../aurora-nexus-design-system/dist/js/aurora.min.js vendor/aurora/aurora.min.
 
 `learn/identify-your-reader.html` filters reader models by shape, color, light, features, and words, and `learn/reader.html?id=<id>` shows one model. Data is in `js/tools/reader-catalog.js`: appearance fields are set only where a source supported them, and a missing field counts as "not confirmed" (shown as a possible match, never excluded). Each model links to one or more reader configurations in `credential-data.js` for what it reads and its security verdict. Readers are drawn by `js/tools/reader-art.js`; add a `photo` path to an entry to show a photo instead.
 
+OEM relationships are recorded on the rebranded reader as `oem: { madeBy, madeById, note }` (the real manufacturer, the catalog id of the original model, and the evidence), and on an original as `oem.soldAs` for brand names that have no entry of their own. The detail page shows the manufacturer and links rebrands and originals both ways, and search matches either name. Only record an OEM relationship that has a cited source, such as an FCC grantee code, a datasheet, or a manufacturer statement. Readers without model-specific compatibility data link to the general 125 kHz or 13.56 MHz configuration and list what the manufacturer publishes in `reads`.
+
 Like the tool below, every page carries `noindex, nofollow` and nothing in the site navigation links to it yet. Pages use `css/learn.css`; diagrams are inline SVG styled with design tokens so they follow light and dark mode. Asset paths are relative (`../`) because the pages sit one folder down.
 
 ## Unlisted tools (prototypes)

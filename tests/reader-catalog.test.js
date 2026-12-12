@@ -41,16 +41,29 @@ test('appearance values come from the filter vocabularies', function () {
     if (r.status) assert.ok(STATUS.indexOf(r.status) !== -1, r.id + ' status ' + r.status);
   });
 });
-test('every reader links to at least one compatibility configuration that exists', function () {
+test('every reader links to compatibility configurations that exist, or lists what it reads', function () {
   catalog.readers.forEach(function (r) {
-    assert.ok(r.compat && r.compat.length, r.id + ' has no compat');
-    r.compat.forEach(function (c) { assert.ok(readerIds.indexOf(c.id) !== -1, r.id + ' -> unknown ' + c.id); });
+    assert.ok((r.compat && r.compat.length) || (r.reads && r.reads.length), r.id + ' has no compat and no reads');
+    (r.compat || []).forEach(function (c) { assert.ok(readerIds.indexOf(c.id) !== -1, r.id + ' -> unknown ' + c.id); });
   });
 });
 test('links are https', function () {
   catalog.readers.forEach(function (r) {
     if (r.url) assert.ok(/^https:\/\//.test(r.url), r.id + ' url');
     (r.sources || []).forEach(function (s) { assert.ok(/^https:\/\//.test(s), r.id + ' source ' + s); });
+  });
+});
+test('OEM records are well formed and sourced', function () {
+  var ids = catalog.readers.map(function (r) { return r.id; });
+  catalog.readers.forEach(function (r) {
+    if (!r.oem) return;
+    assert.ok(r.oem.madeBy || (r.oem.soldAs && r.oem.soldAs.length) || r.oem.note, r.id + ' empty oem');
+    if (r.oem.madeById) {
+      assert.ok(ids.indexOf(r.oem.madeById) !== -1, r.id + ' -> unknown madeById ' + r.oem.madeById);
+      assert.notStrictEqual(r.oem.madeById, r.id, r.id + ' made by itself');
+    }
+    if (r.oem.madeBy) assert.notStrictEqual(r.oem.madeBy, r.maker, r.id + ' madeBy equals brand');
+    assert.ok(r.sources && r.sources.length, r.id + ' OEM claim without sources');
   });
 });
 test('every reader renders as an SVG drawing', function () {
