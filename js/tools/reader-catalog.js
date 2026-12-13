@@ -340,6 +340,9 @@
       "Black or gray.",
       "Part numbers start with 6100."
     ],
+    "photo": "assets/readers/hid-iclass-r10.webp",
+    "photoSource": "https://www.officedepot.com/a/products/153643/HID-iCLASS-R10-6100C-Smart-Card/",
+    "photoCredit": "Office Depot",
     "sources": [
       "https://www.barcodesinc.com/hid/r10-6100.htm/page=2/",
       "https://www.paxton-access.com/wp-content/uploads/2019/04/HID-iClass-reader.pdf"
@@ -1463,6 +1466,9 @@
         "Bosch ARC1"
       ]
     },
+    "photo": "assets/readers/stid-arc1s.webp",
+    "photoSource": "https://titansecuritysupply.com/?p=28211",
+    "photoCredit": "Titan Security Supply",
     "sources": [
       "https://www.digitalid.co.uk/media/download/STid Architect Modular MIFARE® Standard Reader Datasheet.pdf",
       "https://cdn.commerce.boschsecurity.com/public/documents/ARC1__Quick_Installation_Guide_all_102635408011.pdf",
@@ -1733,6 +1739,9 @@
         "Keyscan P-620"
       ]
     },
+    "photo": "assets/readers/farpointe-p620.webp",
+    "photoSource": "https://www.adiglobaldistribution.us/Product/ZE-P620HAOSD",
+    "photoCredit": "ADI Global Distribution",
     "sources": [
       "https://dormakaba-res.cloudinary.com/image/upload/v1747326362/dormakaba-prod/1531332440-dormakaba-ead-1771-fs-en-farpointe-p-620-h.pdf",
       "https://help.kerisys.com/portal/en/kb/articles/p-620h-reader-keypad-data-sheet"
@@ -1815,6 +1824,9 @@
         "RCI P-900-H-A"
       ]
     },
+    "photo": "assets/readers/farpointe-p900.webp",
+    "photoSource": "https://www.adiglobaldistribution.us/product/CQ-P900H",
+    "photoCredit": "ADI Global Distribution",
     "sources": [
       "https://dormakaba-res.cloudinary.com/image/upload/v1747326362/dormakaba-prod/1531332671-dormakaba-ead-1773-fs-en-farpointe-p-900h.pdf",
       "https://adiglobaldistribution.pr/Product/CQ-P900H"
@@ -1996,6 +2008,9 @@
     "recognize": [
       "Backlit keypad in a mullion-width housing."
     ],
+    "photo": "assets/readers/farpointe-csr62l.webp",
+    "photoSource": "https://www.farpointedata.com/resources/image-library.php",
+    "photoCredit": "Farpointe Data",
     "sources": [
       "https://shop.cie-group.com/files/CSR62L-64L_Conekt_TDS - copy.pdf",
       "https://shop.cie-group.com/shop/access-control_1085/access-readers_1119/mullion-mount-mobile-ready-contactless-smartcard-reader-and-keypad_37226.php"
@@ -2030,6 +2045,9 @@
     "recognize": [
       "Backlit keypad, switch-plate size."
     ],
+    "photo": "assets/readers/farpointe-csr64l.webp",
+    "photoSource": "https://www.adiglobaldistribution.us/Product/ZE-CSR64LOS",
+    "photoCredit": "ADI Global Distribution",
     "sources": [
       "https://shop.cie-group.com/files/CSR62L-64L_Conekt_TDS - copy.pdf",
       "https://cdn.adiglobaldistribution.us/pim/Original/10059/RU-CSR64L_Product%20Data%20Sheet.pdf"
@@ -2462,6 +2480,9 @@
     "recognize": [
       "Looks much like the AD32: nine small lights and a feedback light at the top."
     ],
+    "photo": "assets/readers/verkada-ad33.webp",
+    "photoSource": "https://www.cdw.com/product/verkada-ad33-multi-format-card-reader/7447032",
+    "photoCredit": "CDW",
     "sources": [
       "https://docs.verkada.com/docs/door-reader-ad33-datasheet-fr.pdf",
       "https://docs.verkada.com/docs/door-reader-ad33-datasheet-jp.pdf",
@@ -2780,6 +2801,9 @@
       "madeById": "wavelynx-apex-ax10",
       "note": "Brivo's datasheet lists the manufacturer models as AX-R5, AX-10, AX-15, AX-20, and AX-25, which are Wavelynx APEX model numbers."
     },
+    "photo": "assets/readers/brivo-smart-reader-mullion.webp",
+    "photoSource": "https://brivo.com/products/smart-readers",
+    "photoCredit": "Brivo",
     "sources": [
       "https://resources.brivo.com/data-sheets/brivo-smart-readers",
       "https://resources.brivo.com/ressources/brivo-smart-readers-fr-datasheet",
@@ -2821,6 +2845,9 @@
       "madeById": "wavelynx-apex-ax20",
       "note": "Brivo's datasheet lists the manufacturer models as AX-R5, AX-10, AX-15, AX-20, and AX-25, which are Wavelynx APEX model numbers."
     },
+    "photo": "assets/readers/brivo-smart-reader-single-gang.webp",
+    "photoSource": "https://www.brivo.com/products/smart-readers",
+    "photoCredit": "Brivo",
     "sources": [
       "https://resources.brivo.com/data-sheets/brivo-smart-readers",
       "https://www.cdw.com/product/wavelynx-apex-ax-20-rfid-proximity-reader-single-gang-black/9136134",
@@ -2863,6 +2890,9 @@
       "madeById": "wavelynx-apex-ax25",
       "note": "Brivo's datasheet lists the manufacturer models as AX-R5, AX-10, AX-15, AX-20, and AX-25, which are Wavelynx APEX model numbers."
     },
+    "photo": "assets/readers/brivo-smart-keypad-reader.webp",
+    "photoSource": "https://brivo.com/products/smart-readers",
+    "photoCredit": "Brivo",
     "sources": [
       "https://resources.brivo.com/ressources/brivo-smart-readers-fr-datasheet",
       "https://shop.cie-group.com/files/Apex Reader Datasheet_no logo (OEM Version).pdf"
@@ -2972,6 +3002,9 @@
     "recognize": [
       "Textured matte black with a lit keypad."
     ],
+    "photo": "assets/readers/lenels2-bluediamond-keypad.webp",
+    "photoSource": "https://www.corporate.carrier.com/Images/GSP-2656-LenelS2-Blue-Diamond-Brochure_tcm558-80386.pdf",
+    "photoCredit": "Carrier",
     "sources": [
       "https://www.lenels2.com/en/media/BlueDiamond_readers_Datasheet_tcm841-142047.pdf",
       "https://www.corporate.carrier.com/Images/GSP-2656-LenelS2-Blue-Diamond-Brochure_tcm558-80386.pdf"
@@ -3832,7 +3865,10 @@
     "summary": "A reader with a 4.3 inch touchscreen showing a scrambling keypad, built for federal multi-factor use. Launched in 2024.",
     "recognize": [
       "A large touchscreen on the face. Digits appear on the keys in random positions each time, so people nearby cannot learn a PIN from finger positions or key wear."
-    ]
+    ],
+    "photo": "assets/readers/hirsch-scramblefactor-sf1.webp",
+    "photoSource": "https://www.hirschsecure.com/products/physical-access-control-video-credentials/physical-access-readers/scramblefactor-reader",
+    "photoCredit": "Hirsch"
   },
   {
     "id": "hirsch-scramblefactor-sf3",
@@ -4512,7 +4548,10 @@
       "madeBy": "Wavelynx",
       "madeById": "wavelynx-ethos-et10",
       "note": "Continental Access does not name the manufacturer. The model numbers (ET5, ET10, ET20, ET25) and published specifications match the Wavelynx Ethos line."
-    }
+    },
+    "photo": "assets/readers/continental-access-cae-et5-cae-et10-mullion.webp",
+    "photoSource": "https://www.securityinfowatch.com/access-identity/access-control/reader-units/product/21228666/continental-access-a-napco-security-group-company-continental-access-e-access-readers",
+    "photoCredit": "SecurityInfoWatch"
   },
   {
     "id": "continental-access-cae-et20-cae-et25-single-gang",
@@ -4551,7 +4590,10 @@
       "madeBy": "Wavelynx",
       "madeById": "wavelynx-ethos-et20",
       "note": "Continental Access does not name the manufacturer. The model numbers (ET5, ET10, ET20, ET25) and published specifications match the Wavelynx Ethos line."
-    }
+    },
+    "photo": "assets/readers/continental-access-cae-et20-cae-et25-single-gang.webp",
+    "photoSource": "https://www.sdmmag.com/articles/99550-continental-access-e-access-readers-are-ultra-fast",
+    "photoCredit": "SDM Magazine"
   },
   {
     "id": "software-house-swh-4100",
@@ -4671,7 +4713,10 @@
     "oem": {
       "madeBy": "deister electronic",
       "note": "The FCC filings for this reader are held by deister electronic."
-    }
+    },
+    "photo": "assets/readers/software-house-swh-4000-mullion.webp",
+    "photoSource": "https://literature.puertoricosupplier.com/080/SI79541.pdf",
+    "photoCredit": "Puerto Rico Supplier"
   },
   {
     "id": "honeywell-omniprox-op30hons-mullion",
@@ -5036,7 +5081,10 @@
     "oem": {
       "madeBy": "HID Global",
       "madeById": "hid-multiclass-se-rp40"
-    }
+    },
+    "photo": "assets/readers/avigilon-ac-hid-read-iclass-se-rp40.webp",
+    "photoSource": "https://www.cdw.com/product/hid-multiclass-se-rp40-access-control-terminal-black/4224629",
+    "photoCredit": "CDW"
   },
   {
     "id": "unifi-g3-reader",
@@ -6081,7 +6129,10 @@
     "sources": [
       "https://resources.brivo.com/installation-manual/brivo-door-station-installation-guide",
       "https://alas-la.org/wp-content/uploads/2024/06/brivo-door-station-intercom-datasheet.pdf"
-    ]
+    ],
+    "photo": "assets/readers/brivo-door-station.webp",
+    "photoSource": "https://www.brivo.com/products/smart-readers",
+    "photoCredit": "Brivo"
   },
   {
     "id": "verkada-af64-access-station-pro",
@@ -7008,7 +7059,10 @@
       "https://www.idemia.com/fingerprint-access-control-range",
       "https://buildings.honeywell.com/content/dam/hbtbt/en/documents/downloads/SIGMA-family-brochure-2021.pdf",
       "https://cdn.commerce.boschsecurity.com/public/documents/IDEMIA_Compatibility_list_enUS_97198686347.pdf"
-    ]
+    ],
+    "photo": "assets/readers/idemia-sigma-lite-plus.webp",
+    "photoSource": "https://www.adiglobaldistribution.us/product/0M-293678660",
+    "photoCredit": "ADI Global Distribution"
   },
   {
     "id": "idemia-sigma-wide",
@@ -7034,7 +7088,10 @@
     ],
     "sources": [
       "https://buildings.honeywell.com/content/dam/hbtbt/en/documents/downloads/SIGMA-family-brochure-2021.pdf"
-    ]
+    ],
+    "photo": "assets/readers/idemia-sigma-wide.webp",
+    "photoSource": "https://idvisionme.com/product/idemia-sigma-wide/",
+    "photoCredit": "ID Vision"
   },
   {
     "id": "idemia-sigma-extreme",
@@ -7145,7 +7202,10 @@
     "sources": [
       "https://na.idemia.com/wp-content/uploads/2024/08/VisionPass-SP_Brochure_2024-06_WEB.pdf",
       "https://www.biotime-technology.com/wp-content/uploads/2026/03/VisionPass-SP-Fingerscan-Brochure-English.pdf"
-    ]
+    ],
+    "photo": "assets/readers/idemia-visionpass-sp.webp",
+    "photoSource": "https://www.adiglobaldistribution.us/Product/0M-293793826",
+    "photoCredit": "ADI Global Distribution"
   },
   {
     "id": "idemia-morphowave-xp",
@@ -7325,7 +7385,10 @@
     ],
     "sources": [
       "https://d1agmp9y4cki1i.cloudfront.net/files/20251216/KR600%20Series_Datasheet_2025.pdf"
-    ]
+    ],
+    "photo": "assets/readers/zkteco-kr600-series.webp",
+    "photoSource": "https://zkteco.com/en/KR600Series/KR600-Series",
+    "photoCredit": "ZKTeco"
   },
   {
     "id": "zkteco-kr610",
@@ -7553,7 +7616,10 @@
     ],
     "sources": [
       "https://www.hikvision.com/fr/products/Access-Control-Products/Readers/Pro-Series/ds-k1108a"
-    ]
+    ],
+    "photo": "assets/readers/hikvision-ds-k1108a-series.webp",
+    "photoSource": "https://www.orbitadigital.com/en/access-controls/readers/45491-hikvision-ds-k1108ad-access-reader-access-by-mf-desfire-card-led-and.html",
+    "photoCredit": "Orbita Digital"
   },
   {
     "id": "hikvision-ds-k1t343-series",
@@ -7626,7 +7692,10 @@
     ],
     "sources": [
       "https://www.hikvision.com/th/products/Access-Control-Products/Face-Recognition-Terminals/Ultra-Series/ds-k1t671tmw/"
-    ]
+    ],
+    "photo": "assets/readers/hikvision-ds-k1t671-series.webp",
+    "photoSource": "https://www.averfocus.com.au/products/ace87d821c/4879715000000406584",
+    "photoCredit": "Averfocus"
   },
   {
     "id": "dahua-asr1100b",
@@ -8031,7 +8100,10 @@
     ],
     "sources": [
       "https://www.securityinformed.com/anviz-w2-pro-access-control-system-technical-details.html"
-    ]
+    ],
+    "photo": "assets/readers/anviz-w2-pro.webp",
+    "photoSource": "https://www.anviz.com/product/w2pro-access-control.html",
+    "photoCredit": "Anviz"
   },
   {
     "id": "anviz-c2-pro",
@@ -8146,7 +8218,10 @@
     "sources": [
       "https://assaabloy.com/tr/en/products/access-control/wired-solutions/hid/readers/iclass-se-readers/rb25f",
       "https://www.sourcesecurity.com/hid-iclass-se-rb25f-access-control-reader-technical-details.html"
-    ]
+    ],
+    "photo": "assets/readers/hid-iclass-se-rb25f.webp",
+    "photoSource": "https://www.epcom.net/products/RB25F-HID-169013.html",
+    "photoCredit": "EPCOM"
   },
   {
     "id": "hid-amico-3-5",
@@ -8223,7 +8298,10 @@
     ],
     "sources": [
       "https://www.assaabloy.com/tw/zh-tw/content-fragments/products/biometric-facial-recognition-readers/hid-amico-biometric-facial-recognition-readers/product-assets/pacs-amico-facial-recognition-reader-br-en.pdf"
-    ]
+    ],
+    "photo": "assets/readers/hid-amico-7.webp",
+    "photoSource": "https://callmc.com/hid-amico-facial-recognition-reader/",
+    "photoCredit": "MCA"
   },
   {
     "id": "gallagher-t10",
@@ -8405,7 +8483,10 @@
       "https://security.gallagher.com/Product-Ranges/Readers",
       "https://www.security.gallagher.com/-/media/Bynder/Security/Document/Datasheet/T-Series-Readers-Datasheet-original.pdf",
       "https://sourcesecurity.com/datasheets/gallagher-t15-access-control-reader/co-15214-ga/T15.pdf"
-    ]
+    ],
+    "photo": "assets/readers/gallagher-t15.webp",
+    "photoSource": "https://products.security.gallagher.com/security/nz/en_NZ/products/access-control-hardware/readers-and-terminals/t15-multi-tech-reader/p/C300480",
+    "photoCredit": "Gallagher"
   },
   {
     "id": "gallagher-t20-terminal",
@@ -8452,7 +8533,10 @@
     "sources": [
       "https://security.gallagher.com/Product-Ranges/Readers",
       "https://www.security.gallagher.com/-/media/Bynder/Security/Document/Datasheet/T-Series-Readers-Datasheet-original.pdf"
-    ]
+    ],
+    "photo": "assets/readers/gallagher-t20-terminal.webp",
+    "photoSource": "https://products.security.gallagher.com/security/global/en/c/t20-mifare-terminal-black/p/C300450",
+    "photoCredit": "Gallagher"
   },
   {
     "id": "gallagher-t30-keypad-reader",
@@ -8687,7 +8771,10 @@
     ],
     "sources": [
       "https://shop.cie-group.com/files/DesignXS-MullionWallReader_Datasheet_en.pdf"
-    ]
+    ],
+    "photo": "assets/readers/salto-design-xs-mullion-wall-reader.webp",
+    "photoSource": "https://lsc.com.au/salto-xs4-mullion-reader-mifare-desfire-bluetooth-le-hse-in-white",
+    "photoCredit": "LSC"
   },
   {
     "id": "salto-xs4-2-0-ansi-wall-reader-wrdm0a4w",
@@ -8753,7 +8840,10 @@
     "sources": [
       "https://cdn.shopify.com/s/files/1/0537/7916/9453/files/Nedap-9217371-Data-Sheet.pdf",
       "https://marketplace.spica.com/modules/uploader/uploads/s_product/file/Datasheet__uPASS_Target_EN_v3.0.pdf"
-    ]
+    ],
+    "photo": "assets/readers/nedap-upass-target.webp",
+    "photoSource": "https://www.adiglobaldistribution.us/Product/2N-9217371",
+    "photoCredit": "ADI Global Distribution"
   },
   {
     "id": "nedap-upass-reach",
@@ -8998,7 +9088,10 @@
     ],
     "sources": [
       "https://dormakaba.com/za-en/offering/products/electronic-access-data/readers-terminals/dormakaba-remote-reader-91-15--ka_104031"
-    ]
+    ],
+    "photo": "assets/readers/dormakaba-registration-unit-90-02.webp",
+    "photoSource": "https://www.dormakaba.com/gb-en/offering/products/electronic-access-data/card-readers-terminals/dormakaba-registration-unit-90-02--ka_193803",
+    "photoCredit": "dormakaba"
   },
   {
     "id": "rci-csr-6-2l-conekt-mullion-reader-and-keypad",
@@ -9573,7 +9666,10 @@
       "madeBy": "HID Global",
       "madeById": "hid-iclass-se-r10",
       "note": "Bosch states that HID listings for UL and FCC apply to this product family."
-    }
+    },
+    "photo": "assets/readers/bosch-lectus-secure-1000.webp",
+    "photoSource": "https://commerce.keenfinity.tech/xl/en/LECTUS-secure-readers-Wiegand/p/F.01U.291.859/",
+    "photoCredit": "Keenfinity"
   },
   {
     "id": "bosch-lectus-secure-4000",
@@ -9618,7 +9714,10 @@
       "madeBy": "HID Global",
       "madeById": "hid-iclass-se-r40",
       "note": "Bosch states that HID listings for UL and FCC apply to this product family."
-    }
+    },
+    "photo": "assets/readers/bosch-lectus-secure-4000.webp",
+    "photoSource": "https://www.a1securitycameras.com/bosch-ard-ser40-wi-card-reader-iclass-wiegand.html",
+    "photoCredit": "A1 Security Cameras"
   },
   {
     "id": "rosslare-ay-k12c-ay-k6255",
@@ -9732,7 +9831,10 @@
     "sources": [
       "https://cdn.shopify.com/s/files/1/0622/5834/8216/files/ros-ayx12c_datasheet.pdf",
       "https://rosslaresecurity.com/wp-content/uploads/2024/08/AY-x6255-Datasheet-V2024_07_28.pdf"
-    ]
+    ],
+    "photo": "assets/readers/rosslare-ay-m12c-ay-m6255.webp",
+    "photoSource": "https://www.orbitadigital.com/en/discontinued/13910-rosslare-ay-m12c-ay-m12c.html",
+    "photoCredit": "Orbita Digital"
   },
   {
     "id": "rosslare-ay-h12c-ay-h6255",
@@ -9768,7 +9870,10 @@
     "sources": [
       "https://www.securityinformed.com/rosslare-security-products-ay-h12-ac215-technical-details.html",
       "https://rosslaresecurity.com/wp-content/uploads/2024/08/AY-x6255-Datasheet-V2024_07_28.pdf"
-    ]
+    ],
+    "photo": "assets/readers/rosslare-ay-h12c-ay-h6255.webp",
+    "photoSource": "https://edlocks.com/rosslare-ay-h12c-multi-format-proximity-reader-for-us-gang-box",
+    "photoCredit": "EDLocks"
   },
   {
     "id": "rosslare-ay-q6255-keypad-reader",
@@ -9877,7 +9982,10 @@
       "https://www.hidglobal.com/products/u90-long-range-readers",
       "https://www.ricelake.com/products/hid-long-range-readers?print=true",
       "https://dormakaba-res.cloudinary.com/image/upload/v1747326337/dormakaba-prod/1531243704-dormakaba-ead-1828-fs-en-ku90uhf.pdf"
-    ]
+    ],
+    "photo": "assets/readers/hid-iclass-se-u90.webp",
+    "photoSource": "https://www.adiglobaldistribution.us/catalog/shopproducts/access-control/keypads-readers/long-range-readers/hu-rdseu909k",
+    "photoCredit": "ADI Global Distribution"
   },
   {
     "id": "hid-pivclass-rp40-h",
@@ -10034,7 +10142,10 @@
       "https://www.assaabloy.com/tr/en/products/access-control/wired-solutions/hid/readers/prox-readers/entryprox-4045",
       "https://www.barcodesinc.com/hid/part-4045cgnu0.htm",
       "https://sourcesecurity.com/hid-entryprox-4045-technical-details.html"
-    ]
+    ],
+    "photo": "assets/readers/hid-entryprox-4045.webp",
+    "photoSource": "https://adiglobaldistribution.us/Product/HU-4045CGNU0",
+    "photoCredit": "ADI Global Distribution"
   },
   {
     "id": "hid-indala-flexpass-slim-reader",
@@ -10217,7 +10328,10 @@
       "soldAs": [
         "Lenel OpenCard LNL-XF1100D"
       ]
-    }
+    },
+    "photo": "assets/readers/xceedid-xf1100.webp",
+    "photoSource": "https://store.greenwaveelectronics.com/products/xceedid-xf1100d-b-mullion-mount-proximity-card-reader",
+    "photoCredit": "Greenwave Electronics"
   },
   {
     "id": "xceedid-xf1500",
@@ -10289,7 +10403,10 @@
       "soldAs": [
         "Lenel OpenCard LNL-XF2100D"
       ]
-    }
+    },
+    "photo": "assets/readers/xceedid-xf2100.webp",
+    "photoSource": "https://www.alibisecurity.com/card-reader-access-control-black-multi-technology",
+    "photoCredit": "Alibi Security"
   },
   {
     "id": "xceedid-xf2110-keypad",
@@ -10493,7 +10610,10 @@
     "oem": {
       "madeBy": "Wavelynx",
       "note": "The FCC notice in the ISONAS install guide names WaveLynx."
-    }
+    },
+    "photo": "assets/readers/isonas-pure-ip-wiegand-reader-mullion.webp",
+    "photoSource": "https://www.adiglobaldistribution.us/Product/IX-R1MCTM",
+    "photoCredit": "ADI Global Distribution"
   },
   {
     "id": "awid-mr-1824-medium-range",
@@ -10528,7 +10648,10 @@
     "sources": [
       "https://cdn.shopify.com/s/files/1/0537/7916/9453/files/AWID-MR-1824-Gray-AWID-Logo-Medium-Range-Reader-Specifications-Sheet.pdf",
       "https://www.adiglobaldistribution.us/Product/AH-MR1824MC"
-    ]
+    ],
+    "photo": "assets/readers/awid-mr-1824-medium-range.webp",
+    "photoSource": "https://www.adiglobaldistribution.us/product/AH-MR1824GMP",
+    "photoCredit": "ADI Global Distribution"
   },
   {
     "id": "awid-lr-2000",
@@ -10738,7 +10861,10 @@
     ],
     "sources": [
       "https://www.adiglobaldistribution.us/Product/ZE-PCR640L"
-    ]
+    ],
+    "photo": "assets/readers/farpointe-conekt-pcr-640l.webp",
+    "photoSource": "https://www.farpointedata.com/resources/image-library.php",
+    "photoCredit": "Farpointe Data"
   },
   {
     "id": "stid-architect-one-mullion",
@@ -10895,7 +11021,10 @@
     ],
     "sources": [
       "https://dev-security.stid.com/?p=2747"
-    ]
+    ],
+    "photo": "assets/readers/stid-wal-flush-wall-box-reader.webp",
+    "photoSource": "https://stid-security.com/products/architect-wall-switch/",
+    "photoCredit": "STid"
   },
   {
     "id": "stid-spectre",
@@ -10953,7 +11082,10 @@
       "https://res.cloudinary.com/neuvieme-page/image/upload/stid/cdn/Flyer_Spectre_NANO_US_2023.pdf",
       "https://shop.cie-group.com/shop/access-control_1085/access-readers_1119/spectre-nano-long-range-uhf-reader_37221.php",
       "https://www.securityinfowatch.com/access-identity/access-control/reader-units/product/21239240/stid-spectre-nano-reader-from-stid"
-    ]
+    ],
+    "photo": "assets/readers/stid-spectre-nano.webp",
+    "photoSource": "https://www.castel.fr/en/?p=90772",
+    "photoCredit": "Castel"
   },
   {
     "id": "transcore-encompass-4",
@@ -10981,7 +11113,10 @@
       "https://transcore.com/wp-content/uploads/2025/06/Encompass-4-Flex-Reader.pdf",
       "https://awsys.com/wp-content/uploads/Encompass4Reader.pdf",
       "https://www.transcore.com/wp-content/uploads/2017/01/412109-009-E4-QSG.pdf"
-    ]
+    ],
+    "photo": "assets/readers/transcore-encompass-4.webp",
+    "photoSource": "https://transcore.com/wp-content/uploads/2025/06/Encompass-4-Flex-Reader.pdf",
+    "photoCredit": "TransCore"
   },
   {
     "id": "transcore-ai1200",
@@ -11006,7 +11141,10 @@
     "sources": [
       "https://transcore.com/wp-content/uploads/2017/01/AI1200-Reader_0.pdf",
       "https://transcore.com/wp-content/uploads/2017/01/AI1202-1205-Harsh-Environment-Readers.pdf"
-    ]
+    ],
+    "photo": "assets/readers/transcore-ai1200.webp",
+    "photoSource": "https://transcore.com/ai1200-reader_0",
+    "photoCredit": "TransCore"
   }
 ];
   var api = { version: '0.1.0', readers: readers };
