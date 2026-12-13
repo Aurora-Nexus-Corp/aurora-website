@@ -10,7 +10,9 @@
  *   led:      bar | ring | dots | single | three | pair   (ledAlt: further matches)
  *   features: keypad | fingerprint | touchscreen | camera | button | glass
  *   compat:   reader ids in credential-data.js, one per configuration
- *   photo:    optional image path; shown instead of the drawing when present
+ *   photo:    optional site-relative image path (assets/readers/<id>.webp), shown
+ *             instead of the drawing; photoSource and photoCredit name the page
+ *             the image came from
  */
 (function (root) {
   'use strict';
@@ -202,6 +204,9 @@
       "Charcoal gray or beige.",
       "A \"K\" in the part number suffix marks the keypad model."
     ],
+    "photo": "assets/readers/hid-proxpro-keypad.webp",
+    "photoSource": "https://jmac.com/HID_5355AGK00_p/HID-5355AGK00.htm",
+    "photoCredit": "jmac.com",
     "sources": [
       "https://www.hidglobal.com/products/readers/hid-proximity/5355-keypad",
       "https://jmac.com/HID_5355AGK00_p/HID-5355AGK00.htm",
@@ -357,6 +362,9 @@
       "Black or gray.",
       "Part numbers start with 6110."
     ],
+    "photo": "assets/readers/hid-iclass-r30.webp",
+    "photoSource": "https://ixtenso.com/technology/r30-reader.html",
+    "photoCredit": "ixtenso.com",
     "sources": [
       "https://www.securityinformed.com/hid-r30-technical-details.html",
       "https://ixtenso.com/technology/r30-reader.html",
@@ -790,6 +798,9 @@
       "Black, with a 3 x 4 keypad.",
       "Part numbers start with 921P."
     ],
+    "photo": "assets/readers/hid-multiclass-se-rpk40.webp",
+    "photoSource": "https://knowledge.blub0x.com/Datasheets/Readers/HID/iCLASS_SE®/multiCLASS_SE®_Readers/RPK40",
+    "photoCredit": "Blub0x",
     "sources": [
       "https://www.hidglobal.com/products/readers/multiclass-se/rpk40",
       "https://www.shi.com/product/26920282/HID-multiCLASS-SE-RPK40",
@@ -1057,6 +1068,9 @@
       "Black or white glass with silver trim.",
       "Uncommon in North America."
     ],
+    "photo": "assets/readers/hid-signo-decor-30.webp",
+    "photoSource": "https://securitybrief.co.uk/story/hid-launches-signo-decor-reader-for-design-led-spaces",
+    "photoCredit": "SecurityBrief",
     "sources": [
       "https://www.hidglobal.com/products/signo-decor-reader-30",
       "https://www.securityinfowatch.com/access-identity/access-control/reader-units/product/55423707/hid-global-hid-introduces-signo-decor-reader-for-design-focused-spaces",
@@ -1098,6 +1112,9 @@
       "Black as standard, beige on request.",
       "About 5 inches tall."
     ],
+    "photo": "assets/readers/wavelynx-ethos-et10.webp",
+    "photoSource": "https://wavelynx.com/products/ethos-readers",
+    "photoCredit": "Wavelynx",
     "sources": [
       "https://shop.cie-group.com/files/Ethos Reader Datasheet.pdf",
       "https://uploads.vanderbiltindustries.com/general/WL-EN-Ethos-Readers-Datasheet.pdf",
@@ -1140,6 +1157,9 @@
       "Black as standard, beige on request.",
       "Light-switch-plate size."
     ],
+    "photo": "assets/readers/wavelynx-ethos-et20.webp",
+    "photoSource": "https://wavelynx.com/products/ethos-readers",
+    "photoCredit": "Wavelynx",
     "sources": [
       "https://shop.cie-group.com/files/Ethos Reader Datasheet.pdf",
       "https://uploads.vanderbiltindustries.com/general/WL-EN-Ethos-Readers-Datasheet.pdf",
@@ -1184,6 +1204,9 @@
       "Single-gang size with a keypad.",
       "Black as standard, beige on request."
     ],
+    "photo": "assets/readers/wavelynx-ethos-et25.webp",
+    "photoSource": "https://wavelynx.com/products/ethos-readers",
+    "photoCredit": "Wavelynx",
     "sources": [
       "https://shop.cie-group.com/files/Ethos Reader Datasheet.pdf",
       "https://support.wavelynx.com/en_US/technical-drawings-and-specifications/et25-technical-drawing",
@@ -1221,6 +1244,9 @@
       "A light bar across the top.",
       "Summit and Ascent share the same housing, so check the part number for \"SUMMIT\"."
     ],
+    "photo": "assets/readers/wavelynx-apex-ax10.webp",
+    "photoSource": "https://wavelynx.com/products/apex-access-reader",
+    "photoCredit": "Wavelynx",
     "sources": [
       "https://support.wavelynx.com/en_US/how-tos/apex-technical-support-guide",
       "https://shop.cie-group.com/files/Apex Reader Datasheet_no logo (OEM Version).pdf",
@@ -1259,6 +1285,9 @@
     "recognize": [
       "A keypad in a narrow mullion housing, with a light bar across the top."
     ],
+    "photo": "assets/readers/wavelynx-apex-ax15.webp",
+    "photoSource": "https://wavelynx.com/products/apex-access-reader",
+    "photoCredit": "Wavelynx",
     "sources": [
       "https://support.wavelynx.com/en_US/how-tos/apex-technical-support-guide",
       "https://shop.cie-group.com/files/Apex Reader Datasheet_no logo (OEM Version).pdf",
@@ -1298,6 +1327,9 @@
       "Light-switch-plate size with a light bar across the top.",
       "Black."
     ],
+    "photo": "assets/readers/wavelynx-apex-ax20.webp",
+    "photoSource": "https://wavelynx.com/products/apex-access-reader",
+    "photoCredit": "Wavelynx",
     "sources": [
       "https://support.wavelynx.com/en_US/how-tos/apex-technical-support-guide",
       "https://shop.cie-group.com/files/Apex Reader Datasheet_no logo (OEM Version).pdf",
@@ -1336,6 +1368,9 @@
     "recognize": [
       "Single-gang size with a keypad and a light bar across the top."
     ],
+    "photo": "assets/readers/wavelynx-apex-ax25.webp",
+    "photoSource": "https://wavelynx.com/products/apex-access-reader",
+    "photoCredit": "Wavelynx",
     "sources": [
       "https://support.wavelynx.com/en_US/how-tos/apex-technical-support-guide",
       "https://shop.cie-group.com/files/Apex Reader Datasheet_no logo (OEM Version).pdf",
@@ -1547,6 +1582,9 @@
       "Ships with both black and off-white snap-on covers.",
       "A suffix on the part number (-H, -A) tells you which card formats it reads."
     ],
+    "photo": "assets/readers/farpointe-p300.webp",
+    "photoSource": "https://jmac.com/Keri_Systems_P_300H_p/KERI-SYSTEMS-P-300H.htm",
+    "photoCredit": "jmac.com",
     "sources": [
       "https://help.kerisys.com/portal/en/kb/articles/farpointe-reader-specifications",
       "https://www.dormakaba.com/us-en/offering/products/electronic-access-data/standard-frequency-readers-credentials/rci-125khz-“pyramid”-reader-series--dk_31104",
@@ -1590,6 +1628,9 @@
       "Very thin, about 0.4 inches deep.",
       "Black and off-white snap-on covers."
     ],
+    "photo": "assets/readers/farpointe-p500.webp",
+    "photoSource": "https://kerisys.com/products/p500-h-reader",
+    "photoCredit": "Keri Systems",
     "sources": [
       "https://help.kerisys.com/portal/en/kb/articles/farpointe-reader-specifications",
       "https://www.dormakaba.com/us-en/offering/products/electronic-access-data/standard-frequency-readers-credentials/rci-125khz-“pyramid”-reader-series--dk_31104",
@@ -1812,6 +1853,9 @@
       "Switch-plate size with a keypad.",
       "Black."
     ],
+    "photo": "assets/readers/farpointe-delta64.webp",
+    "photoSource": "https://www.smartrdistribution.com/product/farpointe-data-delta-6-4-contactless-smart-card-reader-with-keypad/",
+    "photoCredit": "smartrdistribution.com",
     "sources": [
       "https://www.alphacard.com/media/files/Delta64_TDS.pdf",
       "https://www.smartrdistribution.com/product/farpointe-data-delta-6-4-contactless-smart-card-reader-with-keypad/"
@@ -1949,6 +1993,9 @@
       "Very small and thin, under half an inch deep.",
       "Black."
     ],
+    "photo": "assets/readers/keri-ms3000.webp",
+    "photoSource": "https://cookandboardman.com/keri-systems-ms-3000-proximity-reader-black",
+    "photoCredit": "cookandboardman.com",
     "sources": [
       "https://es.kerisys.com/wp-content/uploads/2020/11/MS-SeriesReaders2019DataSheet.pdf",
       "https://cookandboardman.com/keri-systems-ms-3000-proximity-reader-black"
@@ -1983,6 +2030,9 @@
     "recognize": [
       "Black as standard. Replacement covers come in cream, gray, and brown."
     ],
+    "photo": "assets/readers/schlage-mt11.webp",
+    "photoSource": "https://commercial.schlage.com/en/products/readers/mt11-multi-technology-mullion-readers.html",
+    "photoCredit": "Schlage",
     "sources": [
       "https://www.allegion.ca/content/dam/allegion-us-2/web-files/schlage/information-documents/Schlage_Multi_Technology_Readers_Data_Sheet_105354.pdf",
       "https://commercial.schlage.com/content/dam/allegion-us-2/web-files/schlage/information-documents/Schlage_Reader_Accessories_Data_Sheet_109621.pdf"
@@ -2051,6 +2101,9 @@
     "recognize": [
       "Same footprint as the MT15, with a keypad."
     ],
+    "photo": "assets/readers/schlage-mtk15.webp",
+    "photoSource": "https://www.gokeyless.com/products/schlage-mtk15-smart-card-reader",
+    "photoCredit": "gokeyless.com",
     "sources": [
       "https://www.allegion.ca/content/dam/allegion-us-2/web-files/schlage/information-documents/Schlage_Multi_Technology_Readers_Data_Sheet_105354.pdf",
       "https://commercial.schlage.com/content/dam/allegion-us-2/web-files/schlage/information-documents/Schlage_Reader_Accessories_Data_Sheet_109621.pdf",
@@ -2118,6 +2171,9 @@
     "recognize": [
       "Black or cream."
     ],
+    "photo": "assets/readers/schlage-mtb15.webp",
+    "photoSource": "https://commercial.schlage.com/en/products/readers/mtb15-mobile-enabled-multi-technology-wall-readers.html",
+    "photoCredit": "Schlage",
     "sources": [
       "https://commercial.schlage.com/content/dam/allegion-us-2/web-files/schlage/information-documents/Schlage_Mobile_Enabled_Multi_Tech_Readers_Data_Sheet_113251.pdf"
     ]
@@ -2152,6 +2208,9 @@
     "recognize": [
       "Black or cream, with a keypad."
     ],
+    "photo": "assets/readers/schlage-mtkb15.webp",
+    "photoSource": "https://commercial.schlage.com/en/products/readers/mtkb15-mobile-enabled-multi-technology-wall-readers-with-keypad.html",
+    "photoCredit": "Schlage",
     "sources": [
       "https://commercial.schlage.com/content/dam/allegion-us-2/web-files/schlage/information-documents/Schlage_Mobile_Enabled_Multi_Tech_Readers_Data_Sheet_113251.pdf",
       "https://www.adiglobaldistribution.us/Product/6S-MTKB15BLK"
@@ -2184,6 +2243,9 @@
       "Gray.",
       "Sold with an AWID logo on some versions."
     ],
+    "photo": "assets/readers/awid-sr2400.webp",
+    "photoSource": "https://allsecurityequipment.com/products/awid-sr-2400-gr-mp",
+    "photoCredit": "allsecurityequipment.com",
     "sources": [
       "https://cdn.shopify.com/s/files/1/0141/9617/8998/files/Awid_SR-2400_specs.pdf",
       "https://allsecurityequipment.com/products/awid-sr-2400-gr-mp",
@@ -2218,6 +2280,9 @@
     "recognize": [
       "Gray, switch-plate size, with a keypad."
     ],
+    "photo": "assets/readers/awid-kp6840.webp",
+    "photoSource": "https://allsecurityequipment.com/products/awid-kp-6840-gr-mp",
+    "photoCredit": "allsecurityequipment.com",
     "sources": [
       "https://cdn.shopify.com/s/files/1/0537/7916/9453/files/AWID-KP-6840-Gray-Integrated-Keypad-Proximity-Reader-Specifications-Sheet.pdf",
       "https://allsecurityequipment.com/products/awid-kp-6840-gr-mp"
@@ -2249,6 +2314,9 @@
       "Single-gang size.",
       "Four white lights in a plus sign when it powers up."
     ],
+    "photo": "assets/readers/verkada-ad31.webp",
+    "photoSource": "https://www.red-dot.org/zh/project/verkada-access-control-ad31-ac41-57626",
+    "photoCredit": "Red Dot",
     "sources": [
       "https://sourcesecurity.com/datasheets/verkada-ad31-hw-access-control-reader/co-1552977087-ga/ad31-hw.pdf",
       "https://help.verkada.com/en/articles/5152989-verkada-reader-led-behavior",
@@ -2285,6 +2353,9 @@
       "A bar at the top lights green or red on a read.",
       "Can be mounted on a single-gang plate, which makes it look like a wall reader."
     ],
+    "photo": "assets/readers/verkada-ad32.webp",
+    "photoSource": "https://www.verkada.com/blog/verkada-launches-ad32-door-reader/",
+    "photoCredit": "Verkada",
     "sources": [
       "https://www.verkada.com/blog/verkada-launches-ad32-door-reader/",
       "https://www.hunters-wholesalers.co.uk/image/descriptions/ad32-door-reader-datasheet.pdf",
@@ -2354,6 +2425,9 @@
       "Taller than the AD32 and AD33, about 5.2 inches.",
       "Black."
     ],
+    "photo": "assets/readers/verkada-ad34.webp",
+    "photoSource": "https://www.verkada.com/access-control/door-readers/ad34/",
+    "photoCredit": "Verkada",
     "sources": [
       "https://www.verkada.com/access-control/door-readers/ad34/",
       "https://www.verkada.com/blog/announcing-ad34-door-reader",
@@ -2391,6 +2465,9 @@
       "Single-gang size with a keypad.",
       "Black."
     ],
+    "photo": "assets/readers/verkada-ad64.webp",
+    "photoSource": "https://www.verkada.com/access-control/door-readers/ad64/",
+    "photoCredit": "Verkada",
     "sources": [
       "https://www.verkada.com/ca/access-control/door-readers/ad64/",
       "https://www.verkada.com/blog/announcing-ad64-door-reader/",
@@ -2429,6 +2506,9 @@
       "A dot of light in the middle with a ring of lights around it.",
       "Black. Some units carry the Openpath logo."
     ],
+    "photo": "assets/readers/alta-smart-reader-mullion.webp",
+    "photoSource": "https://avigilon.com/access-control/mullion-smart-reader",
+    "photoCredit": "Avigilon",
     "sources": [
       "https://assets.avigilon.com/documents/avigilon-smart-readers-v2-datasheet-en.pdf",
       "https://www.sourcesecurity.com/avigilon-op-r2x-mull-access-control-reader-technical-details.html",
@@ -2540,6 +2620,9 @@
     "recognize": [
       "Tall and narrow, about 8 inches, with a camera lens."
     ],
+    "photo": "assets/readers/alta-video-reader-pro.webp",
+    "photoSource": "https://www.lttpartners.com/products/avigilon-alta-op-vid-pro-rdr-video-reader-pro",
+    "photoCredit": "lttpartners.com",
     "sources": [
       "https://assets.avigilon.com/documents/avigilon-video-reader-datasheet-en.pdf",
       "https://www.lttpartners.com/products/avigilon-alta-op-vid-pro-rdr-video-reader-pro",
@@ -2575,6 +2658,9 @@
     "recognize": [
       "Tall and narrow, with a camera and a call button."
     ],
+    "photo": "assets/readers/alta-video-intercom-pro.webp",
+    "photoSource": "https://www.avigilon.com/access-control/video-intercom-reader-pro",
+    "photoCredit": "Avigilon",
     "sources": [
       "https://www.jdsecurity.com.au/wp-content/uploads/avigilon-video-intercom-reader-pro-brochure.pdf",
       "https://daywireless.com/downloads/avigilon/avigilon-video-intercom-reader-datasheet.pdf",
@@ -2937,6 +3023,9 @@
     "recognize": [
       "Black."
     ],
+    "photo": "assets/readers/paxton10-reader.webp",
+    "photoSource": "https://source.thenbs.com/product/paxton10-slimline-reader/82beP7wsZ2pPjQio8iUF8m",
+    "photoCredit": "NBS Source",
     "sources": [
       "https://www.paxton-access.com/wp-content/uploads/2020/04/DS0011-US.pdf",
       "https://source.thenbs.com/product/paxton10-slimline-reader/82beP7wsZ2pPjQio8iUF8m",
@@ -2972,6 +3061,9 @@
     "recognize": [
       "Black, with a keypad that lights up as you approach."
     ],
+    "photo": "assets/readers/paxton10-keypad.webp",
+    "photoSource": "https://www.paxton-access.com/products/paxton10-keypad-reader/",
+    "photoCredit": "Paxton",
     "sources": [
       "https://www.paxton-access.com/products/paxton10-keypad-reader/",
       "https://source.thenbs.com/product/paxton10-keypad-reader/ubkBX3pftESugeeRMn6EVn",
@@ -3041,6 +3133,9 @@
     "recognize": [
       "Black or white cover with a Paxton logo."
     ],
+    "photo": "assets/readers/paxton-net2-p50.webp",
+    "photoSource": "https://source.thenbs.com/product/proximity-reader-p50/nxzhbmbm6EaBRbUmnTGRAp",
+    "photoCredit": "NBS Source",
     "sources": [
       "https://www.paxton-access.com/wp-content/uploads/2019/03/DS1001-US.pdf",
       "https://source.thenbs.com/product/proximity-reader-p50/nxzhbmbm6EaBRbUmnTGRAp"
@@ -3109,6 +3204,9 @@
     "recognize": [
       "Black or white, or silver metal for the metal version."
     ],
+    "photo": "assets/readers/paxton-net2-kp75.webp",
+    "photoSource": "https://source.thenbs.com/product/net2-proximity-keypad-kp75/uCuB6DGLKZ4SwjcSBY46qw",
+    "photoCredit": "NBS Source",
     "sources": [
       "https://source.thenbs.com/product/net2-proximity-keypad-kp75/uCuB6DGLKZ4SwjcSBY46qw"
     ]
@@ -3145,6 +3243,9 @@
       "A glass front in a silver or gray metal frame.",
       "Very thin, about a third of an inch."
     ],
+    "photo": "assets/readers/elatec-secustos-sg30.webp",
+    "photoSource": "https://www.elatec-rfid.com/en-us/product-detail/twn4-secustos-reader-series",
+    "photoCredit": "ELATEC",
     "sources": [
       "https://www.elatec-rfid.com/fileadmin/Documents/Data-Sheet/elatec-twn4-secustos-sg30-data-sheet-en.pdf"
     ]
@@ -3423,7 +3524,10 @@
     "summary": "The single-gang ioSmart multi-technology reader with a keypad.",
     "recognize": [
       "Black, switch-plate size, with a keypad."
-    ]
+    ],
+    "photo": "assets/readers/kantech-iosmart-keypad.webp",
+    "photoSource": "https://www.jmac.com/Kantech_KT_SG_MT_KP_p/kantech-kt-sg-mt-kp.htm",
+    "photoCredit": "jmac.com"
   },
   {
     "id": "kantech-iosmart-gen2-mullion",
@@ -3568,7 +3672,10 @@
     "recognize": [
       "A scrambling keypad with a card slot.",
       "Black, and deeper than most readers, about 2.75 inches."
-    ]
+    ],
+    "photo": "assets/readers/hirsch-ts-scramblepad-sc.webp",
+    "photoSource": "https://identivdocs.atlassian.net/wiki/spaces/HBI/pages/84936039/8336+uTrust+Touch+Secure+ScramblePad+SC+Reader",
+    "photoCredit": "Identiv"
   },
   {
     "id": "hirsch-scramblefactor-sf1",
@@ -3674,7 +3781,10 @@
     "recognize": [
       "A black keypad with lit digits on the keys. Digits appear on the keys in random positions each time, so people nearby cannot learn a PIN from finger positions or key wear.",
       "Part numbers start with DS47L."
-    ]
+    ],
+    "photo": "assets/readers/hirsch-scrambleprox.webp",
+    "photoSource": "https://www.wcsecurity.com/store/products/hirsch-ds47l-spx-ts/",
+    "photoCredit": "wcsecurity.com"
   },
   {
     "id": "paxton10-vandal-reader",
@@ -3907,7 +4017,10 @@
       "madeBy": "Wavelynx",
       "madeById": "wavelynx-ethos-et10",
       "note": "PDK does not name the manufacturer. The match rests on published specifications identical to the Wavelynx Ethos line and a Wavelynx partner article that describes Wavelynx hardware and firmware for PDK."
-    }
+    },
+    "photo": "assets/readers/pdk-red-mullion-reader.webp",
+    "photoSource": "https://www.pdk.com/readers",
+    "photoCredit": "ProdataKey"
   },
   {
     "id": "pdk-red-single-gang-reader",
@@ -3949,7 +4062,10 @@
       "madeBy": "Wavelynx",
       "madeById": "wavelynx-ethos-et20",
       "note": "PDK does not name the manufacturer. The match rests on published specifications identical to the Wavelynx Ethos line and a Wavelynx partner article that describes Wavelynx hardware and firmware for PDK."
-    }
+    },
+    "photo": "assets/readers/pdk-red-single-gang-reader.webp",
+    "photoSource": "https://www.pdk.com/readers",
+    "photoCredit": "ProdataKey"
   },
   {
     "id": "pdk-red-keypad-reader",
@@ -3994,7 +4110,10 @@
       "madeBy": "Wavelynx",
       "madeById": "wavelynx-ethos-et25",
       "note": "PDK does not name the manufacturer. The match rests on published specifications identical to the Wavelynx Ethos line and a Wavelynx partner article that describes Wavelynx hardware and firmware for PDK."
-    }
+    },
+    "photo": "assets/readers/pdk-red-keypad-reader.webp",
+    "photoSource": "https://www.pdk.com/readers",
+    "photoCredit": "ProdataKey"
   },
   {
     "id": "pdk-red-reader-v2-mullion",
@@ -4167,7 +4286,10 @@
     ],
     "sources": [
       "https://www.nellyssecurity.com/pdk-mullion-proximity-card-reader-wiegand-compatible-and-weatherproof-pdk-rdrm.html"
-    ]
+    ],
+    "photo": "assets/readers/pdk-mullion-proximity-reader.webp",
+    "photoSource": "https://www.nellyssecurity.com/pdk-mullion-proximity-card-reader-wiegand-compatible-and-weatherproof-pdk-rdrm.html",
+    "photoCredit": "nellyssecurity.com"
   },
   {
     "id": "pdk-single-gang-proximity-reader",
@@ -4423,7 +4545,10 @@
     "sources": [
       "https://buildings.honeywell.com/us/en/products/by-category/access-control/readers-and-keypads/card-readers/omniprox-mullion-proximity-card-reader",
       "https://www.lifesafetycom.com/product/honeywell-op30hons-omniprox-mullion-proximity-reader-hid-compatible/"
-    ]
+    ],
+    "photo": "assets/readers/honeywell-omniprox-op30hons-mullion.webp",
+    "photoSource": "https://www.lifesafetycom.com/product/honeywell-op30hons-omniprox-mullion-proximity-reader-hid-compatible/",
+    "photoCredit": "lifesafetycom.com"
   },
   {
     "id": "honeywell-omniprox-op10hons",
@@ -4453,7 +4578,10 @@
       "https://buildings.honeywell.com/us/en/products/by-category/access-control/readers-and-keypads/card-readers/omniprox-vandal-resistantproximity-cardreader",
       "https://www.adiglobaldistribution.us/product/NC-OP10HON",
       "https://www.lumen.ca/en/products/13-datacom/07-security-video-surveillance/01-access-control-systems/07-keypads-readers/p-aG9ub3AxMGhvbnM=-honop10hons-readerproxomniprox20mini"
-    ]
+    ],
+    "photo": "assets/readers/honeywell-omniprox-op10hons.webp",
+    "photoSource": "https://www.lumen.ca/en/products/13-datacom/07-security-video-surveillance/01-access-control-systems/07-keypads-readers/p-aG9ub3AxMGhvbnM=-honop10hons-readerproxomniprox20mini",
+    "photoCredit": "lumen.ca"
   },
   {
     "id": "honeywell-omniclass-om-series",
@@ -4773,7 +4901,10 @@
     ],
     "sources": [
       "https://techspecs.ui.com/unifi/door-access/ua-g3"
-    ]
+    ],
+    "photo": "assets/readers/unifi-g3-reader.webp",
+    "photoSource": "https://techspecs.ui.com/unifi/door-access/ua-g3",
+    "photoCredit": "Ubiquiti"
   },
   {
     "id": "unifi-g2-reader",
@@ -4812,7 +4943,10 @@
     ],
     "sources": [
       "https://techspecs.ui.com/unifi/door-access/ua-g2"
-    ]
+    ],
+    "photo": "assets/readers/unifi-g2-reader.webp",
+    "photoSource": "https://techspecs.ui.com/unifi/door-access/ua-g2",
+    "photoCredit": "Ubiquiti"
   },
   {
     "id": "unifi-g3-reader-pro",
@@ -4856,7 +4990,10 @@
     ],
     "sources": [
       "https://techspecs.ui.com/unifi/door-access/ua-g3-pro"
-    ]
+    ],
+    "photo": "assets/readers/unifi-g3-reader-pro.webp",
+    "photoSource": "https://techspecs.ui.com/unifi/door-access/ua-g3-pro",
+    "photoCredit": "Ubiquiti"
   },
   {
     "id": "unifi-g2-reader-pro",
@@ -4897,7 +5034,10 @@
     ],
     "sources": [
       "https://techspecs.ui.com/unifi/door-access/ua-g2-pro"
-    ]
+    ],
+    "photo": "assets/readers/unifi-g2-reader-pro.webp",
+    "photoSource": "https://techspecs.ui.com/unifi/door-access/ua-g2-pro",
+    "photoCredit": "Ubiquiti"
   },
   {
     "id": "unifi-g3-reader-flex",
@@ -4933,7 +5073,10 @@
     ],
     "sources": [
       "https://techspecs.ui.com/unifi/door-access/ua-g3-flex"
-    ]
+    ],
+    "photo": "assets/readers/unifi-g3-reader-flex.webp",
+    "photoSource": "https://techspecs.ui.com/unifi/door-access/ua-g3-flex",
+    "photoCredit": "Ubiquiti"
   },
   {
     "id": "unifi-g3-reader-fingerprint",
@@ -4970,7 +5113,10 @@
     ],
     "sources": [
       "https://techspecs.ui.com/unifi/door-access/ua-g3-fingerprint"
-    ]
+    ],
+    "photo": "assets/readers/unifi-g3-reader-fingerprint.webp",
+    "photoSource": "https://techspecs.ui.com/unifi/door-access/ua-g3-fingerprint",
+    "photoCredit": "Ubiquiti"
   },
   {
     "id": "unifi-retrofit-reader",
@@ -5003,7 +5149,10 @@
     ],
     "sources": [
       "https://techspecs.ui.com/unifi/door-access/ua-retrofit-reader"
-    ]
+    ],
+    "photo": "assets/readers/unifi-retrofit-reader.webp",
+    "photoSource": "https://techspecs.ui.com/unifi/door-access/ua-retrofit-reader",
+    "photoCredit": "Ubiquiti"
   },
   {
     "id": "unifi-retrofit-reader-fingerprint",
@@ -5039,7 +5188,10 @@
     ],
     "sources": [
       "https://techspecs.ui.com/unifi/door-access/ua-retrofit-reader-fingerprint"
-    ]
+    ],
+    "photo": "assets/readers/unifi-retrofit-reader-fingerprint.webp",
+    "photoSource": "https://techspecs.ui.com/unifi/door-access/ua-retrofit-reader-fingerprint",
+    "photoCredit": "Ubiquiti"
   },
   {
     "id": "unifi-access-ultra",
@@ -5070,7 +5222,10 @@
     ],
     "sources": [
       "https://techspecs.ui.com/unifi/door-access/ua-ultra"
-    ]
+    ],
+    "photo": "assets/readers/unifi-access-ultra.webp",
+    "photoSource": "https://techspecs.ui.com/unifi/door-access/ua-ultra",
+    "photoCredit": "Ubiquiti"
   },
   {
     "id": "unifi-reader-lite",
@@ -5103,7 +5258,10 @@
       "https://techspecs.ui.com/unifi/door-access/ua-reader-lite",
       "https://dl.ubnt.com/qsg/UA-Lite/UA-Lite_EN.html",
       "https://techspecs.ui.com/unifi/door-access/ua-reader-lite?subcategory=all-door-access"
-    ]
+    ],
+    "photo": "assets/readers/unifi-reader-lite.webp",
+    "photoSource": "https://dl.ubnt.com/qsg/UA-Lite/UA-Lite_EN.html",
+    "photoCredit": "Ubiquiti"
   },
   {
     "id": "unifi-g3-intercom",
@@ -5142,7 +5300,10 @@
     ],
     "sources": [
       "https://techspecs.ui.com/unifi/door-access/ua-g3-intercom"
-    ]
+    ],
+    "photo": "assets/readers/unifi-g3-intercom.webp",
+    "photoSource": "https://techspecs.ui.com/unifi/door-access/ua-g3-intercom",
+    "photoCredit": "Ubiquiti"
   },
   {
     "id": "kisi-reader-pro-2",
@@ -5221,7 +5382,10 @@
     ],
     "sources": [
       "https://docs.kisi.io/access_control/hardware/readers/kisi_reader_pro_1/"
-    ]
+    ],
+    "photo": "assets/readers/kisi-reader-pro-1.webp",
+    "photoSource": "https://docs.kisi.io/access_control/hardware/readers/kisi_reader_pro_1/",
+    "photoCredit": "Kisi"
   },
   {
     "id": "rhombus-dr20",
@@ -5255,7 +5419,10 @@
     "sources": [
       "https://www.rhombus.com/access-control/door-readers/dr20/",
       "https://www.rhombus.com/files/specs/DR20.pdf"
-    ]
+    ],
+    "photo": "assets/readers/rhombus-dr20.webp",
+    "photoSource": "https://www.rhombus.com/access-control/door-readers/dr20/",
+    "photoCredit": "Rhombus"
   },
   {
     "id": "rhombus-dr40-video-intercom-reader",
@@ -5292,7 +5459,10 @@
       "https://www.rhombus.com/access-control/door-readers/dr40",
       "https://www.rhombus.com/files/specs/DR40.pdf",
       "https://www.rhombus.com/files/manuals/DR40-Manual.pdf"
-    ]
+    ],
+    "photo": "assets/readers/rhombus-dr40-video-intercom-reader.webp",
+    "photoSource": "https://www.rhombus.com/access-control/door-readers/dr40",
+    "photoCredit": "Rhombus"
   },
   {
     "id": "swiftlane-swiftreader-x",
@@ -5358,7 +5528,10 @@
       "https://device.report/axis/a4020-e",
       "https://axis.com/products/axis-a4020-e"
     ],
-    "status": "discontinued"
+    "status": "discontinued",
+    "photo": "assets/readers/axis-a4020-e-reader.webp",
+    "photoSource": "https://www.axis.com/products/axis-a4020-e",
+    "photoCredit": "Axis"
   },
   {
     "id": "axis-a4120-e-reader-with-keypad",
@@ -5395,7 +5568,10 @@
       "https://www.axis.com/dam/public/be/95/0e/datasheet-axis-a4120-e-reader-with-keypad-en-US-499650.pdf",
       "https://secure.axis.com/products/axis-a4120-e/support"
     ],
-    "status": "discontinued"
+    "status": "discontinued",
+    "photo": "assets/readers/axis-a4120-e-reader-with-keypad.webp",
+    "photoSource": "https://www.axis.com/products/axis-a4120-e",
+    "photoCredit": "Axis"
   },
   {
     "id": "isonas-rc-04-reader-controller-mullion",
@@ -5501,7 +5677,10 @@
     "sources": [
       "https://shop.butterflymx.com/products/mullion-reader",
       "https://butterflymx.com/products/access-control-system/fact-sheet/"
-    ]
+    ],
+    "photo": "assets/readers/butterflymx-mullion-reader.webp",
+    "photoSource": "https://shop.butterflymx.com/products/mullion-reader",
+    "photoCredit": "ButterflyMX"
   },
   {
     "id": "butterflymx-single-gang-reader",
@@ -5532,7 +5711,10 @@
     "sources": [
       "https://butterflymx.com/products/access-control-system/fact-sheet/",
       "https://grow.butterflymx.com/hubfs/Installers/Cut%20sheets/butterflymx-single-gang-reader-cutsheet.pdf"
-    ]
+    ],
+    "photo": "assets/readers/butterflymx-single-gang-reader.webp",
+    "photoSource": "https://butterflymx.com/products/access-control-system/fact-sheet/",
+    "photoCredit": "ButterflyMX"
   },
   {
     "id": "butterflymx-keypad-reader",
@@ -5565,7 +5747,10 @@
     ],
     "sources": [
       "https://butterflymx.com/products/access-control-system/fact-sheet/"
-    ]
+    ],
+    "photo": "assets/readers/butterflymx-keypad-reader.webp",
+    "photoSource": "https://butterflymx.com/products/access-control-system/fact-sheet/",
+    "photoCredit": "ButterflyMX"
   },
   {
     "id": "latch-r2",
@@ -5747,7 +5932,10 @@
       "https://www.verkada.com/access-control/access-station/af64/",
       "https://docs.verkada.com/docs/af64-access-station-pro-install-guide.pdf",
       "https://www.verkada.com/blog/introducing-the-af64-access-station-pro/"
-    ]
+    ],
+    "photo": "assets/readers/verkada-af64-access-station-pro.webp",
+    "photoSource": "https://www.verkada.com/access-control/access-station/af64/",
+    "photoCredit": "Verkada"
   },
   {
     "id": "suprema-xpass-2-mullion",
@@ -5788,7 +5976,10 @@
     "sources": [
       "https://www.supremainc.com/en/hardware/outdoor-compact-rfid-device-xpass-2.asp",
       "https://www.iotphils.com/products/access-control/suprema/rf-mobile-readers/xpass-2/xp2-mdpb/"
-    ]
+    ],
+    "photo": "assets/readers/suprema-xpass-2-mullion.webp",
+    "photoSource": "https://www.iotphils.com/products/access-control/suprema/rf-mobile-readers/xpass-2/xp2-mdpb/",
+    "photoCredit": "iotphils.com"
   },
   {
     "id": "suprema-xpass-2-gang-box",
@@ -6108,7 +6299,10 @@
     "sources": [
       "https://www.supremainc.com/en/hardware/ai-powered-facial-authentication-device-bioentry-w3.asp",
       "https://www.kimaldi.com/en/product/suprema-bioentry-w3-facial-recognition-with-ai-technology/"
-    ]
+    ],
+    "photo": "assets/readers/suprema-bioentry-w3.webp",
+    "photoSource": "https://www.supremainc.com/en/hardware/ai-powered-facial-authentication-device-bioentry-w3.asp",
+    "photoCredit": "Suprema"
   },
   {
     "id": "suprema-bioentry-p2",
@@ -6403,7 +6597,10 @@
     "sources": [
       "https://supremainc.com/en/hardware/versatile-intelligent-terminal-xstation2.asp",
       "https://docs.supremainc.com/en/device/xstation_2/product-specifications"
-    ]
+    ],
+    "photo": "assets/readers/suprema-x-station-2.webp",
+    "photoSource": "https://supremainc.com/en/hardware/versatile-intelligent-terminal-xstation2.asp",
+    "photoCredit": "Suprema"
   },
   {
     "id": "suprema-biostation-l2",
@@ -6941,7 +7138,10 @@
     "sources": [
       "https://www.zkteco.com/en/Access_Control/FR1200",
       "https://zkteco.com/en/FRSeries/FR1200"
-    ]
+    ],
+    "photo": "assets/readers/zkteco-fr1200.webp",
+    "photoSource": "https://www.zkteco.com/en/Access_Control/FR1200",
+    "photoCredit": "ZKTeco"
   },
   {
     "id": "zkteco-speedface-v5l",
@@ -6982,7 +7182,10 @@
     "sources": [
       "https://www.zkteco.com/en/SpeedFaceSeries/SpeedFace-V5L-Series",
       "https://cdn.tvc.mx/media/2453964/ZKTeco-SpeedFaceV5LPWIFI-Datasheet-EN.pdf"
-    ]
+    ],
+    "photo": "assets/readers/zkteco-speedface-v5l.webp",
+    "photoSource": "https://www.zkteco.com/en/SpeedFaceSeries/SpeedFace-V5L-Series",
+    "photoCredit": "ZKTeco"
   },
   {
     "id": "zkteco-proface-x",
@@ -7010,7 +7213,10 @@
     "sources": [
       "https://www.zkteco.com/en/Hybrid_BiometricHNf/ProFace_X",
       "https://cdn.shopify.com/s/files/1/0269/1088/3897/files/PRO-FACE-X.pdf"
-    ]
+    ],
+    "photo": "assets/readers/zkteco-proface-x.webp",
+    "photoSource": "https://www.zkteco.com/en/Hybrid_BiometricHNf/ProFace_X",
+    "photoCredit": "ZKTeco"
   },
   {
     "id": "hikvision-ds-k1107am",
@@ -7184,7 +7390,10 @@
     ],
     "sources": [
       "https://www.dahuasecurity.com/products/access-control-&-time-attendance/access-control/readers/asr1100b-v1"
-    ]
+    ],
+    "photo": "assets/readers/dahua-asr1100b.webp",
+    "photoSource": "https://www.dahuasecurity.com/products/access-control-&-time-attendance/access-control/readers/asr1100b-v1",
+    "photoCredit": "Dahua"
   },
   {
     "id": "dahua-asr1200e",
@@ -7218,7 +7427,10 @@
     "sources": [
       "https://www.dahuasecurity.com/products/access-control-&-time-attendance/access-control/readers/asr1200e",
       "https://www.dahuasecurity.com/products/access-control-&-time-attendance/access-control/readers/asr1200e-d"
-    ]
+    ],
+    "photo": "assets/readers/dahua-asr1200e.webp",
+    "photoSource": "https://www.dahuasecurity.com/products/access-control-&-time-attendance/access-control/readers/asr1200e",
+    "photoCredit": "Dahua"
   },
   {
     "id": "dahua-asr2100a",
@@ -7294,7 +7506,10 @@
       "https://www.dahuasecurity.com/products/discontinued-products/access-control/asi7213y",
       "https://material.dahuasecurity.com/uploads/soft/20190826/ASI7213Y-datasheet-20190822.pdf"
     ],
-    "status": "discontinued"
+    "status": "discontinued",
+    "photo": "assets/readers/dahua-asi7213y.webp",
+    "photoSource": "https://www.dahuasecurity.com/products/discontinued-products/access-control/asi7213y",
+    "photoCredit": "Dahua"
   },
   {
     "id": "dahua-asi6214s",
@@ -7328,7 +7543,10 @@
     ],
     "sources": [
       "https://www.dahuasecurity.com/au/products/access-control-&-time-attendance/ai/standalone/lite/asi6214s"
-    ]
+    ],
+    "photo": "assets/readers/dahua-asi6214s.webp",
+    "photoSource": "https://www.dahuasecurity.com/au/products/access-control-&-time-attendance/ai/standalone/lite/asi6214s",
+    "photoCredit": "Dahua"
   },
   {
     "id": "invixium-ixm-titan",
@@ -7427,7 +7645,10 @@
     "sources": [
       "https://www.alcatraz.ai/rock-x",
       "https://securitybrief.co.uk/story/alcatraz-ai-launches-rock-x-advances-biometric-security"
-    ]
+    ],
+    "photo": "assets/readers/alcatraz-ai-rock-x.webp",
+    "photoSource": "https://www.alcatraz.ai/rock-x",
+    "photoCredit": "Alcatraz AI"
   },
   {
     "id": "princeton-identity-access200",
@@ -7684,7 +7905,10 @@
       "https://www.assaabloy.com/tw/zh-tw/content-fragments/products/biometric-facial-recognition-readers/hid-amico-biometric-facial-recognition-readers/product-assets/pacs-amico-facial-recognition-reader-ds-en_1.pdf",
       "https://www.assaabloy.com/tw/zh-tw/content-fragments/products/biometric-facial-recognition-readers/hid-amico-biometric-facial-recognition-readers/product-assets/plt-07750-a.1-hid-amico-3.5-install-guide-en-web.pdf",
       "https://www.sdmmag.com/articles/105626-hid-makes-facial-biometrics-more-accessible-with-north-american-availability-of-hid-amico-readers"
-    ]
+    ],
+    "photo": "assets/readers/hid-amico-3-5.webp",
+    "photoSource": "https://www.sdmmag.com/articles/105626-hid-makes-facial-biometrics-more-accessible-with-north-american-availability-of-hid-amico-readers",
+    "photoCredit": "SDM Magazine"
   },
   {
     "id": "hid-amico-7",
@@ -7975,7 +8199,10 @@
     "sources": [
       "https://security.gallagher.com/Product-Ranges/Readers",
       "https://www.security.gallagher.com/-/media/Bynder/Security/Document/Datasheet/T-Series-Readers-Datasheet-original.pdf"
-    ]
+    ],
+    "photo": "assets/readers/gallagher-t30-keypad-reader.webp",
+    "photoSource": "https://security.gallagher.com/Product-Ranges/Readers",
+    "photoCredit": "Gallagher"
   },
   {
     "id": "gallagher-high-sec-t21-reader",
@@ -8052,7 +8279,10 @@
     ],
     "sources": [
       "https://saltosystems.com/en/products/wall-readers/design-xs-reader/"
-    ]
+    ],
+    "photo": "assets/readers/salto-design-xs-european-wall-reader.webp",
+    "photoSource": "https://saltosystems.com/en/products/wall-readers/design-xs-reader/",
+    "photoCredit": "SALTO"
   },
   {
     "id": "salto-design-xs-european-keypad-wall-reader",
@@ -8091,7 +8321,10 @@
     ],
     "sources": [
       "https://saltosystems.com/en/products/wall-readers/design-xs-reader/"
-    ]
+    ],
+    "photo": "assets/readers/salto-design-xs-european-keypad-wall-reader.webp",
+    "photoSource": "https://saltosystems.com/en/products/wall-readers/design-xs-reader/",
+    "photoCredit": "SALTO"
   },
   {
     "id": "salto-design-xs-ansi-keypad-wall-reader",
@@ -8190,7 +8423,10 @@
     ],
     "sources": [
       "https://lsc.com.au/salto-xs-ansi-wall-reader-with-hse-ble-and-mifare-desfire-rectangular-white-finish-for-cu42-and-cuc1-controllers"
-    ]
+    ],
+    "photo": "assets/readers/salto-xs4-2-0-ansi-wall-reader-wrdm0a4w.webp",
+    "photoSource": "https://lsc.com.au/salto-xs-ansi-wall-reader-with-hse-ble-and-mifare-desfire-rectangular-white-finish-for-cu42-and-cuc1-controllers",
+    "photoCredit": "lsc.com.au"
   },
   {
     "id": "nedap-upass-target",
@@ -8250,7 +8486,10 @@
     "sources": [
       "https://nortechcontrol.com/products/long-range-readers/nedap-upass-reach",
       "https://cdn.shopify.com/s/files/1/0537/7916/9453/files/Nedap-9943803-Data-Sheet.pdf"
-    ]
+    ],
+    "photo": "assets/readers/nedap-upass-reach.webp",
+    "photoSource": "https://nortechcontrol.com/products/long-range-readers/nedap-upass-reach",
+    "photoCredit": "Nortech"
   },
   {
     "id": "nedap-transit-ultimate",
@@ -8277,7 +8516,10 @@
     "sources": [
       "https://nortechcontrol.com/products/long-range-identification/long-range-readers/nedap-transit-ultimate",
       "https://cdn.shopify.com/s/files/1/1320/8633/files/RFID_9215689_Spec_Sheet.pdf"
-    ]
+    ],
+    "photo": "assets/readers/nedap-transit-ultimate.webp",
+    "photoSource": "https://nortechcontrol.com/products/long-range-identification/long-range-readers/nedap-transit-ultimate",
+    "photoCredit": "Nortech"
   },
   {
     "id": "nedap-mace-smart-reader",
@@ -8308,7 +8550,10 @@
     "sources": [
       "https://www.asmag.com/mobile/article_detail.aspx?aid=24499",
       "https://specificationonline.co.uk/articles/2018-10-31/nortech-s-mace-uses-mobile-access-technology-for-smart-people-identification"
-    ]
+    ],
+    "photo": "assets/readers/nedap-mace-smart-reader.webp",
+    "photoSource": "https://specificationonline.co.uk/articles/2018-10-31/nortech-s-mace-uses-mobile-access-technology-for-smart-people-identification",
+    "photoCredit": "specificationonline.co.uk"
   },
   {
     "id": "dormakaba-compact-reader-91-04",
@@ -8342,7 +8587,10 @@
     "sources": [
       "https://www.dormakaba.com/gb-en/offering/products/electronic-access-data/card-readers-terminals/dormakaba-compact-reader-91-04--ka_193359",
       "https://dormakaba-res.cloudinary.com/image/upload/v1745408790/dormakaba-prod/13624436312605879620-fs-compact-reader-9104-de.pdf"
-    ]
+    ],
+    "photo": "assets/readers/dormakaba-compact-reader-91-04.webp",
+    "photoSource": "https://www.dormakaba.com/gb-en/offering/products/electronic-access-data/card-readers-terminals/dormakaba-compact-reader-91-04--ka_193359",
+    "photoCredit": "dormakaba"
   },
   {
     "id": "dormakaba-compact-reader-91-10",
@@ -8377,7 +8625,10 @@
     ],
     "sources": [
       "https://www.dormakaba.com/gb-en/offering/products/electronic-access-data/card-readers-terminals/compact-reader-91-10--ka_104029"
-    ]
+    ],
+    "photo": "assets/readers/dormakaba-compact-reader-91-10.webp",
+    "photoSource": "https://www.dormakaba.com/gb-en/offering/products/electronic-access-data/card-readers-terminals/compact-reader-91-10--ka_104029",
+    "photoCredit": "dormakaba"
   },
   {
     "id": "dormakaba-compact-reader-91-12",
@@ -8415,7 +8666,10 @@
     ],
     "sources": [
       "https://www.dormakaba.com/ie-en/offering/products/electronic-access-data/card-readers-terminals/dormakaba-compact-reader-91-12--dk_4"
-    ]
+    ],
+    "photo": "assets/readers/dormakaba-compact-reader-91-12.webp",
+    "photoSource": "https://www.dormakaba.com/ie-en/offering/products/electronic-access-data/card-readers-terminals/dormakaba-compact-reader-91-12--dk_4",
+    "photoCredit": "dormakaba"
   },
   {
     "id": "dormakaba-registration-unit-90-02",
@@ -8492,7 +8746,10 @@
     "oem": {
       "madeBy": "Farpointe Data",
       "madeById": "farpointe-csr62l"
-    }
+    },
+    "photo": "assets/readers/rci-csr-6-2l-conekt-mullion-reader-and-keypad.webp",
+    "photoSource": "https://www.dormakaba.com/us-en/offering/products/electronic-access-data/high-frequency-readers-credentials/rci-csr-series-1356mhz-mobile-ready-readers--dk_30102",
+    "photoCredit": "dormakaba"
   },
   {
     "id": "rci-csr-6-4l-conekt-single-gang-reader-and-keypad",
@@ -8538,7 +8795,10 @@
     "oem": {
       "madeBy": "Farpointe Data",
       "madeById": "farpointe-csr64l"
-    }
+    },
+    "photo": "assets/readers/rci-csr-6-4l-conekt-single-gang-reader-and-keypad.webp",
+    "photoSource": "https://www.dormakaba.com/us-en/offering/products/electronic-access-data/high-frequency-readers-credentials/rci-csr-series-1356mhz-mobile-ready-readers--dk_30102",
+    "photoCredit": "dormakaba"
   },
   {
     "id": "inner-range-sifer-smart-card-reader",
@@ -8572,7 +8832,10 @@
     "sources": [
       "https://www.innerrange.com/products/user-interface/994720",
       "https://csd.com.au/ts1714996091/attachments/ProductAttachmentGroup/1/IR-994720xx%20Datasheet.pdf"
-    ]
+    ],
+    "photo": "assets/readers/inner-range-sifer-smart-card-reader.webp",
+    "photoSource": "https://www.innerrange.com/products/user-interface/994720",
+    "photoCredit": "Inner Range"
   },
   {
     "id": "inner-range-sifer-keypad-reader",
@@ -8608,7 +8871,10 @@
     "sources": [
       "https://www.innerrange.com/products/user-interface/994725",
       "https://cdn.shopify.com/s/files/1/0622/5834/8216/files/ir-994725xx_datasheet.pdf"
-    ]
+    ],
+    "photo": "assets/readers/inner-range-sifer-keypad-reader.webp",
+    "photoSource": "https://www.innerrange.com/products/user-interface/994725",
+    "photoCredit": "Inner Range"
   },
   {
     "id": "inner-range-mobile-access-reader",
@@ -8642,7 +8908,10 @@
     "sources": [
       "https://www.innerrange.com/products/user-interface/994723",
       "https://csd.com.au/ts1722484146/attachments/ProductAttachmentGroup/1/Inner%20Range%20Mobile%20Access%20Reader%20Datasheet.pdf"
-    ]
+    ],
+    "photo": "assets/readers/inner-range-mobile-access-reader.webp",
+    "photoSource": "https://www.innerrange.com/products/user-interface/994723",
+    "photoCredit": "Inner Range"
   },
   {
     "id": "inner-range-mobile-access-keypad",
@@ -8719,7 +8988,10 @@
       "madeBy": "HID Global",
       "madeById": "hid-signo-20",
       "note": "Inner Range lists these as HID Signo 20 and 20K readers loaded with its SIFER format."
-    }
+    },
+    "photo": "assets/readers/hid-hybrid-signo-20-20k-sifer-reader-inner-range.webp",
+    "photoSource": "https://www.innerrange.com/products/user-interface/hid-20-ir",
+    "photoCredit": "Inner Range"
   },
   {
     "id": "hid-hybrid-signo-40-40k-sifer-reader-inner-range",
@@ -8765,7 +9037,10 @@
       "madeBy": "HID Global",
       "madeById": "hid-signo-40",
       "note": "Inner Range lists these as HID Signo 40 and 40K readers loaded with its SIFER format."
-    }
+    },
+    "photo": "assets/readers/hid-hybrid-signo-40-40k-sifer-reader-inner-range.webp",
+    "photoSource": "https://www.innerrange.com/products/user-interface/hid-40-ir",
+    "photoCredit": "Inner Range"
   },
   {
     "id": "vanderbilt-vr20m-mf-vr50m-mf-mullion-readers",
@@ -8797,7 +9072,10 @@
     "sources": [
       "https://products-embed.vanderbiltindustries.com/access-control/products/readers/smart-card-1356mhz/vr20m-mf-ngcr-mifare-ev1-mullion-reader/documentation",
       "https://www.securityinformed.com/vanderbilt-vr20m-mf-access-control-reader-technical-details.html"
-    ]
+    ],
+    "photo": "assets/readers/vanderbilt-vr20m-mf-vr50m-mf-mullion-readers.webp",
+    "photoSource": "https://products-embed.vanderbiltindustries.com/access-control/products/readers/smart-card-1356mhz/vr20m-mf-ngcr-mifare-ev1-mullion-reader/documentation",
+    "photoCredit": "Vanderbilt"
   },
   {
     "id": "siemens-autec-rfid-mullion-reader",
@@ -9473,7 +9751,10 @@
       "https://www3.hidglobal.com/products/readers/indala/603",
       "https://cdn.shopify.com/s/files/1/0253/7553/9281/files/IND-CEM-603_Datasheet.pdf",
       "https://www.barcodefactory.com/hid-fargo/hid-proximity-readers/fp3511a"
-    ]
+    ],
+    "photo": "assets/readers/hid-indala-flexpass-slim-reader.webp",
+    "photoSource": "https://www.barcodefactory.com/hid-fargo/hid-proximity-readers/fp3511a",
+    "photoCredit": "barcodefactory.com"
   },
   {
     "id": "hid-indala-asr-503-slimline",
@@ -9727,7 +10008,10 @@
       "soldAs": [
         "Lenel OpenCard LNL-XF2110D"
       ]
-    }
+    },
+    "photo": "assets/readers/xceedid-xf2110-keypad.webp",
+    "photoSource": "https://www.securityinfowatch.com/access-identity/access-control/reader-units/product/10217822/allegion-schlage-sxf2110p-k-mid-range-keypad-proximity-card-reader",
+    "photoCredit": "SecurityInfoWatch"
   },
   {
     "id": "schlage-sm10",
@@ -9758,7 +10042,10 @@
     "sources": [
       "https://commercial.schlage.com/en/products/readers/sm10-smart-mini-mullion-readers.html",
       "https://identisys.com/products/product-details/schlage-sm10-13-56-mhz-smart-mini-mullion-readers"
-    ]
+    ],
+    "photo": "assets/readers/schlage-sm10.webp",
+    "photoSource": "https://commercial.schlage.com/en/products/readers/sm10-smart-mini-mullion-readers.html",
+    "photoCredit": "Schlage"
   },
   {
     "id": "schlage-mtms15-mtmsk15-with-magnetic-stripe",
@@ -9794,7 +10081,10 @@
     ],
     "sources": [
       "https://commercial.schlage.com/en/products/readers/mtms15-multi-technology-readers-with-magnetic-stripe.html"
-    ]
+    ],
+    "photo": "assets/readers/schlage-mtms15-mtmsk15-with-magnetic-stripe.webp",
+    "photoSource": "https://commercial.schlage.com/en/products/readers/mtms15-multi-technology-readers-with-magnetic-stripe.html",
+    "photoCredit": "Schlage"
   },
   {
     "id": "isonas-pure-ip-wiegand-reader-wall",
@@ -9934,7 +10224,10 @@
       "https://cdn.shopify.com/s/files/1/0392/1141/files/LR-2000_FAQs_v1.3.pdf",
       "https://elitegates.net/products/awid-lr-2000-long-range-avi-proximity-reader"
     ],
-    "status": "discontinued"
+    "status": "discontinued",
+    "photo": "assets/readers/awid-lr-2000.webp",
+    "photoSource": "https://elitegates.net/products/awid-lr-2000-long-range-avi-proximity-reader",
+    "photoCredit": "elitegates.net"
   },
   {
     "id": "awid-lr-3000",
@@ -9962,7 +10255,10 @@
       "https://cdn.shopify.com/s/files/1/1666/9427/files/LR-3000-brochure.pdf",
       "https://allsecurityequipment.com/products/awid-lr-3000-0-0",
       "https://buildings.honeywell.com/us/en/products/by-category/access-control/readers-and-keypads/long-range-readers/awid-reader-range"
-    ]
+    ],
+    "photo": "assets/readers/awid-lr-3000.webp",
+    "photoSource": "https://allsecurityequipment.com/products/awid-lr-3000-0-0",
+    "photoCredit": "allsecurityequipment.com"
   },
   {
     "id": "keri-nxt-3r",
@@ -9993,7 +10289,10 @@
     "sources": [
       "https://kerisys.com/products/readers/",
       "https://eu.kerisys.com/Readers"
-    ]
+    ],
+    "photo": "assets/readers/keri-nxt-3r.webp",
+    "photoSource": "https://kerisys.com/products/readers/",
+    "photoCredit": "Keri Systems"
   },
   {
     "id": "keri-nxt-6rk-keypad-reader",
@@ -10027,7 +10326,10 @@
       "https://kerisys.com/products/nxt-6rk-proximity-reader/",
       "https://help.kerisys.com/portal/en/kb/articles/nxt-6rk-data-sheet",
       "https://es.kerisys.com/wp-content/uploads/2020/11/5-19NXT-6RK-DataSheet-1.pdf"
-    ]
+    ],
+    "photo": "assets/readers/keri-nxt-6rk-keypad-reader.webp",
+    "photoSource": "https://kerisys.com/products/nxt-6rk-proximity-reader/",
+    "photoCredit": "Keri Systems"
   },
   {
     "id": "farpointe-pyramid-p-710",
@@ -10073,7 +10375,10 @@
         "Keyscan P-710",
         "RCI P-710-H-A"
       ]
-    }
+    },
+    "photo": "assets/readers/farpointe-pyramid-p-710.webp",
+    "photoSource": "https://www.dormakaba.com/us-en/offering/products/electronic-access-data/standard-frequency-readers-credentials/rci-125khz-medium-range-long-range-readers--dk_31103",
+    "photoCredit": "dormakaba"
   },
   {
     "id": "farpointe-conekt-pcr-640l",
@@ -10278,7 +10583,10 @@
       "https://dev-security.stid.com/?p=1013",
       "https://res.cloudinary.com/neuvieme-page/image/upload/stid/cdn/Flyer_Spectre_US_2023.pdf",
       "https://www.securityinfowatch.com:443/perimeter-security/physical-hardening/gates-gate-control-equipment/product/12427430/stid-spectre-automatic-vehicle-identification-reader-from-stid"
-    ]
+    ],
+    "photo": "assets/readers/stid-spectre.webp",
+    "photoSource": "https://www.securityinfowatch.com/perimeter-security/physical-hardening/gates-gate-control-equipment/product/12427430/stid-spectre-automatic-vehicle-identification-reader-from-stid",
+    "photoCredit": "SecurityInfoWatch"
   },
   {
     "id": "stid-spectre-nano",

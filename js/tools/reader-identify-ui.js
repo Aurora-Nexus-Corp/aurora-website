@@ -73,7 +73,7 @@
     var wrap = el('div', 'ra-figure' + (size ? ' ra-figure--' + size : ''));
     if (r.photo) {
       var img = el('img');
-      img.src = r.photo;
+      img.src = '../' + r.photo;
       img.alt = r.name;
       img.loading = 'lazy';
       wrap.appendChild(img);
