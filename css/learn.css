@@ -344,3 +344,6 @@
   .rd-dl dd { margin-bottom: var(--spacing-2); }
 }
 .learn-sources a { overflow-wrap: anywhere; }
+.rd-figure { margin: 0; flex: none; }
+.rd-photo-credit { margin-top: var(--spacing-1); color: rgb(var(--color-text-secondary)); font-size: var(--font-size-xs); }
+.rd-photo-credit a { color: inherit; }

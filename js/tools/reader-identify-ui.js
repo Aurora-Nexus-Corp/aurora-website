@@ -383,7 +383,19 @@
     crumbEl.textContent = r.name;
 
     var top = el('div', 'rd-top');
-    top.appendChild(illustration(r, 'lg'));
+    var fig = el('figure', 'rd-figure');
+    fig.appendChild(illustration(r, 'lg'));
+    if (r.photo && r.photoSource) {
+      var cap = el('figcaption', 'rd-photo-credit');
+      cap.appendChild(document.createTextNode('Image: '));
+      var pa = el('a', null, (r.photoCredit || r.maker));
+      pa.href = r.photoSource;
+      pa.target = '_blank';
+      pa.rel = 'noopener';
+      cap.appendChild(pa);
+      fig.appendChild(cap);
+    }
+    top.appendChild(fig);
     var facts = el('div', 'rd-facts');
     var dl = el('dl', 'rd-dl');
     function fact(k, v) { if (!v) return; dl.appendChild(el('dt', null, k)); dl.appendChild(el('dd', null, v)); }
