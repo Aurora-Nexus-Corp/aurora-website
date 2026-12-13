@@ -66,6 +66,17 @@ test('OEM records are well formed and sourced', function () {
     assert.ok(r.sources && r.sources.length, r.id + ' OEM claim without sources');
   });
 });
+test('photos exist on disk and credit an https source page', function () {
+  var fs = require('fs');
+  var path = require('path');
+  catalog.readers.forEach(function (r) {
+    if (!r.photo) return;
+    assert.strictEqual(r.photo, 'assets/readers/' + r.id + '.webp', r.id + ' photo path');
+    assert.ok(fs.existsSync(path.join(__dirname, '..', r.photo)), r.id + ' photo file missing');
+    assert.ok(/^https:\/\//.test(r.photoSource || ''), r.id + ' photoSource');
+    assert.ok(r.photoCredit, r.id + ' photoCredit');
+  });
+});
 test('every reader renders as an SVG drawing', function () {
   catalog.readers.forEach(function (r) {
     var svg = art.render(r);
