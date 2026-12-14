@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Stop hook: if JavaScript or HTML changed since the last commit, run the same
-# checks CI runs (syntax check, tests, internal links). On failure, the output
+# checks CI runs: syntax check and every tests/*.test.js, which includes the
+# internal link check. On failure, the output
 # goes to stderr and the hook exits 2 so the agent keeps working and fixes it.
 set -u
 
@@ -40,11 +41,6 @@ for f in tests/*.test.js; do
     report+="Test failure in $f:"$'\n'"$detail"$'\n'
   fi
 done
-
-if ! out="$(node tests/internal-links.test.js 2>&1)"; then
-  failed=1
-  report+="Broken internal links:"$'\n'"$(printf '%s\n' "$out" | grep '^FAIL' | head -40)"$'\n'
-fi
 
 if [ "$failed" -ne 0 ]; then
   echo "Checks failed for changed files. Fix these before finishing:" >&2
