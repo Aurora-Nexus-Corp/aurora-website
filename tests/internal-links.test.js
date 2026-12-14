@@ -29,7 +29,9 @@ function targetExists(fromFile, url) {
   var clean = url.split('#')[0].split('?')[0];
   if (clean === '') return true;
   var base = clean.charAt(0) === '/' ? ROOT : path.dirname(fromFile);
-  var target = path.join(base, decodeURIComponent(clean));
+  var decoded;
+  try { decoded = decodeURIComponent(clean); } catch (e) { return false; }
+  var target = path.join(base, decoded);
   if (!fs.existsSync(target)) return false;
   if (fs.statSync(target).isDirectory()) return fs.existsSync(path.join(target, 'index.html'));
   return true;

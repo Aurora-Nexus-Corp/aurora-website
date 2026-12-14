@@ -24,8 +24,13 @@ There is nothing to install or build, and no linter or type checker. Run everyth
 | Task | Command |
 | --- | --- |
 | Run locally | `python3 -m http.server 8000 --bind 127.0.0.1` then open http://localhost:8000/ |
-| Test | `for f in tests/*.test.js; do node "$f" \|\| echo "FAILED: $f"; done` |
 | Syntax check JS | `for f in js/*.js js/tools/*.js tests/*.js; do node --check "$f"; done` |
+
+Run all tests (the same loop CI runs; it exits non-zero if any test file fails):
+
+```sh
+status=0; for f in tests/*.test.js; do node "$f" || status=1; done; exit $status
+```
 
 Each test file exits non-zero on failure. `tests/internal-links.test.js` checks that every relative `href` and `src` in the HTML points to a file that exists; pass file names to check only those pages.
 
@@ -64,7 +69,7 @@ Serve the site over HTTP rather than opening files directly, so relative paths, 
 ## CI and agent hooks
 
 - CI (`.github/workflows/ci.yml`) runs on every pull request to `main` and every push to `main`: the JavaScript syntax check and every `tests/*.test.js`, on Node 26. A pull request should not be merged while CI is failing.
-- Claude Code hooks (`.claude/settings.json`, scripts in `.claude/hooks/`) run the same checks during a session. After each edit, `check-edited-file.sh` syntax checks an edited `.js` file or link checks an edited `.html` file. Before the agent finishes, `check-before-stop.sh` runs the full CI checks if any `.js` or `.html` file changed since the last commit (about 10 seconds). A failing hook exits with code 2 and its message goes back to the agent to fix.
+- Claude Code hooks (`.claude/settings.json`, scripts in `.claude/hooks/`) run the same checks during a session. After each edit, `check-edited-file.sh` syntax checks an edited `.js` file or link checks an edited `.html` file. Before the agent finishes, `check-before-stop.sh` runs the full CI checks if any `.js` or `.html` file changed on the branch (committed or not) or any file was deleted or renamed (about 10 seconds). A failing hook exits with code 2 and its message goes back to the agent to fix.
 - Other agents do not run these hooks. Run the test and syntax check commands yourself before opening a pull request.
 
 ## Environment

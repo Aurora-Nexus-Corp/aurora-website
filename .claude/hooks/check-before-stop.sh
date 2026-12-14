@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Stop hook: if JavaScript or HTML changed since the last commit, run the same
+# Stop hook: if JavaScript or HTML changed on this branch, or any file was
+# deleted or renamed (which can break links), run the same
 # checks CI runs: syntax check and every tests/*.test.js, which includes the
 # internal link check. On failure, the output
 # goes to stderr and the hook exits 2 so the agent keeps working and fixes it.
@@ -20,8 +21,17 @@ active="$(printf '%s' "$input" | node -e '
 cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
 git rev-parse --verify -q HEAD >/dev/null 2>&1 || exit 0
 
-changed="$( { git diff --name-only HEAD; git ls-files --others --exclude-standard; } | grep -E '\.(js|html)$' | grep -v '^vendor/' )"
-[ -n "$changed" ] || exit 0
+# Compare against where this branch left main, so committed work counts too.
+# git diff <base> covers commits since the base plus uncommitted edits.
+base="$(git merge-base HEAD origin/main 2>/dev/null || echo HEAD)"
+changes="$( { git diff --name-status "$base"; git ls-files --others --exclude-standard | sed 's/^/A\t/'; } )"
+[ -n "$changes" ] || exit 0
+
+relevant="$(printf '%s\n' "$changes" | awk -F'\t' '
+  $1 ~ /^[DR]/ { print; next }
+  $NF ~ /\.(js|html)$/ && $NF !~ /^vendor\// { print }
+')"
+[ -n "$relevant" ] || exit 0
 
 failed=0
 report=""
