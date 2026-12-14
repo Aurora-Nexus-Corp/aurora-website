@@ -6,7 +6,7 @@ Guidance for coding agents working in this repository. It adds to any global age
 
 The public marketing website for Aurora Nexus (www.auroranexus.ai). Aurora Nexus builds software for security integration businesses. Visitors are security integrators, their technicians, prospective beta users, and partners. The site describes the products, hosts legal and policy pages, takes contact requests, and holds unlisted learning pages and prototype tools about access control credentials and readers.
 
-This repository is public. Every committed file is visible on GitHub and is also served on the live site (see Deployment).
+This repository is public. Every committed file is visible on GitHub and is also served on the live site, including `.github/` and `.claude/`.
 
 ## Tech stack
 
@@ -19,33 +19,33 @@ This repository is public. Every committed file is visible on GitHub and is also
 
 ## Commands
 
-There is nothing to install and nothing to build. Run everything from the repository root.
+There is nothing to install or build, and no linter or type checker. Run everything from the repository root.
 
 | Task | Command |
 | --- | --- |
-| Install | None required |
 | Run locally | `python3 -m http.server 8000 --bind 127.0.0.1` then open http://localhost:8000/ |
-| Test | `node tests/credential-compat.test.js` and `node tests/reader-catalog.test.js` (each exits non-zero on any failure) |
 | Syntax check JS | `for f in js/*.js js/tools/*.js tests/*.js; do node --check "$f"; done` |
-| Lint | None configured |
-| Type-check | None configured (plain JavaScript) |
-| Build | None (files are served as committed) |
+
+Run all tests (the same loop CI runs; it exits non-zero if any test file fails):
+
+```sh
+status=0; for f in tests/*.test.js; do node "$f" || status=1; done; exit $status
+```
+
+Each test file exits non-zero on failure. `tests/internal-links.test.js` checks that every relative `href` and `src` in the HTML points to a file that exists; pass file names to check only those pages.
 
 Serve the site over HTTP rather than opening files directly, so relative paths, `localStorage`, and the contact form script behave as they do in production. Any static file server works; Python is used above because it needs no install.
 
 ## Folder structure
 
-- `*.html` (root) - one file per page: `index.html`, product pages (`digital-security-planner.html`, `aurora-verify.html`, `nexus-erp.html`, `labs.html`, `beta-preview.html`), company pages (`about.html`, `contact.html`, `security.html`), and legal or policy pages (`privacy-policy.html`, `terms-of-service.html`, `beta-terms.html`, `subprocessors.html`, `workplace-policy.html`, `vaccine-policy.html`).
+- `*.html` (root) - one file per page. Legal and policy pages are `privacy-policy.html`, `terms-of-service.html`, `beta-terms.html`, `subprocessors.html`, `workplace-policy.html`, and `vaccine-policy.html`.
 - `learn/` - unlisted Learn section. `learn/index.html` is the front door (topic cards, planned topics shown as coming soon); `access-control.html` and `credentials-and-readers.html` are section pages; guides sit flat in the folder; `identify-your-reader.html` and `reader.html?id=` are the reader identification tool. Pages sit one folder down, so asset paths use `../`.
 - `credential-compatibility.html` - unlisted credential and reader compatibility checker and migration planner (prototype).
 - `css/styles.css` - site layout layer. `css/learn.css` - learn pages. `css/tools.css` - prototype tools.
 - `js/main.js` - shared behavior: mobile navigation, header, contact form submission.
 - `js/tools/reader-catalog.js` - physical reader models for the identification tool (appearance fields only where sourced; missing means not confirmed; `oem` records the real manufacturer of rebranded readers, only with a cited source; `photo` points to `assets/readers/<id>.webp` and must carry `photoSource` and `photoCredit`). `js/tools/reader-art.js` - draws readers from catalog attributes. `js/tools/reader-identify-ui.js` - filter and detail page UI.
 - `js/tools/credential-data.js` - compatibility data (technology level only). `js/tools/credential-compat.js` - pure logic, runs in the browser and in Node. `js/tools/credential-tool-ui.js` - DOM and UI for the tool.
-- `tests/credential-compat.test.js` - data integrity and logic tests for the compatibility tool. `tests/reader-catalog.test.js` - integrity tests for the reader catalog.
 - `vendor/aurora/` - compiled design system CSS and JS. Do not edit by hand.
-- `assets/brand/` - logos and icons. `assets/dsp/` - product screenshots and lockups.
-- `CNAME`, `.nojekyll`, `favicon.ico` - GitHub Pages configuration and site icon.
 
 ## Conventions and patterns
 
@@ -59,12 +59,18 @@ Serve the site over HTTP rather than opening files directly, so relative paths, 
 
 ## Known pitfalls
 
-- Merging to `main` publishes to the live site within minutes. There is no staging environment and no CI check before deploy.
+- Merging to `main` publishes to the live site within minutes. There is no staging environment; CI is the only check before deploy.
 - Every file in the repository is publicly served, including `README.md`, `AGENTS.md`, `tests/`, and anything else committed. Never commit drafts, notes, or files that are not meant to be public.
 - Unlisted pages (`learn/` and `credential-compatibility.html`, also `beta-preview.html`) carry `<meta name="robots" content="noindex, nofollow">` and are not linked from the main navigation. Do not remove the robots tag or add navigation links unless the launch has been approved.
 - Pages in `learn/` use `../` relative paths. Copying markup between root pages and `learn/` pages without adjusting paths breaks styles and scripts.
-- There is no linter, formatter, or CI. Run the test and syntax check commands above yourself before opening a pull request, and check changed pages in a browser in both light and dark mode and at mobile width.
+- CI and the hooks do not check layout or appearance. Check changed pages in a browser in both light and dark mode and at mobile width.
 - There is no `.gitignore`. Check `git status` before committing so stray files (such as editor files, screenshots, or `.DS_Store`) are not committed and published.
+
+## CI and agent hooks
+
+- CI (`.github/workflows/ci.yml`) runs on every pull request to `main` and every push to `main`: the JavaScript syntax check and every `tests/*.test.js`, on Node 26. A pull request should not be merged while CI is failing.
+- Claude Code hooks (`.claude/settings.json`, scripts in `.claude/hooks/`) run the same checks during a session. After each edit, `check-edited-file.sh` syntax checks an edited `.js` file or link checks an edited `.html` file. Before the agent finishes, `check-before-stop.sh` runs the full CI checks if any `.js` or `.html` file changed on the branch (committed or not) or any file was deleted or renamed (about 10 seconds). A failing hook exits with code 2 and its message goes back to the agent to fix.
+- Other agents do not run these hooks. Run the test and syntax check commands yourself before opening a pull request.
 
 ## Environment
 
@@ -77,10 +83,10 @@ No environment variables are required. The site has no server-side code, no API 
 
 ## Never do these
 
-- Never push or commit directly to `main`, and never merge a pull request. `main` is protected and merging deploys to production.
-- Never change `CNAME`, `.nojekyll`, the GitHub Pages settings, or DNS.
-- Never commit secrets, credentials, tokens, `.env` files, or any private information. This repository and its site are public.
-- Never add customer names, internal hostnames, internal process details, pricing, or unreleased product information to any file.
-- Never change the contact form destination, legal or policy page wording, or customer-facing product claims without product approval.
-- Never add a framework, build tool, package manager, analytics, or new third-party script without architecture approval.
-- Never edit files in `vendor/aurora/` by hand.
+- Do not push or commit directly to `main`, and do not merge pull requests. Merging deploys to production, so a person approves every merge.
+- Do not change `CNAME`, `.nojekyll`, the GitHub Pages settings, or DNS. They control whether the live site resolves and serves at all.
+- Do not commit secrets, credentials, tokens, `.env` files, or private information. The repository and the site are both public.
+- Do not add customer names, internal hostnames, internal process details, pricing, or unreleased product information to any file, for the same reason.
+- Change the contact form destination, legal or policy wording, or customer-facing product claims only with product approval. These are commitments to customers.
+- Add a framework, build tool, package manager, analytics, or new third-party script only with architecture approval. The site is deliberately dependency-free.
+- Do not edit files in `vendor/aurora/` by hand. They are build output from the design system repository and are replaced on each update.
