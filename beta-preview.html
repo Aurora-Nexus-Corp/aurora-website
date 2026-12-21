@@ -815,29 +815,32 @@
         </div>
         <div class="bp-panel-body">
           <div role="tablist" aria-label="Release roadmap milestones" class="bp-ms-grid">
-            <button type="button" role="tab" aria-selected="true" data-milestone="private" class="bp-ms-btn">
+            <button type="button" role="tab" id="ms-tab-private" aria-selected="true" aria-controls="ms-panel" tabindex="0" data-milestone="private" class="bp-ms-btn">
               <div class="bp-row">
-                <span style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-primary)); text-transform:uppercase;">v0.1.0 &middot; Live now</span>
-                <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">Current milestone</span>
+                <span data-milestone-eyebrow style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-primary)); text-transform:uppercase;">v0.1.0 &middot; Live now</span>
+                <span data-current-badge class="an-badge an-badge--subtle an-badge--primary an-badge--sm">Current milestone</span>
               </div>
               <strong style="font-size:var(--font-size-md); color:rgb(var(--color-text-primary));">Private beta &middot; Dec 7</strong>
               <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">End-to-end design, AI assistant, revisions, BOM &amp; read-only MCP</span>
             </button>
 
-            <button type="button" role="tab" aria-selected="false" data-milestone="public" class="bp-ms-btn">
-              <span style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-accent)); text-transform:uppercase;">v0.2.0 &middot; MVP</span>
+            <button type="button" role="tab" id="ms-tab-public" aria-selected="false" aria-controls="ms-panel" tabindex="-1" data-milestone="public" class="bp-ms-btn">
+              <div class="bp-row">
+                <span data-milestone-eyebrow style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-accent)); text-transform:uppercase;">v0.2.0 &middot; MVP</span>
+                <span data-current-badge class="an-badge an-badge--subtle an-badge--primary an-badge--sm" hidden>Current milestone</span>
+              </div>
               <strong style="font-size:var(--font-size-md); color:rgb(var(--color-text-primary));">Public beta &middot; Jan 13</strong>
               <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">Guest access, compatibility checks &amp; read/write MCP</span>
             </button>
 
-            <button type="button" role="tab" aria-selected="false" data-milestone="launch" class="bp-ms-btn">
+            <button type="button" role="tab" id="ms-tab-launch" aria-selected="false" aria-controls="ms-panel" tabindex="-1" data-milestone="launch" class="bp-ms-btn">
               <span style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-text-secondary)); text-transform:uppercase;">Anticipated launch &middot; Pre-ISC West</span>
               <strong style="font-size:var(--font-size-md); color:rgb(var(--color-text-primary));">Full launch &middot; Apr 5</strong>
               <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">Building beyond design into proposals, projects, and installed base</span>
             </button>
           </div>
 
-          <div class="bp-ms-detail">
+          <div id="ms-panel" role="tabpanel" aria-labelledby="ms-tab-private" tabindex="0" class="bp-ms-detail">
             <div class="bp-row" style="flex-wrap:wrap; padding-bottom:0.75rem; border-bottom:1px solid rgb(var(--color-border-default));">
               <div>
                 <h3 id="ms-title" style="font-size:var(--font-size-md); margin:0;"></h3>
@@ -928,16 +931,23 @@
   <script src="vendor/aurora/aurora.min.js"></script>
   <script src="js/main.js"></script>
   <script>
-    // 1. Live status label
+    // 1. Unified release state & live status label
+    var PUBLIC_BETA_TARGET = new Date('2027-01-13T00:00:00-05:00').getTime();
+    var RELEASE_DIFF = PUBLIC_BETA_TARGET - Date.now();
+    var CURRENT_MILESTONE = RELEASE_DIFF > 0 ? 'private' : 'public';
+
     (function updateCountdown() {
-      var target = new Date('2027-01-13T00:00:00-05:00').getTime();
-      var diff = target - Date.now();
       var el = document.getElementById('countdown-label');
-      if (diff > 0) {
-        var days = Math.floor(diff / 86400000);
-        el.textContent = 'Private beta is live - Public beta opens Jan 13 (' + days + 'd away)';
+      if (RELEASE_DIFF > 0) {
+        var days = Math.floor(RELEASE_DIFF / 86400000);
+        if (days > 0) {
+          el.textContent = 'Private beta is live - Public beta opens Jan 13 (' + days + 'd away)';
+        } else {
+          var hours = Math.max(1, Math.ceil(RELEASE_DIFF / 3600000));
+          el.textContent = 'Private beta is live - Public beta opens Jan 13 (' + hours + 'h away)';
+        }
       } else {
-        el.textContent = 'Digital Security Planner beta is live';
+        el.textContent = 'Public beta is live - free through April 5, 2027';
       }
     })();
 
@@ -1255,25 +1265,25 @@
     // 5. Roadmap Stepper (April 5 focuses on future vision built on top of DSP, no specific launch checklist)
     var milestones = {
       private: {
-        title: 'Private beta · Live now (v0.1.0)',
+        title: CURRENT_MILESTONE === 'private' ? 'Private beta · Live now (v0.1.0)' : 'Private beta · December 7, 2026 (v0.1.0)',
         subtitle: 'Take a real security Design from Customer and Site intake all the way to exported Drawings and an exportable Bill of Materials.',
-        badge: 'Invitation-only · Free during beta',
+        badge: CURRENT_MILESTONE === 'private' ? 'Invitation-only · Free during beta' : 'Shipped · Dec 7, 2026',
         items: [
           ['Customers, Sites & CAD/PDF Backgrounds', 'Structured Customer and Site database with PDF, PNG, JPG, and CAD (DXF/DWG) Backgrounds - including CAD layer toggles, Drawing Layers, and draggable Scale handles.'],
           ['Component-level Elements, Assemblies & AI Assistant', 'Drop a Door Element and track its reader, lock, DPS, and REX as distinct BOM Components; create Custom Element Types and Organization Assemblies; run Trace walls and Cable elements in the AI Assistant.'],
-          ['Live collaboration, Comments & Revisions', 'Work together on the Current Revision with live presence, threaded resolvable Comments, tablet mode with Element photos, and visual Revision comparisons with BOM deltas.'],
+          ['Live collaboration, Comments & Revisions', 'Work together on the Current Revision with live presence, threaded resolvable Comments, Displaced Element confirmation when a Background is replaced, tablet mode with Element photos, and visual Revision comparisons with BOM deltas.'],
           ['Exportable BOM, PDF, DXF & Bluebeam', 'Export vector PDFs with Symbol legends and title blocks, AutoCAD DXF overlays, Bluebeam Revu markups (in trial), and Excel (.xlsx) or CSV Bills of Materials with MSRP totals and unplaced Supplies.'],
           ['Global Catalog & CSV/Excel import', 'Specify hardware from the built-in Global Catalog (including over 1,000 manufacturer product photos) or import up to 5,000 Custom Products via CSV or Excel.'],
           ['Read-only MCP server', 'Connect Claude or ChatGPT via OAuth 2.1 MCP (/mcp) to query your Designs, Revisions, and Bills of Materials under your exact Role and Organization boundary.']
         ]
       },
       public: {
-        title: 'Public beta (MVP) · January 13, 2027 (v0.2.0)',
+        title: CURRENT_MILESTONE === 'public' ? 'Public beta (MVP) · Live now (v0.2.0)' : 'Public beta (MVP) · January 13, 2027 (v0.2.0)',
         subtitle: 'Opening to electronic security and low-voltage integrators across North America - completing the collaborative design workflow and locking the API contract.',
         badge: 'Open access · Free through Apr 5',
         items: [
           ['Customer Guest Access', 'Share Designs cleanly with Customers and reviewers using scoped Guest Links and internal vs. guest-visible Comment controls.'],
-          ['Reissued Background alignment', 'Align updated architectural sheets onto existing Drawings and confirm displaced Element positions.'],
+          ['Reissued Background alignment', 'Align updated architectural sheets onto existing Drawings.'],
           ['Hardware & compatibility checks', 'Validate mount compatibility and credential-to-reader pairings directly on your Design.'],
           ['Write-capable MCP & BYO AI', 'Let AI assistants build and update Designs through confirmed write tools with Audit Entries, plus bring-your-own AI model support.'],
           ['Server Drawing sets & SSO sign-in', 'Generate multi-Drawing sets on the server and sign in with Google or Microsoft accounts.']
@@ -1292,8 +1302,41 @@
       }
     };
 
-    function renderMilestone(key) {
-      var m = milestones[key];
+    var milestoneTabs = Array.prototype.slice.call(document.querySelectorAll('.bp-ms-btn'));
+    var milestonePanel = document.getElementById('ms-panel');
+
+    (function syncCurrentMilestoneBadges() {
+      milestoneTabs.forEach(function (btn) {
+        var key = btn.dataset.milestone;
+        var badge = btn.querySelector('[data-current-badge]');
+        var eyebrow = btn.querySelector('[data-milestone-eyebrow]');
+        if (badge) {
+          badge.hidden = key !== CURRENT_MILESTONE;
+        }
+        if (eyebrow && key === 'private') {
+          eyebrow.textContent = CURRENT_MILESTONE === 'private' ? 'v0.1.0 · Live now' : 'v0.1.0 · Shipped';
+        }
+        if (eyebrow && key === 'public') {
+          eyebrow.textContent = CURRENT_MILESTONE === 'public' ? 'v0.2.0 · Live now' : 'v0.2.0 · MVP';
+        }
+      });
+    })();
+
+    function selectMilestone(key, moveFocus) {
+      var m = milestones[key] || milestones.private;
+      milestoneTabs.forEach(function (btn) {
+        var isSelected = btn.dataset.milestone === key;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+        if (isSelected) {
+          if (milestonePanel && btn.id) {
+            milestonePanel.setAttribute('aria-labelledby', btn.id);
+          }
+          if (moveFocus) {
+            btn.focus();
+          }
+        }
+      });
       document.getElementById('ms-title').textContent = m.title;
       document.getElementById('ms-subtitle').textContent = m.subtitle;
       document.getElementById('ms-badge').textContent = m.badge;
@@ -1301,13 +1344,29 @@
         return '<div class="bp-ms-card"><strong>' + pair[0] + '</strong><span>' + pair[1] + '</span></div>';
       }).join('');
     }
-    document.querySelectorAll('.bp-ms-btn').forEach(function (btn) {
+
+    milestoneTabs.forEach(function (btn, idx) {
       btn.addEventListener('click', function () {
-        document.querySelectorAll('.bp-ms-btn').forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
-        renderMilestone(btn.dataset.milestone);
+        selectMilestone(btn.dataset.milestone, false);
+      });
+      btn.addEventListener('keydown', function (e) {
+        var nextIdx = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          nextIdx = (idx + 1) % milestoneTabs.length;
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          nextIdx = (idx - 1 + milestoneTabs.length) % milestoneTabs.length;
+        } else if (e.key === 'Home') {
+          nextIdx = 0;
+        } else if (e.key === 'End') {
+          nextIdx = milestoneTabs.length - 1;
+        }
+        if (nextIdx !== null) {
+          e.preventDefault();
+          selectMilestone(milestoneTabs[nextIdx].dataset.milestone, true);
+        }
       });
     });
-    renderMilestone('private');
+    selectMilestone(CURRENT_MILESTONE, false);
 
     // 6. Interactive MCP Prompt Switcher
     var mcpResponses = {
