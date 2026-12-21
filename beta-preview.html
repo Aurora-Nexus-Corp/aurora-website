@@ -1279,7 +1279,7 @@
           ['Customers, Sites & CAD/PDF Backgrounds', 'Structured Customer and Site database with PDF, PNG, JPG, and CAD (DXF/DWG) Backgrounds - including CAD layer toggles, Drawing Layers, and draggable Scale handles.'],
           ['Component-level Elements, Assemblies & AI Assistant', 'Drop a Door Element and track its reader, lock, DPS, and REX as distinct BOM Components; create Custom Element Types and Organization Assemblies; run Trace walls and Cable elements in the AI Assistant.'],
           ['Live collaboration, Comments & Revisions', 'Work together on the Current Revision with live presence, threaded resolvable Comments, Displaced Element confirmation when a Background is replaced, tablet mode with Element photos, and visual Revision comparisons with BOM deltas.'],
-          ['Exportable BOM, PDF, DXF & Bluebeam', 'Export vector PDFs with Symbol legends and title blocks, AutoCAD DXF overlays, Bluebeam Revu markups (in trial), and Excel (.xlsx) or CSV Bills of Materials with MSRP totals and unplaced Supplies.'],
+          ['Exportable BOM, PDF, DXF & Bluebeam', 'Export vector PDFs with Symbol legends and title blocks, AutoCAD DXF overlays, Bluebeam Revu markups (in trial), and Excel (.xlsx) or CSV Bills of Materials with MSRP totals and unplaced Software and Consumables.'],
           ['Global Catalog & CSV/Excel import', 'Specify hardware from the built-in Global Catalog (including over 1,000 manufacturer product photos) or import up to 5,000 Custom Products via CSV or Excel.'],
           ['Read-only MCP server', 'Connect Claude or ChatGPT via OAuth 2.1 MCP (/mcp) to query your Designs, Revisions, and Bills of Materials under your exact Role and Organization boundary.']
         ]
@@ -1432,7 +1432,7 @@
           '<li><strong style="color:rgb(var(--color-text-primary));">Cable totals:</strong> 212\' 6" Cat6A (3 runs) &middot; 67\' 4" composite access cable (1 run)</li></ul>'
       },
       diff: {
-        tool: 'list_revisions + get_bill_of_materials',
+        tool: 'list_revisions + list_elements + get_bill_of_materials',
         html: '<p style="margin:0 0 0.5rem;">Between <strong>Revision 1</strong> and <strong>Revision 2</strong> on A1.01:</p>' +
           '<ul style="margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:0.25rem; color:rgb(var(--color-text-secondary));">' +
           '<li><strong style="color:#059669;">+ Added:</strong> CAM-05 (Warehouse staging) + 1 ceiling mount + 68\' 0" Cat6A run to MDF-01</li>' +
