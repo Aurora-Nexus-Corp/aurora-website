@@ -1313,7 +1313,7 @@ main :where(p, li, .trust-callout, .hero-meta__item) a:not(.an-btn):not(.nav-lin
   .trust-callout,
   .section-header--split,
   .walkthrough__caption {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-6);
   }
 
