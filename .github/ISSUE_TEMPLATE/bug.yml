@@ -1,0 +1,33 @@
+name: Bug
+description: Something is broken.
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what should have happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the page URL, the browser, and the screen width or device.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Errors, logs or screenshots. Do not paste keys, tokens or customer data.
+  - type: input
+    id: confluence-page
+    attributes:
+      label: Confluence SD page
+      description: The page in Confluence space SD that says how this should work, or "none".
+      placeholder: "https://auroranexus.atlassian.net/wiki/spaces/SD/pages/... or none"
+  - type: textarea
+    id: related
+    attributes:
+      label: Related issues
+      description: Issues about the same behavior, or "none found".
