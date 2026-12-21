@@ -537,7 +537,7 @@
 
         <h1>Live preview of Digital Security Planner</h1>
         <p class="bp-hero-lead">
-          Try a live preview of Digital Security Planner right here. Drag a camera's coverage handles on the drawing below to see walls block its field of view in real time, flip through real screenshots from the app, and explore our roadmap from the active <strong>Private beta</strong> to <strong>Public beta on January 13</strong> and our anticipated <strong>April 5</strong> launch.
+          Try a live preview of Digital Security Planner right here. Drag a camera's coverage handles on the drawing below to see walls block its field of view in real time, flip through real screenshots from the app, and explore our roadmap from <strong>Private beta</strong> to <strong>Public beta on January 13</strong> and our anticipated <strong>April 5</strong> launch.
         </p>
 
         <div class="bp-pills">
@@ -933,23 +933,30 @@
   <script>
     // 1. Unified release state & live status label
     var PUBLIC_BETA_TARGET = new Date('2027-01-13T00:00:00-05:00').getTime();
-    var RELEASE_DIFF = PUBLIC_BETA_TARGET - Date.now();
-    var CURRENT_MILESTONE = RELEASE_DIFF > 0 ? 'private' : 'public';
 
-    (function updateCountdown() {
+    function getReleaseState(nowMs) {
+      var diff = PUBLIC_BETA_TARGET - nowMs;
+      return {
+        diff: diff,
+        currentMilestone: diff > 0 ? 'private' : 'public'
+      };
+    }
+
+    function updateCountdown(diff) {
       var el = document.getElementById('countdown-label');
-      if (RELEASE_DIFF > 0) {
-        var days = Math.floor(RELEASE_DIFF / 86400000);
+      if (!el) return;
+      if (diff > 0) {
+        var days = Math.floor(diff / 86400000);
         if (days > 0) {
           el.textContent = 'Private beta is live - Public beta opens Jan 13 (' + days + 'd away)';
         } else {
-          var hours = Math.max(1, Math.ceil(RELEASE_DIFF / 3600000));
+          var hours = Math.max(1, Math.ceil(diff / 3600000));
           el.textContent = 'Private beta is live - Public beta opens Jan 13 (' + hours + 'h away)';
         }
       } else {
         el.textContent = 'Public beta is live - free through April 5, 2027';
       }
-    })();
+    }
 
     // 2. Pre-Built Architectural Walls & Real 2D Ray-Casting Engine
     var WALLS = [
@@ -1265,9 +1272,9 @@
     // 5. Roadmap Stepper (April 5 focuses on future vision built on top of DSP, no specific launch checklist)
     var milestones = {
       private: {
-        title: CURRENT_MILESTONE === 'private' ? 'Private beta · Live now (v0.1.0)' : 'Private beta · December 7, 2026 (v0.1.0)',
+        title: 'Private beta · Live now (v0.1.0)',
         subtitle: 'Take a real security Design from Customer and Site intake all the way to exported Drawings and an exportable Bill of Materials.',
-        badge: CURRENT_MILESTONE === 'private' ? 'Invitation-only · Free during beta' : 'Shipped · Dec 7, 2026',
+        badge: 'Invitation-only · Free during beta',
         items: [
           ['Customers, Sites & CAD/PDF Backgrounds', 'Structured Customer and Site database with PDF, PNG, JPG, and CAD (DXF/DWG) Backgrounds - including CAD layer toggles, Drawing Layers, and draggable Scale handles.'],
           ['Component-level Elements, Assemblies & AI Assistant', 'Drop a Door Element and track its reader, lock, DPS, and REX as distinct BOM Components; create Custom Element Types and Organization Assemblies; run Trace walls and Cable elements in the AI Assistant.'],
@@ -1278,7 +1285,7 @@
         ]
       },
       public: {
-        title: CURRENT_MILESTONE === 'public' ? 'Public beta (MVP) · Live now (v0.2.0)' : 'Public beta (MVP) · January 13, 2027 (v0.2.0)',
+        title: 'Public beta (MVP) · January 13, 2027 (v0.2.0)',
         subtitle: 'Opening to electronic security and low-voltage integrators across North America - completing the collaborative design workflow and locking the API contract.',
         badge: 'Open access · Free through Apr 5',
         items: [
@@ -1304,28 +1311,42 @@
 
     var milestoneTabs = Array.prototype.slice.call(document.querySelectorAll('.bp-ms-btn'));
     var milestonePanel = document.getElementById('ms-panel');
+    var selectedMilestone = null;
+    var releaseRefreshTimer = null;
 
-    (function syncCurrentMilestoneBadges() {
+    function syncMilestoneCopy(currentMilestone) {
+      milestones.private.title = currentMilestone === 'private'
+        ? 'Private beta · Live now (v0.1.0)'
+        : 'Private beta · December 7, 2026 (v0.1.0)';
+      milestones.private.badge = currentMilestone === 'private'
+        ? 'Invitation-only · Free during beta'
+        : 'Shipped · Dec 7, 2026';
+      milestones.public.title = currentMilestone === 'public'
+        ? 'Public beta (MVP) · Live now (v0.2.0)'
+        : 'Public beta (MVP) · January 13, 2027 (v0.2.0)';
+
       milestoneTabs.forEach(function (btn) {
         var key = btn.dataset.milestone;
         var badge = btn.querySelector('[data-current-badge]');
         var eyebrow = btn.querySelector('[data-milestone-eyebrow]');
         if (badge) {
-          badge.hidden = key !== CURRENT_MILESTONE;
+          badge.hidden = key !== currentMilestone;
         }
         if (eyebrow && key === 'private') {
-          eyebrow.textContent = CURRENT_MILESTONE === 'private' ? 'v0.1.0 · Live now' : 'v0.1.0 · Shipped';
+          eyebrow.textContent = currentMilestone === 'private' ? 'v0.1.0 · Live now' : 'v0.1.0 · Shipped';
         }
         if (eyebrow && key === 'public') {
-          eyebrow.textContent = CURRENT_MILESTONE === 'public' ? 'v0.2.0 · Live now' : 'v0.2.0 · MVP';
+          eyebrow.textContent = currentMilestone === 'public' ? 'v0.2.0 · Live now' : 'v0.2.0 · MVP';
         }
       });
-    })();
+    }
 
     function selectMilestone(key, moveFocus) {
-      var m = milestones[key] || milestones.private;
+      var resolvedKey = milestones[key] ? key : 'private';
+      var m = milestones[resolvedKey];
+      selectedMilestone = resolvedKey;
       milestoneTabs.forEach(function (btn) {
-        var isSelected = btn.dataset.milestone === key;
+        var isSelected = btn.dataset.milestone === resolvedKey;
         btn.setAttribute('aria-selected', String(isSelected));
         btn.setAttribute('tabindex', isSelected ? '0' : '-1');
         if (isSelected) {
@@ -1343,6 +1364,32 @@
       document.getElementById('ms-items').innerHTML = m.items.map(function (pair) {
         return '<div class="bp-ms-card"><strong>' + pair[0] + '</strong><span>' + pair[1] + '</span></div>';
       }).join('');
+    }
+
+    function syncReleaseState() {
+      var state = getReleaseState(Date.now());
+      updateCountdown(state.diff);
+      syncMilestoneCopy(state.currentMilestone);
+
+      if (selectedMilestone === null) {
+        selectMilestone(state.currentMilestone, false);
+      } else {
+        var current = milestones[selectedMilestone] || milestones.private;
+        document.getElementById('ms-title').textContent = current.title;
+        document.getElementById('ms-badge').textContent = current.badge;
+      }
+
+      if (releaseRefreshTimer !== null) {
+        clearTimeout(releaseRefreshTimer);
+        releaseRefreshTimer = null;
+      }
+      if (state.diff > 0) {
+        var nextBoundary = state.diff <= 3600000
+          ? state.diff + 50
+          : (state.diff % 3600000) + 50;
+        var delay = Math.max(50, Math.min(nextBoundary, 3600000));
+        releaseRefreshTimer = setTimeout(syncReleaseState, delay);
+      }
     }
 
     milestoneTabs.forEach(function (btn, idx) {
@@ -1366,7 +1413,12 @@
         }
       });
     });
-    selectMilestone(CURRENT_MILESTONE, false);
+    syncReleaseState();
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) {
+        syncReleaseState();
+      }
+    });
 
     // 6. Interactive MCP Prompt Switcher
     var mcpResponses = {
