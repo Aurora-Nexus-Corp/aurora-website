@@ -107,7 +107,7 @@
               <img
                 class="ui-preview__img"
                 src="assets/dsp/dsp-canvas-floor-plan-fov.png"
-                alt="Digital Security Planner Drawing editor showing a calibrated DXF architectural Background, intended camera Coverage clipped by Obstructions, Access Control Doors, Intercom, Cat6A and Composite Cable Runs, Annotations, live collaborator presence, and CAD layer controls"
+                alt="Digital Security Planner Drawing editor showing a calibrated DXF architectural Background, intended camera Coverage clipped by Obstructions, Access Control Doors, Intercom, Cat6A and Composite Cable Runs, Annotations, and the Layers, Background, and AI Assistant tools"
                 width="2880"
                 height="1800"
                 loading="eager"
@@ -147,7 +147,7 @@
                 <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Available in beta</span>
               </div>
               <div class="ui-preview__body" style="padding: 0;">
-                <img class="ui-preview__img" src="assets/dsp/dsp-canvas-floor-plan-fov.png" alt="Drawing editor with calibrated DXF Background, ray-cast intended camera Coverage, Access Control Doors, Cable Runs, Callout and Dimension Annotations, collaborator presence, and Choose CAD layers button" width="2880" height="1800" decoding="async">
+                <img class="ui-preview__img" src="assets/dsp/dsp-canvas-floor-plan-fov.png" alt="Drawing editor with calibrated DXF Background, ray-cast intended camera Coverage, Access Control Doors, Cable Runs, Callout and Dimension Annotations, and the Layers, Background, and AI Assistant tools" width="2880" height="1800" decoding="async">
               </div>
             </div>
             <div class="walkthrough__caption">
@@ -158,6 +158,7 @@
               <ul class="walkthrough__points">
                 <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>DWG, DXF, PDF, PNG, JPEG, and WebP:</strong> hide furniture or annotation layers in architectural CAD files, with automatic framing that leaves out stray far objects.</span></li>
                 <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Drawing Layers &amp; wall-clipped Coverage:</strong> show, hide, or lock layers by System Type, Obstructions, Annotations, and Cable Runs, and toggle Coverage per Element.</span></li>
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>AI Assistant for walls and cabling:</strong> run Trace walls on PDF, image, or CAD Backgrounds to propose Obstructions, and Cable elements to route Cable Runs to head ends - review the dashed preview on the canvas and apply in one undoable step.</span></li>
                 <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Desktop and upright tablet layouts:</strong> live SignalR presence for multiple engineers, plus touch drawers, 45-degree line snapping, and long-press menus for field walks.</span></li>
               </ul>
             </div>
@@ -207,6 +208,7 @@
                 <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>IEC 62676-4:2025 pixel density:</strong> see live pixels-per-foot or pixels-per-meter at range with the exact IEC 62676-4:2025 level (Monitor, Detect, Observe, Recognize, Identify) as you aim each Sensor.</span></li>
                 <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Required and optional slots:</strong> a Door tracks its Entry Reader, Exit Reader, Lock, Door Position Switch, REX, Power Supply, Back Box, and Accessories on one Element, with up to 8 Sensors per camera.</span></li>
                 <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Photos and PDFs on Elements:</strong> attach field-walk ceiling photos or cutsheets directly to an Element, preserved across every Revision.</span></li>
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Custom Element Types, Assemblies &amp; lens limits:</strong> define Custom Element Types in the Catalog, save any configured Element as an Organization Assembly, and see a chosen camera Product's field-of-view range directly in the Inspector.</span></li>
               </ul>
             </div>
           </div>
@@ -254,6 +256,7 @@
               <ul class="walkthrough__points">
                 <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Elements + Products + MSRP + Cable Runs:</strong> counts New, Existing, and Remove Dispositions separately, calculates unit and extended MSRP totals per currency, and totals measured Cable Runs with configurable slack.</span></li>
                 <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Exportable Excel (.xlsx) and CSV:</strong> download multi-sheet workbooks or CSV files with MSRP columns and consistent System Type labels in your Organization's Length unit.</span></li>
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Software, Credentials &amp; Supplies:</strong> add unplaced items such as VMS licenses, access credentials, and consumables to a Design so they roll directly into the Bill of Materials.</span></li>
               </ul>
             </div>
           </div>
@@ -277,6 +280,7 @@
               <ul class="walkthrough__points">
                 <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>CSV &amp; Excel (.xlsx) import with MSRP &amp; licenses:</strong> upload up to 5,000 rows, map Manufacturer, Part Number, Category, MSRP, license terms, and camera lens/resolution columns, preview row errors, and undo imports in one click.</span></li>
                 <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Manufacturer &amp; slot-aware filtering:</strong> filter by Manufacturer, System Type, or slot compatibility, and narrow automatically to matching hardware when specifying an Element on a Drawing.</span></li>
+                <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Manufacturer product photos:</strong> over 1,000 Global Catalog Products include manufacturer product images in the Product details view for faster visual verification while specifying.</span></li>
               </ul>
             </div>
           </div>
@@ -474,9 +478,10 @@
             <ul class="milestone-list">
               <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Bluebeam Revu PDF markups (in trial):</strong> export Elements as stamps, Coverage as polygons, and Cable Runs as polylines for Revu.</span></li>
               <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>IEC 62676-4:2025 pixel density &amp; MSRP totals:</strong> live IEC target levels on camera Sensors and unit/extended MSRP summaries on the Bill of Materials.</span></li>
-              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Customer Guest Access &amp; Comments:</strong> scoped Guest Links for Customer review plus threaded, resolvable Comments with mentions.</span></li>
-              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Reissued Background alignment:</strong> line up updated architectural sheets and confirm displaced Element positions.</span></li>
-              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Hardware &amp; compatibility checks:</strong> camera Product lens limits, mount compatibility, and credential-to-reader validation.</span></li>
+              <li><span class="milestone-dot milestone-dot--done" aria-hidden="true"></span><span><strong>Threaded Comments, Displaced Elements &amp; camera lens limits:</strong> pin resolvable Comments on Drawings, confirm or move Displaced Elements when a Background is replaced, and check camera Product field-of-view limits in the Inspector.</span></li>
+              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Customer Guest Access:</strong> scoped Guest Links for Customer review with internal vs. guest-visible Comment controls.</span></li>
+              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Reissued Background alignment:</strong> align updated architectural sheets onto existing Drawings.</span></li>
+              <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Hardware &amp; compatibility checks:</strong> mount compatibility and credential-to-reader validation.</span></li>
               <li><span class="milestone-dot milestone-dot--next" aria-hidden="true"></span><span><strong>Write-capable MCP, BYO AI &amp; Drawing sets:</strong> confirmed write tools with Audit Entries, bring-your-own AI models, server multi-Drawing exports, and Google/Microsoft sign-in.</span></li>
             </ul>
           </div>
