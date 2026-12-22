@@ -530,7 +530,7 @@
         <div class="bp-hero-top">
           <span class="eyebrow" style="margin-bottom:0;">Digital Security Planner &middot; Private beta preview</span>
           <div class="bp-countdown">
-            <span class="bp-pulse"></span>
+            <span class="bp-pulse" aria-hidden="true"></span>
             <span id="countdown-label">Private beta is live &middot; Public beta opens Jan 13, 2027</span>
           </div>
         </div>
@@ -710,7 +710,7 @@
                     <span id="read-cam02-1" class="mono" style="color:rgb(var(--color-text-primary)); font-weight:600;">180&deg; &middot; 42 ft</span>
                   </div>
                   <div class="bp-row" style="padding-top:0.35rem; border-top:1px solid rgb(var(--color-border-default));">
-                    <span style="color:rgb(var(--color-text-secondary));">Drag either cone tip on canvas</span>
+                    <span style="color:rgb(var(--color-text-secondary));">Drag either cone tip on the Drawing</span>
                     <button type="button" id="reset-cams" style="background:none; border:none; color:rgb(var(--color-primary)); font-weight:600; cursor:pointer; padding:0; font-size:var(--font-size-xs);">Reset</button>
                   </div>
                 </div>
@@ -816,21 +816,21 @@
         <div class="bp-panel-body">
           <div role="tablist" aria-label="Release roadmap milestones" class="bp-ms-grid">
             <button type="button" role="tab" id="ms-tab-private" aria-selected="true" aria-controls="ms-panel" tabindex="0" data-milestone="private" class="bp-ms-btn">
-              <div class="bp-row">
+              <span class="bp-row">
                 <span data-milestone-eyebrow style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-primary)); text-transform:uppercase;">v0.1.0 &middot; Live now</span>
                 <span data-current-badge class="an-badge an-badge--subtle an-badge--primary an-badge--sm">Current milestone</span>
-              </div>
+              </span>
               <strong style="font-size:var(--font-size-md); color:rgb(var(--color-text-primary));">Private beta &middot; Dec 7</strong>
               <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">End-to-end design, AI assistant, revisions, BOM &amp; read-only MCP</span>
             </button>
 
             <button type="button" role="tab" id="ms-tab-public" aria-selected="false" aria-controls="ms-panel" tabindex="-1" data-milestone="public" class="bp-ms-btn">
-              <div class="bp-row">
+              <span class="bp-row">
                 <span data-milestone-eyebrow style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-accent)); text-transform:uppercase;">v0.2.0 &middot; MVP</span>
                 <span data-current-badge class="an-badge an-badge--subtle an-badge--primary an-badge--sm" hidden>Current milestone</span>
-              </div>
+              </span>
               <strong style="font-size:var(--font-size-md); color:rgb(var(--color-text-primary));">Public beta &middot; Jan 13</strong>
-              <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">Guest access, Bluebeam exports &amp; read/write MCP</span>
+              <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">Guest access, Drawing sets &amp; confirmed MCP write tools</span>
             </button>
 
             <button type="button" role="tab" id="ms-tab-launch" aria-selected="false" aria-controls="ms-panel" tabindex="-1" data-milestone="launch" class="bp-ms-btn">
@@ -868,7 +868,7 @@
               <span style="font-size:var(--font-size-xs); font-weight:600; color:rgb(var(--color-text-secondary));">Try an example prompt:</span>
               <button type="button" aria-pressed="true" data-prompt="doors" class="bp-prompt-btn">"Summarize all access control doors and measured cable runs on Level 1."</button>
               <button type="button" aria-pressed="false" data-prompt="diff" class="bp-prompt-btn">"What changed in the Bill of Materials between rev 1 and rev 2?"</button>
-              <button type="button" aria-pressed="false" data-prompt="slots" class="bp-prompt-btn">"Which elements still have empty required product slots before we price this job?"</button>
+              <button type="button" aria-pressed="false" data-prompt="slots" class="bp-prompt-btn">"Which Elements still have empty required product slots before we finalize this Design?"</button>
             </div>
             <div class="bp-mcp-out">
               <div>
@@ -931,30 +931,37 @@
   <script src="vendor/aurora/aurora.min.js"></script>
   <script src="js/main.js"></script>
   <script>
-    // 1. Unified release state & live status label
+    // 1. Explicit release stage (flipped by hand once Public beta deploys) & countdown label
+    var CURRENT_RELEASE_STAGE = 'private';
     var PUBLIC_BETA_TARGET = new Date('2027-01-13T00:00:00-05:00').getTime();
 
     function getReleaseState(nowMs) {
       var diff = PUBLIC_BETA_TARGET - nowMs;
       return {
         diff: diff,
-        currentMilestone: diff > 0 ? 'private' : 'public'
+        currentMilestone: CURRENT_RELEASE_STAGE
       };
     }
 
-    function updateCountdown(diff) {
+    function updateCountdown(diff, currentMilestone) {
       var el = document.getElementById('countdown-label');
       if (!el) return;
+      if (currentMilestone === 'public') {
+        el.textContent = 'Public beta is live - open to integrators';
+        return;
+      }
       if (diff > 0) {
         var days = Math.floor(diff / 86400000);
         if (days > 0) {
           el.textContent = 'Private beta is live - Public beta opens Jan 13 (' + days + 'd away)';
         } else {
-          var hours = Math.max(1, Math.ceil(diff / 3600000));
-          el.textContent = 'Private beta is live - Public beta opens Jan 13 (' + hours + 'h away)';
+          var hours = Math.floor(diff / 3600000);
+          el.textContent = hours >= 1
+            ? 'Private beta is live - Public beta opens Jan 13 (' + hours + 'h away)'
+            : 'Private beta is live - Public beta opens Jan 13 (<1h away)';
         }
       } else {
-        el.textContent = 'Public beta is live - open to integrators';
+        el.textContent = 'Private beta is live - Public beta opening soon';
       }
     }
 
@@ -1292,7 +1299,7 @@
           ['Customer Guest Access', 'Share Designs cleanly with Customers and reviewers using scoped Guest Links and internal vs. guest-visible Comment controls.'],
           ['Reissued Background alignment', 'Align updated architectural sheets onto existing Drawings.'],
           ['Write-capable MCP & BYO AI', 'Let AI assistants build and update Designs through confirmed write tools with Audit Entries, plus bring-your-own AI model support.'],
-          ['Server Drawing sets & SSO sign-in', 'Generate multi-Drawing sets on the server and sign in with Google or Microsoft accounts.']
+          ['Server Drawing sets & Google/Microsoft sign-in', 'Generate multi-Drawing sets on the server and sign in with Google or Microsoft accounts.']
         ]
       },
       launch: {
@@ -1323,6 +1330,9 @@
       milestones.public.title = currentMilestone === 'public'
         ? 'Public beta (MVP) · Live now (v0.2.0)'
         : 'Public beta (MVP) · January 13, 2027 (v0.2.0)';
+      milestones.public.subtitle = currentMilestone === 'public'
+        ? 'Open beta for electronic security and low-voltage integrators across North America - completing the collaborative design workflow and locking the API contract.'
+        : 'Planned open beta for electronic security and low-voltage integrators across North America - completing the collaborative design workflow and locking the API contract.';
       milestones.public.badge = currentMilestone === 'public'
         ? 'Open access · Live now'
         : 'Open access · Planned Jan 13';
@@ -1370,7 +1380,7 @@
 
     function syncReleaseState() {
       var state = getReleaseState(Date.now());
-      updateCountdown(state.diff);
+      updateCountdown(state.diff, state.currentMilestone);
       syncMilestoneCopy(state.currentMilestone);
 
       if (selectedMilestone === null) {
@@ -1378,6 +1388,7 @@
       } else {
         var current = milestones[selectedMilestone] || milestones.private;
         document.getElementById('ms-title').textContent = current.title;
+        document.getElementById('ms-subtitle').textContent = current.subtitle;
         document.getElementById('ms-badge').textContent = current.badge;
       }
 
@@ -1385,7 +1396,7 @@
         clearTimeout(releaseRefreshTimer);
         releaseRefreshTimer = null;
       }
-      if (state.diff > 0) {
+      if (state.currentMilestone === 'private' && state.diff > 0) {
         var nextBoundary = state.diff <= 3600000
           ? state.diff + 50
           : (state.diff % 3600000) + 50;
