@@ -900,7 +900,7 @@
             <div class="bp-step">
               <div class="mono" style="font-weight:700; color:rgb(var(--color-primary)); margin-bottom:0.3rem;">01 &middot; Invite link</div>
               <strong style="display:block; color:rgb(var(--color-text-primary)); margin-bottom:0.35rem;">Open your access link</strong>
-              <p style="margin:0; font-size:var(--font-size-xs);">Use your personal sign-in link and organization invite to sign in. Access is 100% free during beta.</p>
+              <p style="margin:0; font-size:var(--font-size-xs);">Use your personal sign-in link and organization invite to sign in and open your workspace.</p>
             </div>
             <div class="bp-step">
               <div class="mono" style="font-weight:700; color:rgb(var(--color-accent)); margin-bottom:0.3rem;">02 &middot; First 5 minutes</div>
@@ -910,7 +910,7 @@
             <div class="bp-step">
               <div class="mono" style="font-weight:700; color:rgb(var(--color-text-primary)); margin-bottom:0.3rem;">03 &middot; Shape what comes next</div>
               <strong style="display:block; color:rgb(var(--color-text-primary)); margin-bottom:0.35rem;">Direct line to engineering</strong>
-              <p style="margin:0; font-size:var(--font-size-xs);">Tell us what feels fast, what gets in your way, and what you need next. Founding beta partners lock in heavily discounted long-term pricing.</p>
+              <p style="margin:0; font-size:var(--font-size-xs);">Tell us what feels fast, what gets in your way, and what you need next to help shape upcoming releases.</p>
             </div>
           </div>
         </div>
@@ -954,7 +954,7 @@
           el.textContent = 'Private beta is live - Public beta opens Jan 13 (' + hours + 'h away)';
         }
       } else {
-        el.textContent = 'Public beta is live - free through April 5, 2027';
+        el.textContent = 'Public beta is live - open to integrators';
       }
     }
 
@@ -1274,24 +1274,24 @@
       private: {
         title: 'Private beta · Live now (v0.1.0)',
         subtitle: 'Take a real security Design from Customer and Site intake all the way to exported Drawings and an exportable Bill of Materials.',
-        badge: 'Invitation-only · Free during beta',
+        badge: 'Invitation-only · Live now',
         items: [
           ['Customers, Sites & CAD/PDF Backgrounds', 'Structured Customer and Site database with PDF, PNG, JPG, and CAD (DXF/DWG) Backgrounds - including CAD layer toggles, Drawing Layers, and draggable Scale handles.'],
           ['Component-level Elements, Assemblies & AI Assistant', 'Drop a Door Element and track its reader, lock, DPS, and REX as distinct BOM Components; create Custom Element Types and Organization Assemblies; run Trace walls and Cable elements in the AI Assistant.'],
           ['Live collaboration, Comments & Revisions', 'Work together on the Current Revision with live presence, threaded resolvable Comments, Displaced Element confirmation when a Background is replaced, tablet mode with Element photos, and visual Revision comparisons with BOM deltas.'],
           ['Exportable BOM, PDF, DXF & Bluebeam', 'Export vector PDFs with Symbol legends and title blocks, AutoCAD DXF overlays, Bluebeam Revu markups (in trial), and Excel (.xlsx) or CSV Bills of Materials with MSRP totals and unplaced Software and Consumables.'],
-          ['Global Catalog & CSV/Excel import', 'Specify hardware from the built-in Global Catalog (including over 1,000 manufacturer product photos) or import up to 5,000 Custom Products via CSV or Excel.'],
+          ['Global Catalog & CSV/Excel import', 'Specify hardware from the built-in Global Catalog (with manufacturer product photos in the Product details view) or import Custom Products via CSV or Excel.'],
           ['Read-only MCP server', 'Connect Claude or ChatGPT via OAuth 2.1 MCP (/mcp) to query your Designs, Revisions, and Bills of Materials under your exact Role and Organization boundary.']
         ]
       },
       public: {
         title: 'Public beta (MVP) · January 13, 2027 (v0.2.0)',
-        subtitle: 'Opening to electronic security and low-voltage integrators across North America - completing the collaborative design workflow and locking the API contract.',
-        badge: 'Open access · Free through Apr 5',
+        subtitle: 'Planned open beta for electronic security and low-voltage integrators across North America - completing the collaborative design workflow and locking the API contract.',
+        badge: 'Open access · Planned Jan 13',
         items: [
           ['Customer Guest Access', 'Share Designs cleanly with Customers and reviewers using scoped Guest Links and internal vs. guest-visible Comment controls.'],
           ['Reissued Background alignment', 'Align updated architectural sheets onto existing Drawings.'],
-          ['Hardware & compatibility checks', 'Validate mount compatibility and credential-to-reader pairings directly on your Design.'],
+          ['Hardware & compatibility checks (planned)', 'Planned mount compatibility and credential-to-reader checks on your Design.'],
           ['Write-capable MCP & BYO AI', 'Let AI assistants build and update Designs through confirmed write tools with Audit Entries, plus bring-your-own AI model support.'],
           ['Server Drawing sets & SSO sign-in', 'Generate multi-Drawing sets on the server and sign in with Google or Microsoft accounts.']
         ]
@@ -1319,11 +1319,14 @@
         ? 'Private beta · Live now (v0.1.0)'
         : 'Private beta · December 7, 2026 (v0.1.0)';
       milestones.private.badge = currentMilestone === 'private'
-        ? 'Invitation-only · Free during beta'
+        ? 'Invitation-only · Live now'
         : 'Shipped · Dec 7, 2026';
       milestones.public.title = currentMilestone === 'public'
         ? 'Public beta (MVP) · Live now (v0.2.0)'
         : 'Public beta (MVP) · January 13, 2027 (v0.2.0)';
+      milestones.public.badge = currentMilestone === 'public'
+        ? 'Open access · Live now'
+        : 'Open access · Planned Jan 13';
 
       milestoneTabs.forEach(function (btn) {
         var key = btn.dataset.milestone;
