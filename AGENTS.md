@@ -46,6 +46,7 @@ Serve the site over HTTP rather than opening files directly, so relative paths, 
 - `js/tools/reader-catalog.js` - physical reader models for the identification tool (appearance fields only where sourced; missing means not confirmed; `oem` records the real manufacturer of rebranded readers, only with a cited source; `photo` points to `assets/readers/<id>.webp` and must carry `photoSource` and `photoCredit`). `js/tools/reader-art.js` - draws readers from catalog attributes. `js/tools/reader-identify-ui.js` - filter and detail page UI.
 - `js/tools/credential-data.js` - compatibility data (technology level only). `js/tools/credential-compat.js` - pure logic, runs in the browser and in Node. `js/tools/credential-tool-ui.js` - DOM and UI for the tool.
 - `vendor/aurora/` - compiled design system CSS and JS. Do not edit by hand.
+- `assets/` - images: `assets/brand/` holds logos and icons, `assets/dsp/` holds product screenshots and lockups, `assets/readers/` holds reader photos, `assets/social/` holds social sharing images.
 
 ## Conventions and patterns
 
@@ -83,7 +84,7 @@ No environment variables are required. The site has no server-side code, no API 
 
 ## Never do these
 
-- Do not push or commit directly to `main`, and do not merge pull requests. Merging deploys to production, so a person approves every merge.
+- Do not push or commit directly to `main`, and do not merge pull requests. Merging deploys to production, so every merge goes through review and approval first.
 - Do not change `CNAME`, `.nojekyll`, the GitHub Pages settings, or DNS. They control whether the live site resolves and serves at all.
 - Do not commit secrets, credentials, tokens, `.env` files, or private information. The repository and the site are both public.
 - Do not add customer names, internal hostnames, internal process details, pricing, or unreleased product information to any file, for the same reason.
