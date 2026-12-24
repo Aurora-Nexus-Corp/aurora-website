@@ -2150,10 +2150,7 @@
     "sources": [
       "https://www.allegion.ca/content/dam/allegion-us-2/web-files/schlage/information-documents/Schlage_Multi_Technology_Readers_Data_Sheet_105354.pdf",
       "https://commercial.schlage.com/content/dam/allegion-us-2/web-files/schlage/information-documents/Schlage_Reader_Accessories_Data_Sheet_109621.pdf"
-    ],
-    "photo": "assets/readers/schlage-mt15.webp",
-    "photoSource": "https://www.allegion.co.uk/content/dam/allegionuk/Schlage_Multi_Technology_Readers_Data_Sheet_105354.pdf",
-    "photoCredit": "Schlage"
+    ]
   },
   {
     "id": "schlage-mtk15",
@@ -4965,10 +4962,7 @@
       "https://www.amag.com/wp-content/uploads/2026/03/AMAG-Symmetry-Blue-Feb26.pdf",
       "https://www.sourcesecurity.com/amag-929f-w-access-control-reader-technical-details.html",
       "https://www.amag.com/wp-content/uploads/2023/12/AMAG_Sym_Blue_2022.pdf"
-    ],
-    "photo": "assets/readers/amag-symmetry-blue-929f-mullion.webp",
-    "photoSource": "https://www.amag.com/wp-content/uploads/2026/03/AMAG-Symmetry-Blue-Feb26.pdf",
-    "photoCredit": "AMAG Technology"
+    ]
   },
   {
     "id": "keyscan-ks40knks1-hid-signo-40k",
@@ -9915,10 +9909,7 @@
     ],
     "sources": [
       "https://rosslaresecurity.com/wp-content/uploads/2024/08/AY-x6255-Datasheet-V2024_07_28.pdf"
-    ],
-    "photo": "assets/readers/rosslare-ay-q6255-keypad-reader.webp",
-    "photoSource": "https://rosslaresecurity.com/wp-content/uploads/2024/08/AY-x6255-Datasheet-V2024_07_28.pdf",
-    "photoCredit": "Rosslare"
+    ]
   },
   {
     "id": "hid-iclass-se-r90",
