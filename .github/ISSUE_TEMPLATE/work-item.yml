@@ -1,0 +1,53 @@
+name: Work item (feature or chore)
+description: Planned work, by a person or an agent. The issue is the plan of record.
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is the plan of record for this work. Keep it current as the plan changes.
+        Before filing, search open issues so two people do not plan contradictory behavior.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What a person can do, or what is true, when this is done. One or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and approach
+      description: What changes, and where. Say what is out of scope.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: A checklist an agent or reviewer can verify. Include the tests that must pass.
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
+  - type: textarea
+    id: human-steps
+    attributes:
+      label: Human steps
+      description: What a person must do (a decision, an account, a secret, a hands-on check). Write "none" if an agent can do all of it. The issue gets a work:agent, work:hybrid or work:human label to match.
+    validations:
+      required: true
+  - type: input
+    id: confluence-page
+    attributes:
+      label: Confluence SD page
+      description: The page in Confluence space SD this work follows, or "none".
+      placeholder: "https://auroranexus.atlassian.net/wiki/spaces/SD/pages/... or none"
+    validations:
+      required: true
+  - type: textarea
+    id: overlaps
+    attributes:
+      label: Related and overlapping issues
+      description: Issues this depends on, blocks, or touches the same behavior as. Write "none found" only after searching open issues.
+    validations:
+      required: true

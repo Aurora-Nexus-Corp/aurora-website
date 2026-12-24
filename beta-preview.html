@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Live interactive preview of the upcoming Digital Security Planner private beta from Aurora Nexus.">
-  <meta property="og:title" content="Live preview of the upcoming Beta | Digital Security Planner">
+  <meta name="description" content="Live interactive preview of the Digital Security Planner private beta from Aurora Nexus.">
+  <meta property="og:title" content="Live preview of Digital Security Planner | Aurora Nexus">
   <meta property="og:description" content="Try a live mini-drawing with wall-aware camera coverage, inspect real beta screenshots, and see where Digital Security Planner is headed.">
   <meta property="og:type" content="website">
-  <title>Live preview of the upcoming Beta | Aurora Nexus</title>
+  <title>Live preview of Digital Security Planner | Aurora Nexus</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,system-ui,sans-serif' font-size='14' font-weight='700'%3EAN%3C/text%3E%3C/svg%3E">
   <script>
     try {
@@ -530,14 +530,14 @@
         <div class="bp-hero-top">
           <span class="eyebrow" style="margin-bottom:0;">Digital Security Planner &middot; Private beta preview</span>
           <div class="bp-countdown">
-            <span class="bp-pulse"></span>
-            <span id="countdown-label">Private beta invites drop Mon, Dec 7 &middot; 10:30 AM EST</span>
+            <span class="bp-pulse" aria-hidden="true"></span>
+            <span id="countdown-label">Private beta is live &middot; Public beta opens Jan 13, 2027</span>
           </div>
         </div>
 
-        <h1>Live preview of the upcoming Beta</h1>
+        <h1>Live preview of Digital Security Planner</h1>
         <p class="bp-hero-lead">
-          Instead of sending a static slide deck ahead of Monday's invite drop, we built a live preview you can test right here. Drag a camera's coverage handles on the drawing below to see walls block its field of view in real time, flip through real screenshots from the app, and explore our roadmap from <strong>December 7</strong> to <strong>January 13</strong> and our anticipated <strong>April 5</strong> launch just prior to ISC West.
+          Try a live preview of Digital Security Planner right here. Drag a camera's coverage handles on the drawing below to see walls block its field of view in real time, flip through real screenshots from the app, and explore our roadmap from <strong>Private beta</strong> to <strong>Public beta on January 13</strong> and our anticipated <strong>April 5</strong> launch.
         </p>
 
         <div class="bp-pills">
@@ -710,7 +710,7 @@
                     <span id="read-cam02-1" class="mono" style="color:rgb(var(--color-text-primary)); font-weight:600;">180&deg; &middot; 42 ft</span>
                   </div>
                   <div class="bp-row" style="padding-top:0.35rem; border-top:1px solid rgb(var(--color-border-default));">
-                    <span style="color:rgb(var(--color-text-secondary));">Drag either cone tip on canvas</span>
+                    <span style="color:rgb(var(--color-text-secondary));">Drag either cone tip on the Drawing</span>
                     <button type="button" id="reset-cams" style="background:none; border:none; color:rgb(var(--color-primary)); font-weight:600; cursor:pointer; padding:0; font-size:var(--font-size-xs);">Reset</button>
                   </div>
                 </div>
@@ -748,7 +748,7 @@
                   <span style="color:rgb(var(--color-text-secondary));">Access Control &middot; 1 element &rarr; 4 BOM components</span>
                 </div>
                 <p style="margin:0; font-size:var(--font-size-xs);">
-                  Unlike flat sticker tools, placing a single Door element tracks every required hardware slot automatically in your exportable Bill of Materials.
+                  Placing a single Door element tracks every required hardware slot automatically in your exportable Bill of Materials.
                 </p>
                 <div style="display:flex; flex-direction:column; gap:0.35rem;">
                   <div class="bp-slot"><span>Entry reader</span><span style="color:rgb(var(--color-accent)); font-weight:600;">Assigned</span></div>
@@ -809,35 +809,38 @@
       <section class="bp-panel">
         <div class="bp-panel-head">
           <div>
-            <h2>Where we are now &mdash; and where we are headed</h2>
-            <p>Select each milestone to see what ships Monday, what opens in January, and the bigger platform we are building toward April.</p>
+            <h2>Where we are now - and where we are headed</h2>
+            <p>Select each milestone to see what is live in Private beta, what opens in January, and the bigger platform we are building toward April.</p>
           </div>
         </div>
         <div class="bp-panel-body">
           <div role="tablist" aria-label="Release roadmap milestones" class="bp-ms-grid">
-            <button type="button" role="tab" aria-selected="true" data-milestone="private" class="bp-ms-btn">
-              <div class="bp-row">
-                <span style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-primary)); text-transform:uppercase;">v0.1.0 &middot; Starting Monday</span>
-                <span class="an-badge an-badge--subtle an-badge--primary an-badge--sm">You are here</span>
-              </div>
+            <button type="button" role="tab" id="ms-tab-private" aria-selected="true" aria-controls="ms-panel" tabindex="0" data-milestone="private" class="bp-ms-btn">
+              <span class="bp-row">
+                <span data-milestone-eyebrow style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-primary)); text-transform:uppercase;">v0.1.0 &middot; Live now</span>
+                <span data-current-badge class="an-badge an-badge--subtle an-badge--primary an-badge--sm">Current milestone</span>
+              </span>
               <strong style="font-size:var(--font-size-md); color:rgb(var(--color-text-primary));">Private beta &middot; Dec 7</strong>
-              <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">End-to-end design, revisions, exportable BOM &amp; read-only MCP</span>
+              <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">End-to-end design, AI assistant, revisions, BOM &amp; read-only MCP</span>
             </button>
 
-            <button type="button" role="tab" aria-selected="false" data-milestone="public" class="bp-ms-btn">
-              <span style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-accent)); text-transform:uppercase;">v0.2.0 &middot; MVP</span>
+            <button type="button" role="tab" id="ms-tab-public" aria-selected="false" aria-controls="ms-panel" tabindex="-1" data-milestone="public" class="bp-ms-btn">
+              <span class="bp-row">
+                <span data-milestone-eyebrow style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-accent)); text-transform:uppercase;">v0.2.0 &middot; MVP</span>
+                <span data-current-badge class="an-badge an-badge--subtle an-badge--primary an-badge--sm" hidden>Current milestone</span>
+              </span>
               <strong style="font-size:var(--font-size-md); color:rgb(var(--color-text-primary));">Public beta &middot; Jan 13</strong>
-              <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">Live collaboration, tablet field mode &amp; read/write MCP</span>
+              <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">Guest access, Drawing sets &amp; confirmed MCP write tools</span>
             </button>
 
-            <button type="button" role="tab" aria-selected="false" data-milestone="launch" class="bp-ms-btn">
+            <button type="button" role="tab" id="ms-tab-launch" aria-selected="false" aria-controls="ms-panel" tabindex="-1" data-milestone="launch" class="bp-ms-btn">
               <span style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-text-secondary)); text-transform:uppercase;">Anticipated launch &middot; Pre-ISC West</span>
               <strong style="font-size:var(--font-size-md); color:rgb(var(--color-text-primary));">Full launch &middot; Apr 5</strong>
               <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">Building beyond design into proposals, projects, and installed base</span>
             </button>
           </div>
 
-          <div class="bp-ms-detail">
+          <div id="ms-panel" role="tabpanel" aria-labelledby="ms-tab-private" tabindex="0" class="bp-ms-detail">
             <div class="bp-row" style="flex-wrap:wrap; padding-bottom:0.75rem; border-bottom:1px solid rgb(var(--color-border-default));">
               <div>
                 <h3 id="ms-title" style="font-size:var(--font-size-md); margin:0;"></h3>
@@ -854,8 +857,8 @@
       <section class="bp-panel">
         <div class="bp-panel-head">
           <div>
-            <h2>Built for the AI era &mdash; open MCP from day one</h2>
-            <p>Connect Claude, ChatGPT, or your own internal agents via OAuth 2.1 MCP (<code class="mono">/mcp</code>). Read-only in Private beta, expanding to full build-and-edit in Public beta.</p>
+            <h2>Built for the AI era - open MCP from day one</h2>
+            <p>Connect Claude, ChatGPT, or your own internal agents via OAuth 2.1 MCP (<code class="mono">/mcp</code>). Read-only in Private beta, expanding to confirmed write tools in Public beta.</p>
           </div>
           <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Zero AI training on your data</span>
         </div>
@@ -865,7 +868,7 @@
               <span style="font-size:var(--font-size-xs); font-weight:600; color:rgb(var(--color-text-secondary));">Try an example prompt:</span>
               <button type="button" aria-pressed="true" data-prompt="doors" class="bp-prompt-btn">"Summarize all access control doors and measured cable runs on Level 1."</button>
               <button type="button" aria-pressed="false" data-prompt="diff" class="bp-prompt-btn">"What changed in the Bill of Materials between rev 1 and rev 2?"</button>
-              <button type="button" aria-pressed="false" data-prompt="slots" class="bp-prompt-btn">"Which elements still have empty required product slots before we price this job?"</button>
+              <button type="button" aria-pressed="false" data-prompt="slots" class="bp-prompt-btn">"Which Elements still have empty required product slots before we finalize this Design?"</button>
             </div>
             <div class="bp-mcp-out">
               <div>
@@ -884,30 +887,30 @@
         </div>
       </section>
 
-      <!-- SECTION 4: MONDAY MORNING CHECKLIST -->
+      <!-- SECTION 4: GETTING STARTED CHECKLIST -->
       <section class="bp-panel">
         <div class="bp-panel-head">
           <div>
-            <h2>What happens Monday, December 7</h2>
-            <p>Here is what to expect when invites go out at 10:30 AM EST.</p>
+            <h2>Getting started in the Private beta</h2>
+            <p>Here is what to expect once your organization invite arrives.</p>
           </div>
         </div>
         <div class="bp-panel-body">
           <div class="bp-steps">
             <div class="bp-step">
-              <div class="mono" style="font-weight:700; color:rgb(var(--color-primary)); margin-bottom:0.3rem;">01 &middot; 10:30 AM EST</div>
-              <strong style="display:block; color:rgb(var(--color-text-primary)); margin-bottom:0.35rem;">Your access link arrives</strong>
-              <p style="margin:0; font-size:var(--font-size-xs);">Watch your inbox at 10:30 AM EST Monday for your personal sign-in link and organization invite. Access is 100% free during beta.</p>
+              <div class="mono" style="font-weight:700; color:rgb(var(--color-primary)); margin-bottom:0.3rem;">01 &middot; Invite link</div>
+              <strong style="display:block; color:rgb(var(--color-text-primary)); margin-bottom:0.35rem;">Open your access link</strong>
+              <p style="margin:0; font-size:var(--font-size-xs);">Use your personal sign-in link and organization invite to sign in and open your workspace.</p>
             </div>
             <div class="bp-step">
               <div class="mono" style="font-weight:700; color:rgb(var(--color-accent)); margin-bottom:0.3rem;">02 &middot; First 5 minutes</div>
-              <strong style="display:block; color:rgb(var(--color-text-primary)); margin-bottom:0.35rem;">Run a real job through it</strong>
-              <p style="margin:0; font-size:var(--font-size-xs);">Add a customer and site, set a background (PDF, PNG, JPG, or DXF/DWG), calibrate the scale, place elements, and download a PDF + exportable BOM.</p>
+              <strong style="display:block; color:rgb(var(--color-text-primary)); margin-bottom:0.35rem;">Run a real Design through it</strong>
+              <p style="margin:0; font-size:var(--font-size-xs);">Add a Customer and Site, set a Background (PDF, PNG, JPG, or DXF/DWG), calibrate the Scale, place Elements, and download a PDF and exportable BOM.</p>
             </div>
             <div class="bp-step">
               <div class="mono" style="font-weight:700; color:rgb(var(--color-text-primary)); margin-bottom:0.3rem;">03 &middot; Shape what comes next</div>
               <strong style="display:block; color:rgb(var(--color-text-primary)); margin-bottom:0.35rem;">Direct line to engineering</strong>
-              <p style="margin:0; font-size:var(--font-size-xs);">Tell us what feels fast, what gets in your way, and what you need next. Founding beta partners lock in heavily discounted long-term pricing.</p>
+              <p style="margin:0; font-size:var(--font-size-xs);">Tell us what feels fast, what gets in your way, and what you need next to help shape upcoming releases.</p>
             </div>
           </div>
         </div>
@@ -928,21 +931,40 @@
   <script src="vendor/aurora/aurora.min.js"></script>
   <script src="js/main.js"></script>
   <script>
-    // 1. Live Countdown to Mon, Dec 7, 2026 10:30 AM EST
-    (function updateCountdown() {
-      var target = new Date('2026-12-07T10:30:00-05:00').getTime();
-      var diff = target - Date.now();
+    // 1. Explicit release stage (flipped by hand once Public beta deploys) & countdown label
+    // When flipping to 'public', also update the static "Private beta" copy at lines 7, 515, 531, 540, 813, 861, 894, and 925.
+    var CURRENT_RELEASE_STAGE = 'private';
+    var PUBLIC_BETA_TARGET = new Date('2027-01-13T00:00:00-05:00').getTime();
+
+    function getReleaseState(nowMs) {
+      var diff = PUBLIC_BETA_TARGET - nowMs;
+      return {
+        diff: diff,
+        currentMilestone: CURRENT_RELEASE_STAGE
+      };
+    }
+
+    function updateCountdown(diff, currentMilestone) {
       var el = document.getElementById('countdown-label');
+      if (!el) return;
+      if (currentMilestone === 'public') {
+        el.textContent = 'Public beta is live - open to integrators';
+        return;
+      }
       if (diff > 0) {
         var days = Math.floor(diff / 86400000);
-        var hours = Math.floor((diff / 3600000) % 24);
-        el.textContent = days > 0
-          ? 'Invites drop Mon, Dec 7 at 10:30 AM EST (' + days + 'd ' + hours + 'h away)'
-          : 'Invites drop today at 10:30 AM EST (' + hours + 'h away)';
+        if (days > 0) {
+          el.textContent = 'Private beta is live - Public beta opens Jan 13 (' + days + 'd away)';
+        } else {
+          var hours = Math.floor(diff / 3600000);
+          el.textContent = hours >= 1
+            ? 'Private beta is live - Public beta opens Jan 13 (' + hours + 'h away)'
+            : 'Private beta is live - Public beta opens Jan 13 (<1h away)';
+        }
       } else {
-        el.textContent = 'Private beta is live — check your inbox for your invite';
+        el.textContent = 'Private beta is live - Public beta opening soon';
       }
-    })();
+    }
 
     // 2. Pre-Built Architectural Walls & Real 2D Ray-Casting Engine
     var WALLS = [
@@ -1258,29 +1280,27 @@
     // 5. Roadmap Stepper (April 5 focuses on future vision built on top of DSP, no specific launch checklist)
     var milestones = {
       private: {
-        title: 'Private beta · December 7, 2026 (v0.1.0)',
-        subtitle: 'Take a real security job from customer and site intake all the way to exported drawings and an exportable Bill of Materials.',
-        badge: 'Invitation-only · Free during beta',
+        title: 'Private beta · Live now (v0.1.0)',
+        subtitle: 'Take a real security Design from Customer and Site intake all the way to exported Drawings and an exportable Bill of Materials.',
+        badge: 'Invitation-only · Live now',
         items: [
-          ['Customers, sites & backgrounds', 'Structured customer and site database with PDF, PNG, JPG, and CAD (DXF/DWG) backgrounds—including CAD layer toggles and fast scale calibration.'],
-          ['Component-level elements', 'Drop a Door element and track its reader, lock, DPS, and REX as distinct BOM components; aim multi-sensor cameras with wall-aware intended coverage directly on the canvas.'],
-          ['Revisions & visual compare', 'Create immutable design revisions, compare changes side-by-side on the drawing, and see instant + / − BOM and cable footage deltas.'],
-          ['Exportable BOM & Bluebeam-ready PDFs', 'Export architectural-scale vector PDFs with symbol legends and title blocks ready to open straight in Bluebeam Revu, plus Excel (.xlsx) & CSV Bills of Materials in Imperial or Metric.'],
-          ['Read-only MCP server', 'Connect Claude or ChatGPT via OAuth 2.1 MCP (/mcp) to query your designs, elements, and BOMs under your exact role and organization boundary.'],
-          ['Direct engineering feedback', 'Founding beta partners get a direct channel to our product and engineering team and lock in heavily discounted long-term pricing.']
+          ['Customers, Sites & CAD/PDF Backgrounds', 'Structured Customer and Site database with PDF, PNG, JPG, and CAD (DXF/DWG) Backgrounds - including CAD layer toggles, Drawing Layers, and draggable Scale handles.'],
+          ['Component-level Elements, Assemblies & AI Assistant', 'Drop a Door Element and track its reader, lock, DPS, and REX as distinct BOM Components; create Custom Element Types and Organization Assemblies; run Trace walls and Cable elements in the AI Assistant.'],
+          ['Live collaboration, Comments & Revisions', 'Work together on the Current Revision with live presence, threaded resolvable Comments, Displaced Element confirmation when a Background is replaced, tablet mode with Element photos, and visual Revision comparisons with BOM deltas.'],
+          ['Exportable BOM, PDF, DXF & Bluebeam', 'Export vector PDFs with Symbol legends and title blocks, AutoCAD DXF overlays, Bluebeam Revu markups (in trial), and Excel (.xlsx) or CSV Bills of Materials with MSRP totals and unplaced Software and Consumables.'],
+          ['Global Catalog & CSV/Excel import', 'Specify hardware from the built-in Global Catalog (with manufacturer product photos in the Product details view) or import Custom Products via CSV or Excel.'],
+          ['Read-only MCP server', 'Connect Claude or ChatGPT via OAuth 2.1 MCP (/mcp) to query your Designs, Revisions, and Bills of Materials under your exact Role and Organization boundary.']
         ]
       },
       public: {
         title: 'Public beta (MVP) · January 13, 2027 (v0.2.0)',
-        subtitle: 'Opening to electronic security and low-voltage integrators across North America—completing the full collaborative design workflow.',
-        badge: 'Open access · Free through Apr 5',
+        subtitle: 'Planned open beta for electronic security and low-voltage integrators across North America - completing the collaborative design workflow and locking the API contract.',
+        badge: 'Open access · Planned Jan 13',
         items: [
-          ['Live multi-user collaboration', 'Work on the same drawing simultaneously with live presence and threaded, resolvable pinned comments—no check-out locks or silent overwrites.'],
-          ['Guest access & customer sharing', 'Share designs cleanly with customers and reviewers with free Viewer seats and no expiring share links.'],
-          ['Field-ready tablet mode & photos', 'Upright tablet editor layout built for site walks, plus attaching site photos and files directly to individual elements.'],
-          ['Read & write MCP + BYO AI', 'Let AI assistants build and update designs through MCP under your privileges, plus the option to run DSP AI on your own model provider.'],
-          ['Full drawing sets, Bluebeam markups & DXF', 'Export multi-drawing sets as a single packet, deliver Bluebeam Revu editable markup PDFs, and export drawings as DXF over your CAD background.'],
-          ['Self-serve product catalog import', 'Import your organization\'s own products via CSV or Excel so your team specifies exact part numbers in seconds.']
+          ['Customer Guest Access', 'Share Designs cleanly with Customers and reviewers using scoped Guest Links and internal vs. guest-visible Comment controls.'],
+          ['Reissued Background alignment', 'Align updated architectural sheets onto existing Drawings.'],
+          ['Write-capable MCP & BYO AI', 'Let AI assistants build and update Designs through confirmed write tools with Audit Entries, plus bring-your-own AI model support.'],
+          ['Server Drawing sets & Google/Microsoft sign-in', 'Generate multi-Drawing sets on the server and sign in with Google or Microsoft accounts.']
         ]
       },
       launch: {
@@ -1296,8 +1316,61 @@
       }
     };
 
-    function renderMilestone(key) {
-      var m = milestones[key];
+    var milestoneTabs = Array.prototype.slice.call(document.querySelectorAll('.bp-ms-btn'));
+    var milestonePanel = document.getElementById('ms-panel');
+    var selectedMilestone = null;
+    var releaseRefreshTimer = null;
+
+    function syncMilestoneCopy(currentMilestone) {
+      milestones.private.title = currentMilestone === 'private'
+        ? 'Private beta · Live now (v0.1.0)'
+        : 'Private beta · December 7, 2026 (v0.1.0)';
+      milestones.private.badge = currentMilestone === 'private'
+        ? 'Invitation-only · Live now'
+        : 'Shipped · Dec 7, 2026';
+      milestones.public.title = currentMilestone === 'public'
+        ? 'Public beta (MVP) · Live now (v0.2.0)'
+        : 'Public beta (MVP) · January 13, 2027 (v0.2.0)';
+      milestones.public.subtitle = currentMilestone === 'public'
+        ? 'Open beta for electronic security and low-voltage integrators across North America - completing the collaborative design workflow and locking the API contract.'
+        : 'Planned open beta for electronic security and low-voltage integrators across North America - completing the collaborative design workflow and locking the API contract.';
+      milestones.public.badge = currentMilestone === 'public'
+        ? 'Open access · Live now'
+        : 'Open access · Planned Jan 13';
+
+      milestoneTabs.forEach(function (btn) {
+        var key = btn.dataset.milestone;
+        var badge = btn.querySelector('[data-current-badge]');
+        var eyebrow = btn.querySelector('[data-milestone-eyebrow]');
+        if (badge) {
+          badge.hidden = key !== currentMilestone;
+        }
+        if (eyebrow && key === 'private') {
+          eyebrow.textContent = currentMilestone === 'private' ? 'v0.1.0 · Live now' : 'v0.1.0 · Shipped';
+        }
+        if (eyebrow && key === 'public') {
+          eyebrow.textContent = currentMilestone === 'public' ? 'v0.2.0 · Live now' : 'v0.2.0 · MVP';
+        }
+      });
+    }
+
+    function selectMilestone(key, moveFocus) {
+      var resolvedKey = milestones[key] ? key : 'private';
+      var m = milestones[resolvedKey];
+      selectedMilestone = resolvedKey;
+      milestoneTabs.forEach(function (btn) {
+        var isSelected = btn.dataset.milestone === resolvedKey;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+        if (isSelected) {
+          if (milestonePanel && btn.id) {
+            milestonePanel.setAttribute('aria-labelledby', btn.id);
+          }
+          if (moveFocus) {
+            btn.focus();
+          }
+        }
+      });
       document.getElementById('ms-title').textContent = m.title;
       document.getElementById('ms-subtitle').textContent = m.subtitle;
       document.getElementById('ms-badge').textContent = m.badge;
@@ -1305,19 +1378,67 @@
         return '<div class="bp-ms-card"><strong>' + pair[0] + '</strong><span>' + pair[1] + '</span></div>';
       }).join('');
     }
-    document.querySelectorAll('.bp-ms-btn').forEach(function (btn) {
+
+    function syncReleaseState() {
+      var state = getReleaseState(Date.now());
+      updateCountdown(state.diff, state.currentMilestone);
+      syncMilestoneCopy(state.currentMilestone);
+
+      if (selectedMilestone === null) {
+        selectMilestone(state.currentMilestone, false);
+      } else {
+        var current = milestones[selectedMilestone] || milestones.private;
+        document.getElementById('ms-title').textContent = current.title;
+        document.getElementById('ms-subtitle').textContent = current.subtitle;
+        document.getElementById('ms-badge').textContent = current.badge;
+      }
+
+      if (releaseRefreshTimer !== null) {
+        clearTimeout(releaseRefreshTimer);
+        releaseRefreshTimer = null;
+      }
+      if (state.currentMilestone === 'private' && state.diff > 0) {
+        var nextBoundary = state.diff <= 3600000
+          ? state.diff + 50
+          : (state.diff % 3600000) + 50;
+        var delay = Math.max(50, Math.min(nextBoundary, 3600000));
+        releaseRefreshTimer = setTimeout(syncReleaseState, delay);
+      }
+    }
+
+    milestoneTabs.forEach(function (btn, idx) {
       btn.addEventListener('click', function () {
-        document.querySelectorAll('.bp-ms-btn').forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
-        renderMilestone(btn.dataset.milestone);
+        selectMilestone(btn.dataset.milestone, false);
+      });
+      btn.addEventListener('keydown', function (e) {
+        var nextIdx = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          nextIdx = (idx + 1) % milestoneTabs.length;
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          nextIdx = (idx - 1 + milestoneTabs.length) % milestoneTabs.length;
+        } else if (e.key === 'Home') {
+          nextIdx = 0;
+        } else if (e.key === 'End') {
+          nextIdx = milestoneTabs.length - 1;
+        }
+        if (nextIdx !== null) {
+          e.preventDefault();
+          selectMilestone(milestoneTabs[nextIdx].dataset.milestone, true);
+        }
       });
     });
-    renderMilestone('private');
+    syncReleaseState();
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) {
+        syncReleaseState();
+      }
+    });
 
     // 6. Interactive MCP Prompt Switcher
     var mcpResponses = {
       doors: {
-        tool: 'get_design_content + get_design_bom',
-        html: '<p style="margin:0 0 0.5rem;"><strong>Northgate HQ — Level 1</strong> has <strong>4 access control doors</strong> and <strong>279\' 10"</strong> of measured cable runs:</p>' +
+        tool: 'list_drawings + get_bill_of_materials',
+        html: '<p style="margin:0 0 0.5rem;"><strong>Northgate HQ - Level 1</strong> has <strong>4 access control doors</strong> and <strong>279\' 10"</strong> of measured cable runs:</p>' +
           '<ul style="margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:0.25rem; color:rgb(var(--color-text-secondary));">' +
           '<li><strong style="color:rgb(var(--color-text-primary));">DR-01 (Main lobby):</strong> Entry reader, electric strike, DPS, REX (1 slot open)</li>' +
           '<li><strong style="color:rgb(var(--color-text-primary));">DR-02 (Security / MDF):</strong> Entry reader, maglock, DPS, REX</li>' +
@@ -1325,7 +1446,7 @@
           '<li><strong style="color:rgb(var(--color-text-primary));">Cable totals:</strong> 212\' 6" Cat6A (3 runs) &middot; 67\' 4" composite access cable (1 run)</li></ul>'
       },
       diff: {
-        tool: 'compare_revisions (rev 1 → rev 2)',
+        tool: 'list_revisions + list_elements + get_bill_of_materials',
         html: '<p style="margin:0 0 0.5rem;">Between <strong>Revision 1</strong> and <strong>Revision 2</strong> on A1.01:</p>' +
           '<ul style="margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:0.25rem; color:rgb(var(--color-text-secondary));">' +
           '<li><strong style="color:#059669;">+ Added:</strong> CAM-05 (Warehouse staging) + 1 ceiling mount + 68\' 0" Cat6A run to MDF-01</li>' +
@@ -1333,7 +1454,7 @@
           '<li><strong style="color:rgb(var(--color-text-primary));">Unchanged:</strong> 11 existing elements keep their permanent IDs across both revisions</li></ul>'
       },
       slots: {
-        tool: 'get_design_bom (unfilled_required_slots)',
+        tool: 'get_bill_of_materials (required component functions)',
         html: '<p style="margin:0 0 0.5rem;">Found <strong>2 elements</strong> with empty required product slots before export:</p>' +
           '<ul style="margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:0.25rem; color:rgb(var(--color-text-secondary));">' +
           '<li><strong style="color:rgb(var(--color-text-primary));">DR-01 (Main lobby):</strong> Missing product in <em>Request-to-exit (REX)</em> slot</li>' +
