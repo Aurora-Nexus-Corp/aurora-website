@@ -216,9 +216,6 @@
       "Charcoal gray or beige.",
       "A \"K\" in the part number suffix marks the keypad model."
     ],
-    "photo": "assets/readers/hid-proxpro-keypad.webp",
-    "photoSource": "https://jmac.com/HID_5355AGK00_p/HID-5355AGK00.htm",
-    "photoCredit": "JMAC Supply",
     "sources": [
       "https://www.hidglobal.com/products/readers/hid-proximity/5355-keypad",
       "https://jmac.com/HID_5355AGK00_p/HID-5355AGK00.htm",
@@ -511,9 +508,6 @@
       "Black or gray.",
       "Part numbers start with 6125."
     ],
-    "photo": "assets/readers/hid-multiclass-rp40.webp",
-    "photoSource": "https://www.jmac.com/HID_6125CKN0000_p/HID-6125CKN0000.htm",
-    "photoCredit": "JMAC Supply",
     "sources": [
       "https://www.barcodesinc.com/hid/part-6125bkn0000.htm",
       "https://www.barcodesinc.com/hid/part-6125cgn0000.htm",
@@ -1645,9 +1639,6 @@
       "Ships with both black and off-white snap-on covers.",
       "A suffix on the part number (-H, -A) tells you which card formats it reads."
     ],
-    "photo": "assets/readers/farpointe-p300.webp",
-    "photoSource": "https://jmac.com/Keri_Systems_P_300H_p/KERI-SYSTEMS-P-300H.htm",
-    "photoCredit": "JMAC Supply",
     "sources": [
       "https://help.kerisys.com/portal/en/kb/articles/farpointe-reader-specifications",
       "https://www.dormakaba.com/us-en/offering/products/electronic-access-data/standard-frequency-readers-credentials/rci-125khz-“pyramid”-reader-series--dk_31104",
@@ -3671,10 +3662,7 @@
     "summary": "The single-gang ioSmart multi-technology reader with a keypad.",
     "recognize": [
       "Black, switch-plate size, with a keypad."
-    ],
-    "photo": "assets/readers/kantech-iosmart-keypad.webp",
-    "photoSource": "https://www.jmac.com/Kantech_KT_SG_MT_KP_p/kantech-kt-sg-mt-kp.htm",
-    "photoCredit": "JMAC Supply"
+    ]
   },
   {
     "id": "kantech-iosmart-gen2-mullion",
@@ -9619,10 +9607,7 @@
       "madeBy": "Rosslare",
       "madeById": "rosslare-ay-h12c-ay-h6255",
       "note": "Probable. Bosch does not name the manufacturer, but the model code and specifications match the Rosslare AY-H12."
-    },
-    "photo": "assets/readers/bosch-ard-ayh12-em-reader.webp",
-    "photoSource": "https://www.jmac.com/Bosch_Security_ARDAYH12_p/BOSCH-ARDAYH12.htm",
-    "photoCredit": "JMAC Supply"
+    }
   },
   {
     "id": "bosch-lectus-secure-1000",
