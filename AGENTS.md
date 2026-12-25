@@ -56,7 +56,7 @@ Serve the site over HTTP rather than opening files directly, so relative paths, 
 - Keep pages accessible: semantic landmarks, labelled form fields, ARIA on interactive widgets, keyboard support (the existing comboboxes and mobile menu are the pattern to follow).
 - Compatibility tool code keeps a strict split: data in `credential-data.js`, pure functions in `credential-compat.js` (no DOM access, exports via `module.exports` in Node and `window.CredentialCompat` in the browser), UI in `credential-tool-ui.js`. Add or update tests in `tests/` when changing data or logic.
 - Compatibility data stays technology level: no SKUs, no pricing. Entries marked `draft` or `needs-sme` still need expert review; track review status in the data file, never in page copy.
-- Updating the design system: build the `aurora-nexus-design-system` repository and copy `dist/css/aurora.min.css` and `dist/js/aurora.min.js` into `vendor/aurora/` (exact commands are in `README.md`). Treat a design system version change as its own pull request.
+- Updating the design system: build the `aurora-nexus-design-system` repository and copy `dist/css/aurora.min.css` and `dist/js/aurora.min.js` into `vendor/aurora/` (exact commands are in `README.md`). Give a design system version change its own branch and its own approval.
 
 ## Known pitfalls
 
@@ -67,11 +67,30 @@ Serve the site over HTTP rather than opening files directly, so relative paths, 
 - CI and the hooks do not check layout or appearance. Check changed pages in a browser in both light and dark mode and at mobile width.
 - There is no `.gitignore`. Check `git status` before committing so stray files (such as editor files, screenshots, or `.DS_Store`) are not committed and published.
 
+## Branches, approval, and releases
+
+A pull request is a release of a whole area, not a way to get one task reviewed. Each pull request runs paid GitHub checks.
+
+For every task, fix, or document:
+
+1. Start from the area branch, `area/<name>`, and work on your own branch.
+2. Run the test and syntax check commands on your own machine, then push your branch.
+3. Ask for approval with a link to the branch comparison: `https://github.com/Aurora-Nexus-Corp/aurora-website/compare/area/<name>...<branch>`. Do not open a pull request.
+4. The approver, never the author, merges the branch into the area branch without a pull request: `gh api -X POST repos/Aurora-Nexus-Corp/aurora-website/merges -f base=area/<name> -f head=<branch>`.
+
+For a release:
+
+- Only the CTO opens the pull request, from `area/<name>` to `main`, when everything in the area is done.
+- It opens only when it can merge the same day: QA has passed the final commit and every decision is answered. After that, nobody pushes to the area branch unless a check fails.
+- Only one pull request is open at a time across all four Aurora Nexus repositories. Dependabot's weekly pull requests are the exception.
+
+Do not start GitHub Actions runs by hand.
+
 ## CI and agent hooks
 
-- CI (`.github/workflows/ci.yml`) runs on every pull request to `main` and every push to `main`: the JavaScript syntax check and every `tests/*.test.js`, on Node 26. A pull request should not be merged while CI is failing.
+- CI (`.github/workflows/ci.yml`) runs on every pull request to `main` and every push to `main`: the JavaScript syntax check and every `tests/*.test.js`, on Node 26. Pushing any other branch does not start it. Do not merge a pull request while CI is failing.
 - Claude Code hooks (`.claude/settings.json`, scripts in `.claude/hooks/`) run the same checks during a session. After each edit, `check-edited-file.sh` syntax checks an edited `.js` file or link checks an edited `.html` file. Before the agent finishes, `check-before-stop.sh` runs the full CI checks if any `.js` or `.html` file changed on the branch (committed or not) or any file was deleted or renamed (about 10 seconds). A failing hook exits with code 2 and its message goes back to the agent to fix.
-- Other agents do not run these hooks. Run the test and syntax check commands yourself before opening a pull request.
+- Other agents do not run these hooks. Run the test and syntax check commands yourself before asking for approval.
 
 ## Environment
 
@@ -80,11 +99,11 @@ No environment variables are required. The site has no server-side code, no API 
 ## Where requirements and work live
 
 - Product requirements live in Confluence.
-- Engineering work is tracked in GitHub issues on this repository. Reference the issue in pull requests.
+- Engineering work is tracked in GitHub issues on this repository. Name the issue in the approval request and in the commit message.
 
 ## Never do these
 
-- Do not push or commit directly to `main`, and do not merge pull requests. Merging deploys to production, so every merge goes through review and approval first.
+- Do not push or commit directly to `main`, and do not open or merge pull requests. Merging to `main` deploys to production, so only the CTO opens that pull request, and only for a finished area (see "Branches, approval, and releases").
 - Do not change `CNAME`, `.nojekyll`, the GitHub Pages settings, or DNS. They control whether the live site resolves and serves at all.
 - Do not commit secrets, credentials, tokens, `.env` files, or private information. The repository and the site are both public.
 - Do not add customer names, internal hostnames, internal process details, pricing, or unreleased product information to any file, for the same reason.
