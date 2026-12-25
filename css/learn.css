@@ -264,8 +264,11 @@
 .ri-word { cursor: pointer; color: rgb(var(--color-text-secondary)); border-color: rgb(var(--color-border-default)); }
 .ri-word:hover { color: rgb(var(--color-primary)); border-color: rgb(var(--color-primary)); }
 .ri-word[hidden] { display: none; }
-.ri-tip, .ri-footnote { margin: 0; color: rgb(var(--color-text-secondary)); font-size: var(--font-size-xs); line-height: 1.5; }
+.ri-tip, .ri-footnote, .learn-prose .ri-footnote { margin: 0; color: rgb(var(--color-text-secondary)); font-size: var(--font-size-xs); line-height: 1.5; }
 .ri-footnote { margin-top: var(--spacing-6); }
+.ri-footnote + .ri-footnote { margin-top: var(--spacing-3); }
+.learn-prose .ri-footnote { margin-top: var(--spacing-8); }
+.ri-footnote a { color: rgb(var(--color-primary)); text-decoration: underline; text-underline-offset: 2px; }
 
 .ri-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3); margin-bottom: var(--spacing-4); min-height: var(--spacing-8); }
 .ri-count { margin: 0; font-weight: 600; }

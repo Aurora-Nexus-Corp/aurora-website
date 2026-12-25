@@ -582,7 +582,10 @@
       "https://www.hidglobal.com/products/iclass-se-express-r10",
       "https://ipvm.com/reports/new-software-houses-biggest-controller",
       "https://www.eos.com.au/pub/media/doc/hid/UserGuide_HID-SEOS-R10-Express.pdf"
-    ]
+    ],
+    "photo": "assets/readers/hid-iclass-se-r10.webp",
+    "photoSource": "https://www.colorid.com/r10-reader.html",
+    "photoCredit": "ColorID"
   },
   {
     "id": "hid-iclass-se-r40",
@@ -4442,7 +4445,10 @@
     "oem": {
       "madeBy": "deister electronic",
       "note": "The FCC filings for this reader are held by deister electronic."
-    }
+    },
+    "photo": "assets/readers/software-house-swh-4100.webp",
+    "photoSource": "https://literature.puertoricosupplier.com/080/SI79541.pdf",
+    "photoCredit": "Software House"
   },
   {
     "id": "software-house-swh-4200-keypad",
@@ -4481,7 +4487,10 @@
     "oem": {
       "madeBy": "deister electronic",
       "note": "The FCC filings for this reader are held by deister electronic."
-    }
+    },
+    "photo": "assets/readers/software-house-swh-4200-keypad.webp",
+    "photoSource": "https://literature.puertoricosupplier.com/080/SI79541.pdf",
+    "photoCredit": "Software House"
   },
   {
     "id": "software-house-swh-4000-mullion",
@@ -4709,14 +4718,18 @@
     "url": "https://hbtmkto.honeywell.com/Omni-Assure.html",
     "summary": "Honeywell reader range (2019) for 13.56 MHz smart cards, low-frequency prox and BLE mobile credentials; available in mullion and wall-switch sizes, with or without keypad.",
     "recognize": [
-      "Mullion and wall-switch sizes, optional keypad"
+      "Mullion and wall-switch sizes, optional keypad",
+      "Photo shows the mullion keypad version"
     ],
     "sources": [
       "https://hbtmkto.honeywell.com/Omni-Assure.html",
       "https://www.imotionsecurite.com/pdf/honeywell/Honeywell-OmniAssure-Touch-Overview.pdf",
       "https://cdn.adiglobal.de/pim/Original/10004/ODKEV28N38_Product-Data-Sheet.pdf",
       "https://www.securityinformed.com/news/honeywell-expands-reader-offering-omniassure-touch-co-2173-ga-npr.1574326810.html"
-    ]
+    ],
+    "photo": "assets/readers/honeywell-omniassure-touch.webp",
+    "photoSource": "https://www.imotionsecurite.com/pdf/honeywell/Honeywell-OmniAssure-Touch-Overview.pdf",
+    "photoCredit": "Honeywell"
   },
   {
     "id": "amag-symmetry-blue-929f-mullion",
@@ -7012,7 +7025,10 @@
       "https://www.123securityproducts.com/downloads/dl/file/id/37136/kr500_series_data_sheet.pdf",
       "https://cctv.net/external-weigand-osdp-reader-mullion-mount",
       "https://www.adiglobaldistribution.us/Product/26-KR500H"
-    ]
+    ],
+    "photo": "assets/readers/zkteco-kr500-series.webp",
+    "photoSource": "https://new-website-file.s3.ap-southeast-1.amazonaws.com/files/20211214/799ef75e7f5dfd6796a224eab389ed31.pdf",
+    "photoCredit": "ZKTeco"
   },
   {
     "id": "zkteco-kr600-series",
@@ -7309,7 +7325,10 @@
       "https://www.hikvision.com/en/products/Access-Control-Products/Face-Recognition-Terminals/Value-Series/ds-k1t343mfwx-b",
       "https://assets.hikvision.com/prd/normal/all/doc/m000048811/DS-K1T343MFX_Datasheet_20260507.pdf",
       "https://pro-av.hikvision.com/content/dam/hikvision/mena/support/brochures/MENA-Product-Quick-Guide---Access-Control.pdf"
-    ]
+    ],
+    "photo": "assets/readers/hikvision-ds-k1t343-series.webp",
+    "photoSource": "https://s3-eu-west-1.amazonaws.com/files.visiotech.es/files/pdf/DS-K1T343MFX_EN.pdf",
+    "photoCredit": "Hikvision"
   },
   {
     "id": "hikvision-ds-k1t671-series",
@@ -9453,17 +9472,16 @@
     "id": "rosslare-ay-q6255-keypad-reader",
     "maker": "Rosslare",
     "family": "rosslare-ay-q-keypad",
-    "name": "Rosslare AY-Q6255 keypad reader",
+    "name": "Rosslare AY-Q6255",
     "models": "AY-Q6255",
-    "shape": "square",
-    "size": "89.5 x 88.5 x 16.9 mm",
-    "ledNote": "Not confirmed.",
+    "shape": "wall",
+    "size": "120.0 x 76.0 x 21.5 mm",
+    "led": "single",
+    "ledNote": "One tri-colored status light at the top right of the face.",
     "markings": [
       "Rosslare"
     ],
-    "features": [
-      "keypad"
-    ],
+    "features": [],
     "compat": [
       {
         "id": "open-smart-reader",
@@ -9473,9 +9491,10 @@
     "reads": [
       "Cards and tags: MIFARE CSN, DESFire EV1"
     ],
-    "summary": "Square 13.56 MHz reader with keypad.",
+    "summary": "Vandal-resistant 13.56 MHz smart card reader. It has no keypad.",
     "recognize": [
-      "Q = keypad version"
+      "Silver frame, black inner border and plain silver-gray face, with no keypad.",
+      "One status light at the top right of the face, and the Rosslare logo at the bottom."
     ],
     "sources": [
       "https://rosslaresecurity.com/wp-content/uploads/2024/08/AY-x6255-Datasheet-V2024_07_28.pdf"
