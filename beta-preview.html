@@ -810,7 +810,7 @@
         <div class="bp-panel-head">
           <div>
             <h2>Where we are now - and where we are headed</h2>
-            <p>Select each milestone to see what is live in Private beta, what opens in January, and the bigger platform we are building toward April.</p>
+            <p>Select each milestone to see what is live in Private beta, how to join in January, what we plan for April, and what comes after launch.</p>
           </div>
         </div>
         <div class="bp-panel-body">
@@ -830,13 +830,13 @@
                 <span data-current-badge class="an-badge an-badge--subtle an-badge--primary an-badge--sm" hidden>Current milestone</span>
               </span>
               <strong style="font-size:var(--font-size-md); color:rgb(var(--color-text-primary));">Public beta &middot; Jan 13</strong>
-              <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">Guest access, Drawing sets &amp; confirmed MCP write tools</span>
+              <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">Open by request: tell us about your firm</span>
             </button>
 
             <button type="button" role="tab" id="ms-tab-launch" aria-selected="false" aria-controls="ms-panel" tabindex="-1" data-milestone="launch" class="bp-ms-btn">
               <span style="font-size:var(--font-size-xs); font-weight:700; color:rgb(var(--color-text-secondary)); text-transform:uppercase;">Anticipated launch &middot; Pre-ISC West</span>
               <strong style="font-size:var(--font-size-md); color:rgb(var(--color-text-primary));">Full launch &middot; Apr 5</strong>
-              <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">Building beyond design into proposals, projects, and installed base</span>
+              <span style="font-size:var(--font-size-xs); color:rgb(var(--color-text-secondary));">Priced Proposals and installation work handed to the field</span>
             </button>
           </div>
 
@@ -858,7 +858,7 @@
         <div class="bp-panel-head">
           <div>
             <h2>Built for the AI era - open MCP from day one</h2>
-            <p>Connect Claude, ChatGPT, or your own internal agents via OAuth 2.1 MCP (<code class="mono">/mcp</code>). Read-only in Private beta, expanding to confirmed write tools in Public beta.</p>
+            <p>Connect Claude, ChatGPT, or your own internal agents via OAuth 2.1 MCP (<code class="mono">/mcp</code>). Read-only: assistants can look up your Designs, but can't change them.</p>
           </div>
           <span class="an-badge an-badge--subtle an-badge--success an-badge--sm">Zero AI training on your data</span>
         </div>
@@ -948,7 +948,7 @@
       var el = document.getElementById('countdown-label');
       if (!el) return;
       if (currentMilestone === 'public') {
-        el.textContent = 'Public beta is live - open to integrators';
+        el.textContent = 'Public beta is live - open by request';
         return;
       }
       if (diff > 0) {
@@ -962,7 +962,7 @@
             : 'Private beta is live - Public beta opens Jan 13 (<1h away)';
         }
       } else {
-        el.textContent = 'Private beta is live - Public beta opening soon';
+        el.textContent = 'Public beta is open by request';
       }
     }
 
@@ -1286,7 +1286,7 @@
         items: [
           ['Customers, Sites & CAD/PDF Backgrounds', 'Structured Customer and Site database with PDF, PNG, JPG, and CAD (DXF/DWG) Backgrounds - including CAD layer toggles, Drawing Layers, and draggable Scale handles.'],
           ['Component-level Elements, Assemblies & AI Assistant', 'Drop a Door Element and track its reader, lock, DPS, and REX as distinct BOM Components; create Custom Element Types and Organization Assemblies; run Trace walls and Cable elements in the AI Assistant.'],
-          ['Live collaboration, Comments & Revisions', 'Work together on the Current Revision with live presence, threaded resolvable Comments, Displaced Element confirmation when a Background is replaced, tablet mode with Element photos, and visual Revision comparisons with BOM deltas.'],
+          ['Live collaboration, Comments & Revisions', 'Work together on the Current Revision with live presence, threaded resolvable Comments, Displaced Elements you can mark, then move or confirm, tablet mode with Element photos, and visual Revision comparisons with BOM deltas.'],
           ['Exportable BOM, PDF, DXF & Bluebeam', 'Export vector PDFs with Symbol legends and title blocks, AutoCAD DXF overlays, Bluebeam Revu markups (in trial), and Excel (.xlsx) or CSV Bills of Materials with MSRP totals and unplaced Software and Consumables.'],
           ['Global Catalog & CSV/Excel import', 'Specify hardware from the built-in Global Catalog (with manufacturer product photos in the Product details view) or import Custom Products via CSV or Excel.'],
           ['Read-only MCP server', 'Connect Claude or ChatGPT via OAuth 2.1 MCP (/mcp) to query your Designs, Revisions, and Bills of Materials under your exact Role and Organization boundary.']
@@ -1294,23 +1294,23 @@
       },
       public: {
         title: 'Public beta (MVP) · January 13, 2027 (v0.2.0)',
-        subtitle: 'Planned open beta for electronic security and low-voltage integrators across North America - completing the collaborative design workflow and locking the API contract.',
-        badge: 'Open access · Planned Jan 13',
+        subtitle: 'Opens by request on January 13 for electronic security and low-voltage integrators across North America. Tell us about your firm and we\'ll set up your Organization.',
+        badge: 'By request · Planned Jan 13',
         items: [
-          ['Customer Guest Access', 'Share Designs cleanly with Customers and reviewers using scoped Guest Links and internal vs. guest-visible Comment controls.'],
-          ['Reissued Background alignment', 'Align updated architectural sheets onto existing Drawings.'],
-          ['Write-capable MCP & BYO AI', 'Let AI assistants build and update Designs through confirmed write tools with Audit Entries, plus bring-your-own AI model support.'],
-          ['Server Drawing sets & Google/Microsoft sign-in', 'Generate multi-Drawing sets on the server and sign in with Google or Microsoft accounts.']
+          ['How to join', 'Send the request form on our contact page. We review each request, set up your Organization, and invite its first Admin by email.'],
+          ['The same tools as the Private beta', 'Everything listed under Private beta is included.'],
+          ['A Design\'s Drawings in one PDF', 'Export a Design\'s Drawings together, with one page for each Drawing.'],
+          ['Google sign-in', 'Once you are invited, sign in with your Google account.']
         ]
       },
       launch: {
         title: 'Anticipated full launch · April 5, 2027 (just prior to ISC West)',
-        subtitle: 'Digital Security Planner is the foundation we are building proposals, project tracking, and installed base workflows on top of.',
+        subtitle: 'At launch, your Designs carry forward into priced Proposals and work for the field. Later features build on the same records.',
         badge: 'Pre-ISC West milestone',
         items: [
-          ['Beyond design into execution', 'Every customer, site, drawing, and component you build in DSP becomes the living foundation for handing work seamlessly to field teams and keeping as-built records accurate.'],
-          ['A living Installed Base for every site', 'Instead of starting from scratch on every service call or expansion, your designs grow into a permanent, structured record of what is actually installed at your customer\'s site.'],
-          ['Connected to the tools you already run', 'We are building an open, API-first ecosystem designed to connect naturally with the ERP, CRM, and field platforms electronic security integrators rely on every day.'],
+          ['Priced Proposals', 'Make a priced Customer Proposal from the Design you already built in DSP.'],
+          ['Installation work handed to the field', 'Give field teams Tasks and a read-only view of the Drawing.'],
+          ['After launch, with no date yet', 'Projects, Change Orders, installation status for each Element, as-built closeout into a lasting Installed Base for each Site, and connections to the ERP, CRM, and field tools you already run.'],
           ['Shaped directly by founding beta partners', 'What we prioritize on top of DSP between January and ISC West is guided directly by the integrators using the platform in the field right now.']
         ]
       }
@@ -1332,11 +1332,11 @@
         ? 'Public beta (MVP) · Live now (v0.2.0)'
         : 'Public beta (MVP) · January 13, 2027 (v0.2.0)';
       milestones.public.subtitle = currentMilestone === 'public'
-        ? 'Open beta for electronic security and low-voltage integrators across North America - completing the collaborative design workflow and locking the API contract.'
-        : 'Planned open beta for electronic security and low-voltage integrators across North America - completing the collaborative design workflow and locking the API contract.';
+        ? 'Open by request for electronic security and low-voltage integrators across North America. Tell us about your firm and we\'ll set up your Organization.'
+        : 'Opens by request on January 13 for electronic security and low-voltage integrators across North America. Tell us about your firm and we\'ll set up your Organization.';
       milestones.public.badge = currentMilestone === 'public'
-        ? 'Open access · Live now'
-        : 'Open access · Planned Jan 13';
+        ? 'By request · Live now'
+        : 'By request · Planned Jan 13';
 
       milestoneTabs.forEach(function (btn) {
         var key = btn.dataset.milestone;
