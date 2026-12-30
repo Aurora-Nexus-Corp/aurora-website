@@ -122,7 +122,7 @@
           </div>
 
           <div class="an-card contact-card">
-            <h2>Request beta access</h2>
+            <h2 id="contact-card-heading">Request beta access</h2>
             <div id="form-feedback" class="form-feedback" hidden></div>
             <form id="contact-form" class="form-grid" action="https://formsubmit.co/beta@auroranexus.ai" method="POST" novalidate>
               <input type="hidden" name="_subject" value="New Beta / Inquiry from Aurora Nexus Website">
@@ -132,20 +132,20 @@
                 <div class="an-field">
                   <label class="an-field__label an-field__label--required" for="firstName">First name</label>
                   <input class="an-input" type="text" id="firstName" name="firstName" required autocomplete="given-name" placeholder="Jordan">
-                  <span class="an-field__error" hidden></span>
+                  <span class="an-field__error" id="firstName-error" hidden></span>
                 </div>
                 <div class="an-field">
                   <label class="an-field__label an-field__label--required" for="lastName">Last name</label>
                   <input class="an-input" type="text" id="lastName" name="lastName" required autocomplete="family-name" placeholder="Reyes">
-                  <span class="an-field__error" hidden></span>
+                  <span class="an-field__error" id="lastName-error" hidden></span>
                 </div>
               </div>
 
               <div class="form-row">
                 <div class="an-field">
                   <label class="an-field__label an-field__label--required" for="email">Work email</label>
-                  <input class="an-input" type="email" id="email" name="email" required autocomplete="email" placeholder="jordan@meridiansecurity.com">
-                  <span class="an-field__error" hidden></span>
+                  <input class="an-input" type="email" id="email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="jordan@meridiansecurity.com">
+                  <span class="an-field__error" id="email-error" hidden></span>
                 </div>
                 <div class="an-field">
                   <label class="an-field__label" for="phone">Phone</label>
@@ -154,9 +154,9 @@
               </div>
 
               <div class="an-field">
-                <label class="an-field__label an-field__label--required" for="company">Organization name</label>
+                <label class="an-field__label an-field__label--required" id="company-label" for="company">Organization name</label>
                 <input class="an-input" type="text" id="company" name="company" required autocomplete="organization" placeholder="Meridian Security Integration">
-                <span class="an-field__error" hidden></span>
+                <span class="an-field__error" id="company-error" hidden></span>
               </div>
 
               <div class="an-field">
@@ -164,11 +164,45 @@
                 <select class="an-select" id="interest" name="interest" required>
                   <option value="">Select an option...</option>
                   <option value="digital-security-planner">Digital Security Planner (private beta)</option>
+                  <option value="manufacturer-catalog">Manufacturer catalog listing (DSP &amp; IntegratorOS)</option>
+                  <option value="integrator-os">IntegratorOS (Operations &amp; lifecycle platform)</option>
                   <option value="aurora-verify">Aurora Verify (Future concept)</option>
-                  <option value="nexus-erp">Operations &amp; lifecycle concepts</option>
                   <option value="general">General inquiry</option>
                 </select>
-                <span class="an-field__error" hidden></span>
+                <span class="an-field__error" id="interest-error" hidden></span>
+              </div>
+
+              <div id="manufacturer-fields" class="mfg-form-fields" hidden>
+                <div class="an-field">
+                  <label class="an-field__label" for="catalogUrl">Website or product catalog URL</label>
+                  <span id="catalogUrl-hint" class="an-field__help">Link to your product catalog page, datasheet library, or brand homepage.</span>
+                  <input class="an-input" type="url" id="catalogUrl" name="catalogUrl" inputmode="url" autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="catalogUrl-hint" placeholder="https://www.example.com/products" disabled>
+                  <span class="an-field__error" id="catalogUrl-error" hidden></span>
+                </div>
+
+                <fieldset class="mfg-fieldset">
+                  <legend class="an-field__label">Products to list in</legend>
+                  <div class="mfg-check-group">
+                    <label class="mfg-check-item" for="targetDsp">
+                      <input type="checkbox" id="targetDsp" name="targetProducts" value="Digital Security Planner" checked disabled>
+                      <span>Digital Security Planner (Global Catalog)</span>
+                    </label>
+                    <label class="mfg-check-item" for="targetIntegratorOs">
+                      <input type="checkbox" id="targetIntegratorOs" name="targetProducts" value="IntegratorOS" checked disabled>
+                      <span>IntegratorOS (Quoting, procurement &amp; Installed Base)</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="an-field">
+                  <label class="an-field__label" for="catalogCategories">Primary equipment categories</label>
+                  <input class="an-input" type="text" id="catalogCategories" name="catalogCategories" placeholder="e.g. IP cameras, readers, Division 8 locks, power supplies" disabled>
+                </div>
+
+                <label class="mfg-check-item" for="requestBadge">
+                  <input type="checkbox" id="requestBadge" name="requestBadge" value="yes" disabled>
+                  <span>Send the &ldquo;Supported by&rdquo; partner badge kit once our catalog is live</span>
+                </label>
               </div>
 
               <div class="an-field">
@@ -176,7 +210,7 @@
                 <textarea class="an-textarea" id="message" name="message" rows="4" placeholder="Tell us about your team and what CAD, PDF, or Bill of Materials workflows you want to test..."></textarea>
               </div>
 
-              <button type="submit" class="an-btn an-btn--lg an-btn--block">Request beta access</button>
+              <button type="submit" id="contact-submit-btn" class="an-btn an-btn--lg an-btn--block">Request beta access</button>
             </form>
           </div>
         </div>
@@ -211,7 +245,7 @@
           <div class="an-card product-card">
             <div class="product-card__top">
               <h3>Can we bring our own hardware catalog and CAD drawings?</h3>
-              <p>Yes. You can upload DWG, DXF, PDF, PNG, JPEG, and WebP Backgrounds, and import your Organization's own Products from CSV or Excel (.xlsx) files to attach into Element slots.</p>
+              <p>Yes. You can upload DWG, DXF, PDF, PNG, JPEG, and WebP Backgrounds, and import your Organization's own Products from CSV or Excel (.xlsx) files to attach into Element slots. Hardware manufacturers can also <a href="manufacturers.html">list their full product line for free</a> in DSP and IntegratorOS.</p>
             </div>
           </div>
         </div>

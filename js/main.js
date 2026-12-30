@@ -74,7 +74,33 @@ document.addEventListener('DOMContentLoaded', function () {
   if (contactForm) {
     var params = new URLSearchParams(window.location.search);
     var preselectedInterest = params.get('interest');
+    if (preselectedInterest === 'nexus-erp') {
+      preselectedInterest = 'integrator-os';
+    }
     var interestSelect = contactForm.querySelector('select[name="interest"]');
+    var manufacturerFields = document.getElementById('manufacturer-fields');
+    var catalogUrlInput = document.getElementById('catalogUrl');
+    var requestBadgeInput = document.getElementById('requestBadge');
+    var formHeading = document.getElementById('contact-card-heading');
+    var companyLabel = document.getElementById('company-label');
+    var companyInput = document.getElementById('company');
+    var messageInput = document.getElementById('message');
+    var submitBtnEl = document.getElementById('contact-submit-btn');
+    var subjectInput = contactForm.querySelector('input[name="_subject"]');
+
+    var defaultCopy = {
+      heading: formHeading ? formHeading.textContent : 'Request beta access',
+      companyLabel: companyLabel ? companyLabel.textContent : 'Organization name',
+      companyPlaceholder: companyInput ? companyInput.getAttribute('placeholder') || '' : '',
+      messagePlaceholder: messageInput ? messageInput.getAttribute('placeholder') || '' : '',
+      submitText: submitBtnEl ? submitBtnEl.textContent : 'Request beta access',
+      subject: subjectInput ? subjectInput.value : 'New Beta / Inquiry from Aurora Nexus Website',
+    };
+
+    var manufacturerControls = manufacturerFields
+      ? Array.prototype.slice.call(manufacturerFields.querySelectorAll('input, select, textarea'))
+      : [];
+
     if (preselectedInterest && interestSelect) {
       var matchingOption = interestSelect.querySelector(
         'option[value="' + preselectedInterest.replace(/"/g, '') + '"]',
@@ -96,11 +122,21 @@ document.addEventListener('DOMContentLoaded', function () {
     function setFieldError(input, message) {
       var field = input.closest('.an-field');
       var errorEl = field ? field.querySelector('.an-field__error') : null;
+      var baseDescribedBy = input.getAttribute('data-base-describedby');
+      if (baseDescribedBy === null) {
+        baseDescribedBy = input.getAttribute('aria-describedby') || '';
+        input.setAttribute('data-base-describedby', baseDescribedBy);
+      }
+      var ids = baseDescribedBy ? baseDescribedBy.split(/\s+/).filter(Boolean) : [];
+
       if (message) {
         input.setAttribute('aria-invalid', 'true');
         if (errorEl) {
           errorEl.textContent = message;
           errorEl.hidden = false;
+          if (errorEl.id && ids.indexOf(errorEl.id) === -1) {
+            ids.push(errorEl.id);
+          }
         }
       } else {
         input.removeAttribute('aria-invalid');
@@ -109,6 +145,81 @@ document.addEventListener('DOMContentLoaded', function () {
           errorEl.hidden = true;
         }
       }
+
+      if (ids.length) {
+        input.setAttribute('aria-describedby', ids.join(' '));
+      } else {
+        input.removeAttribute('aria-describedby');
+      }
+    }
+
+    function syncInterestMode() {
+      var isManufacturer = Boolean(interestSelect && interestSelect.value === 'manufacturer-catalog');
+      if (manufacturerFields) {
+        manufacturerFields.hidden = !isManufacturer;
+        manufacturerControls.forEach(function (control) {
+          control.disabled = !isManufacturer;
+        });
+        if (!isManufacturer && catalogUrlInput) {
+          setFieldError(catalogUrlInput, '');
+        }
+      }
+
+      if (formHeading) {
+        formHeading.textContent = isManufacturer ? 'List your product catalog' : defaultCopy.heading;
+      }
+      if (companyLabel) {
+        companyLabel.textContent = isManufacturer ? 'Manufacturer / brand name' : defaultCopy.companyLabel;
+      }
+      if (companyInput) {
+        companyInput.setAttribute(
+          'placeholder',
+          isManufacturer ? 'Acme Security Hardware' : defaultCopy.companyPlaceholder,
+        );
+      }
+      if (messageInput) {
+        messageInput.setAttribute(
+          'placeholder',
+          isManufacturer
+            ? 'Share any notes about your catalog size, datasheet links, MSRP/currency, or new product launches...'
+            : defaultCopy.messagePlaceholder,
+        );
+      }
+      if (submitBtnEl) {
+        submitBtnEl.textContent = isManufacturer ? 'Submit catalog listing request' : defaultCopy.submitText;
+      }
+      if (subjectInput) {
+        subjectInput.value = isManufacturer
+          ? 'Manufacturer Catalog Listing Request (DSP & IntegratorOS)'
+          : defaultCopy.subject;
+      }
+    }
+
+    function isValidCatalogUrl(raw) {
+      var candidate = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
+      try {
+        var parsed = new URL(candidate);
+        return (
+          (parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
+          parsed.hostname.indexOf('.') !== -1
+        );
+      } catch (_err) {
+        return false;
+      }
+    }
+
+    syncInterestMode();
+    if (
+      requestBadgeInput &&
+      interestSelect &&
+      interestSelect.value === 'manufacturer-catalog' &&
+      params.get('badge') === '1'
+    ) {
+      requestBadgeInput.checked = true;
+    }
+
+    if (interestSelect) {
+      interestSelect.addEventListener('change', syncInterestMode);
     }
 
     function showFeedback(variant, title, message) {
@@ -142,6 +253,12 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
 
+    if (catalogUrlInput) {
+      catalogUrlInput.addEventListener('input', function () {
+        setFieldError(catalogUrlInput, '');
+      });
+    }
+
     contactForm.addEventListener('submit', async function (event) {
       event.preventDefault();
       if (feedbackEl) feedbackEl.hidden = true;
@@ -164,11 +281,22 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       });
 
+      if (manufacturerFields && !manufacturerFields.hidden && catalogUrlInput) {
+        var urlVal = String(formData.get('catalogUrl') || '').trim();
+        if (urlVal && !isValidCatalogUrl(urlVal)) {
+          setFieldError(catalogUrlInput, 'Please enter a valid website or catalog URL.');
+          if (!firstInvalid) firstInvalid = catalogUrlInput;
+        } else {
+          setFieldError(catalogUrlInput, '');
+        }
+      }
+
       if (firstInvalid) {
         firstInvalid.focus();
         return;
       }
 
+      var isManufacturerSubmit = Boolean(interestSelect && interestSelect.value === 'manufacturer-catalog');
       var submitBtn = contactForm.querySelector('button[type="submit"]');
       var originalText = submitBtn.textContent;
       submitBtn.textContent = 'Sending...';
@@ -186,10 +314,13 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         contactForm.reset();
+        syncInterestMode();
         showFeedback(
           'success',
-          'Message received',
-          'Thanks for reaching out. Our team typically responds within one business day.',
+          isManufacturerSubmit ? 'Catalog request received' : 'Message received',
+          isManufacturerSubmit
+            ? 'Thanks for sharing your brand details. Our team will follow up and target getting your catalog live within 48 hours.'
+            : 'Thanks for reaching out. Our team typically responds within one business day.',
         );
       } catch (_error) {
         showFeedback(
@@ -198,7 +329,7 @@ document.addEventListener('DOMContentLoaded', function () {
           'Please try again or email us directly at info@auroranexus.ai.',
         );
       } finally {
-        submitBtn.textContent = originalText;
+        syncInterestMode();
         submitBtn.disabled = false;
       }
     });
